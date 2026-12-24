@@ -87,7 +87,7 @@ class Expirations(unittest.TestCase):
 class CandleLine(unittest.TestCase):
     def test_counted_signals_come_first(self):
         plan = pick_covered_call(PRICES, None, symbol="DEMO", as_of="2026-12-16")
-        line = next(l for l in plan.report().splitlines() if l.startswith("  Candles"))
+        line = next(ln for ln in plan.report().splitlines() if ln.startswith("  Candles"))
         self.assertIn(": Bearish Engulfing 2026-12-15 (confirmed, at resistance 102.07);", line)
         self.assertLess(line.index("Bearish Engulfing"), line.index("Three Outside Down"))
 
