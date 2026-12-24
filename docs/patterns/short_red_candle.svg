@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170" role="img" aria-label="Short Red Candle">
+<title>Short Red Candle: indecision</title>
+<rect x="0.5" y="0.5" width="219.0" height="169.0" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="110.0" y="19.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">Short Red Candle</text>
+<text x="110.0" y="34.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#6b7280">indecision - 1 candle</text>
+<line x1="33.2" y1="53.7" x2="33.2" y2="115.8" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="26.2" y="67.5" width="14.0" height="34.5" fill="#b6bcc6"/>
+<line x1="75.8" y1="88.2" x2="75.8" y2="150.3" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="68.8" y="102.0" width="14.0" height="34.5" fill="#b6bcc6"/>
+<line x1="118.2" y1="53.7" x2="118.2" y2="115.8" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="111.2" y="67.5" width="14.0" height="34.5" fill="#b6bcc6"/>
+<line x1="160.8" y1="98.6" x2="160.8" y2="119.2" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="153.8" y="102.0" width="14.0" height="13.8" fill="#dc2626"/>
+<line x1="193.0" y1="115.8" x2="211.0" y2="115.8" stroke="#6b7280" stroke-width="2.5"/>
+<path d="M188.0,115.8 L195.0,110.8 L195.0,120.8 Z" fill="#6b7280"/>
+<path d="M216.0,115.8 L209.0,110.8 L209.0,120.8 Z" fill="#6b7280"/>
+</svg>

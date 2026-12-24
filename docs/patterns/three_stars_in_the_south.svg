@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170" role="img" aria-label="Three Stars in the South">
+<title>Three Stars in the South: bullish reversal</title>
+<rect x="0.5" y="0.5" width="219.0" height="169.0" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="110.0" y="19.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">Three Stars in the South</text>
+<text x="110.0" y="34.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#6b7280">bullish reversal - 3 candles</text>
+<line x1="26.2" y1="53.7" x2="26.2" y2="73.0" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="19.2" y="58.0" width="14.0" height="10.7" fill="#b6bcc6"/>
+<line x1="54.5" y1="62.3" x2="54.5" y2="81.6" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="47.5" y="66.6" width="14.0" height="10.7" fill="#b6bcc6"/>
+<line x1="82.8" y1="70.9" x2="82.8" y2="90.2" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="75.8" y="75.2" width="14.0" height="10.7" fill="#b6bcc6"/>
+<line x1="111.2" y1="83.8" x2="111.2" y2="150.3" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="104.2" y="85.9" width="14.0" height="42.9" fill="#dc2626"/>
+<line x1="139.5" y1="105.2" x2="139.5" y2="139.5" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="132.5" y="107.4" width="14.0" height="21.5" fill="#dc2626"/>
+<line x1="167.8" y1="124.5" x2="167.8" y2="131.0" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="160.8" y="124.5" width="14.0" height="6.4" fill="#dc2626"/>
+<line x1="202.0" y1="145.0" x2="202.0" y2="123.0" stroke="#16a34a" stroke-width="2.5"/>
+<path d="M196.0,125.0 L202.0,116.0 L208.0,125.0 Z" fill="#16a34a"/>
+</svg>

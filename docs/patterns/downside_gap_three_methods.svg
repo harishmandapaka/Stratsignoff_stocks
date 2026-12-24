@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170" role="img" aria-label="Downside Gap Three Methods">
+<title>Downside Gap Three Methods: bearish continuation</title>
+<rect x="0.5" y="0.5" width="219.0" height="169.0" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="110.0" y="19.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Downside Gap Three Methods</text>
+<text x="110.0" y="34.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#6b7280">bearish continuation - 3 candles</text>
+<line x1="26.2" y1="53.7" x2="26.2" y2="68.0" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="19.2" y="56.9" width="14.0" height="7.9" fill="#b6bcc6"/>
+<line x1="54.5" y1="60.1" x2="54.5" y2="74.3" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="47.5" y="63.2" width="14.0" height="7.9" fill="#b6bcc6"/>
+<line x1="82.8" y1="66.4" x2="82.8" y2="80.6" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="75.8" y="69.6" width="14.0" height="7.9" fill="#b6bcc6"/>
+<line x1="111.2" y1="75.9" x2="111.2" y2="110.7" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="104.2" y="77.5" width="14.0" height="31.7" fill="#dc2626"/>
+<line x1="139.5" y1="115.5" x2="139.5" y2="150.3" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="132.5" y="117.0" width="14.0" height="31.7" fill="#dc2626"/>
+<line x1="167.8" y1="91.7" x2="167.8" y2="142.4" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="160.8" y="93.3" width="14.0" height="47.5" fill="#16a34a"/>
+<line x1="202.0" y1="79.3" x2="202.0" y2="101.3" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M196.0,99.3 L202.0,108.3 L208.0,99.3 Z" fill="#dc2626"/>
+</svg>

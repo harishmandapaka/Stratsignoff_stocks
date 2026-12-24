@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170" role="img" aria-label="Tweezer Bottom">
+<title>Tweezer Bottom: bullish reversal</title>
+<rect x="0.5" y="0.5" width="219.0" height="169.0" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="110.0" y="19.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">Tweezer Bottom</text>
+<text x="110.0" y="34.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#6b7280">bullish reversal - 2 candles</text>
+<line x1="29.0" y1="53.7" x2="29.0" y2="82.7" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="22.0" y="60.2" width="14.0" height="16.1" fill="#b6bcc6"/>
+<line x1="63.0" y1="66.6" x2="63.0" y2="95.6" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="56.0" y="73.0" width="14.0" height="16.1" fill="#b6bcc6"/>
+<line x1="97.0" y1="79.5" x2="97.0" y2="108.4" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="90.0" y="85.9" width="14.0" height="16.1" fill="#b6bcc6"/>
+<line x1="131.0" y1="98.8" x2="131.0" y2="150.3" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="124.0" y="102.0" width="14.0" height="38.6" fill="#dc2626"/>
+<line x1="165.0" y1="105.2" x2="165.0" y2="150.3" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="158.0" y="111.7" width="14.0" height="29.0" fill="#16a34a"/>
+<line x1="202.0" y1="125.7" x2="202.0" y2="103.7" stroke="#16a34a" stroke-width="2.5"/>
+<path d="M196.0,105.7 L202.0,96.7 L208.0,105.7 Z" fill="#16a34a"/>
+</svg>

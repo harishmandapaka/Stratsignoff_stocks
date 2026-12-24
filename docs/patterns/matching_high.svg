@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170" role="img" aria-label="Matching High">
+<title>Matching High: bearish reversal</title>
+<rect x="0.5" y="0.5" width="219.0" height="169.0" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="110.0" y="19.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">Matching High</text>
+<text x="110.0" y="34.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#6b7280">bearish reversal - 2 candles</text>
+<line x1="29.0" y1="126.1" x2="29.0" y2="150.3" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="22.0" y="131.5" width="14.0" height="13.4" fill="#b6bcc6"/>
+<line x1="63.0" y1="115.4" x2="63.0" y2="139.5" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="56.0" y="120.8" width="14.0" height="13.4" fill="#b6bcc6"/>
+<line x1="97.0" y1="104.7" x2="97.0" y2="128.8" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="90.0" y="110.0" width="14.0" height="13.4" fill="#b6bcc6"/>
+<line x1="131.0" y1="53.7" x2="131.0" y2="112.7" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="124.0" y="56.4" width="14.0" height="53.6" fill="#16a34a"/>
+<line x1="165.0" y1="55.1" x2="165.0" y2="80.5" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="158.0" y="56.4" width="14.0" height="21.5" fill="#16a34a"/>
+<line x1="202.0" y1="48.0" x2="202.0" y2="70.0" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M196.0,68.0 L202.0,77.0 L208.0,68.0 Z" fill="#dc2626"/>
+</svg>

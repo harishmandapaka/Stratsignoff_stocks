@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170" role="img" aria-label="Morning Star">
+<title>Morning Star: bullish reversal</title>
+<rect x="0.5" y="0.5" width="219.0" height="169.0" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="110.0" y="19.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">Morning Star</text>
+<text x="110.0" y="34.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#6b7280">bullish reversal - 3 candles</text>
+<line x1="26.2" y1="53.7" x2="26.2" y2="74.4" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="19.2" y="58.3" width="14.0" height="11.5" fill="#b6bcc6"/>
+<line x1="54.5" y1="62.9" x2="54.5" y2="83.6" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="47.5" y="67.5" width="14.0" height="11.5" fill="#b6bcc6"/>
+<line x1="82.8" y1="72.1" x2="82.8" y2="92.8" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="75.8" y="76.7" width="14.0" height="11.5" fill="#b6bcc6"/>
+<line x1="111.2" y1="85.9" x2="111.2" y2="136.5" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="104.2" y="88.2" width="14.0" height="46.0" fill="#dc2626"/>
+<line x1="139.5" y1="137.6" x2="139.5" y2="150.3" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="132.5" y="141.1" width="14.0" height="4.6" fill="#dc2626"/>
+<line x1="167.8" y1="97.4" x2="167.8" y2="141.1" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="160.8" y="99.7" width="14.0" height="39.1" fill="#16a34a"/>
+<line x1="202.0" y1="113.7" x2="202.0" y2="91.7" stroke="#16a34a" stroke-width="2.5"/>
+<path d="M196.0,93.7 L202.0,84.7 L208.0,93.7 Z" fill="#16a34a"/>
+</svg>

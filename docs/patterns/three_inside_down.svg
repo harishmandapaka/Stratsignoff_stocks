@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170" role="img" aria-label="Three Inside Down">
+<title>Three Inside Down: bearish reversal</title>
+<rect x="0.5" y="0.5" width="219.0" height="169.0" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="110.0" y="19.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">Three Inside Down</text>
+<text x="110.0" y="34.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#6b7280">bearish reversal - 3 candles</text>
+<line x1="26.2" y1="126.1" x2="26.2" y2="150.3" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="19.2" y="131.5" width="14.0" height="13.4" fill="#b6bcc6"/>
+<line x1="54.5" y1="115.4" x2="54.5" y2="139.5" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="47.5" y="120.8" width="14.0" height="13.4" fill="#b6bcc6"/>
+<line x1="82.8" y1="104.7" x2="82.8" y2="128.8" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="75.8" y="110.0" width="14.0" height="13.4" fill="#b6bcc6"/>
+<line x1="111.2" y1="53.7" x2="111.2" y2="112.7" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="104.2" y="56.4" width="14.0" height="53.6" fill="#16a34a"/>
+<line x1="139.5" y1="64.5" x2="139.5" y2="83.2" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="132.5" y="69.8" width="14.0" height="10.7" fill="#dc2626"/>
+<line x1="167.8" y1="80.5" x2="167.8" y2="120.8" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="160.8" y="83.2" width="14.0" height="34.9" fill="#dc2626"/>
+<line x1="202.0" y1="104.1" x2="202.0" y2="126.1" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M196.0,124.1 L202.0,133.1 L208.0,124.1 Z" fill="#dc2626"/>
+</svg>
