@@ -3158,7 +3158,9 @@ Stratsignoff_stocks/
 │   ├── test_candle_check.py          candle check in the guard, the engine, MCP and the commands
 │   ├── test_history_and_calendar.py  market calendar, stock history, corrections of the stock tests
 │   └── test_paper.py                 paper trading
-├── .github/workflows/ci.yml          CI: ruff and pytest on Python 3.10 to 3.13, then a sign-off
+├── .github/                          files for GitHub
+│   ├── workflows/ci.yml              CI: ruff and pytest on Python 3.10 to 3.13, a sign-off, then the check "CI passed"
+│   └── pull_request_template.md      the checklist of each pull request
 ├── README.md                         this guide
 ├── CHANGELOG.md                      the changes of each version
 ├── CONTRIBUTING.md                   the rules for contributions
@@ -3285,6 +3287,7 @@ The look-ahead bias test uses the same idea as the lookahead analysis of freqtra
 ## 15. Contribute, security and license
 
 - To contribute, read [`CONTRIBUTING.md`](CONTRIBUTING.md). Each change must have tests. Each new check must have two tests. One test shows that the check can find an error. The other test shows that it gives no failure on correct input.
+- A change can go into `main` only through a pull request. GitHub Actions runs the CI workflow on each pull request. The workflow runs `ruff`, the unit tests on Python 3.10 to 3.13 and a sign-off of the example strategy. The last job, `CI passed`, is green only when all the other jobs pass. A pull request can merge only when `CI passed` is green and the branch has the latest commits of `main`. A rule of the repository blocks direct pushes, force pushes and the deletion of `main`, also for the maintainers. The steps are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - To report a vulnerability, use GitHub Security Advisories. Do not report it in a public issue. If an input makes the guard give ALLOW when the correct decision is REJECT or HALT, report it. Refer to [`SECURITY.md`](SECURITY.md).
 - stratsignoff has the MIT license. Refer to [`LICENSE`](LICENSE).
 
