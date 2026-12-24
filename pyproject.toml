@@ -30,8 +30,9 @@ yahoo = ["yfinance>=0.2.40"]
 stratsignoff = "stratsignoff.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/<your-github-user>/stratsignoff"
-Issues = "https://github.com/<your-github-user>/stratsignoff/issues"
+Homepage = "https://github.com/harishmandapaka/Stratsignoff_stocks"
+Repository = "https://github.com/harishmandapaka/Stratsignoff_stocks"
+Issues = "https://github.com/harishmandapaka/Stratsignoff_stocks/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
