@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170" role="img" aria-label="Bearish Island Reversal">
+<title>Bearish Island Reversal: bearish reversal</title>
+<rect x="0.5" y="0.5" width="219.0" height="169.0" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="110.0" y="19.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">Bearish Island Reversal</text>
+<text x="110.0" y="34.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#6b7280">bearish reversal - 3+ candles</text>
+<line x1="24.1" y1="124.7" x2="24.1" y2="150.3" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="17.1" y="130.4" width="14.0" height="14.2" fill="#b6bcc6"/>
+<line x1="48.4" y1="113.4" x2="48.4" y2="138.9" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="41.4" y="119.0" width="14.0" height="14.2" fill="#b6bcc6"/>
+<line x1="72.7" y1="102.0" x2="72.7" y2="127.6" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="65.7" y="107.7" width="14.0" height="14.2" fill="#b6bcc6"/>
+<line x1="97.0" y1="90.6" x2="97.0" y2="113.4" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="90.0" y="93.5" width="14.0" height="14.2" fill="#16a34a"/>
+<line x1="121.3" y1="56.6" x2="121.3" y2="79.3" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="114.3" y="62.2" width="14.0" height="11.4" fill="#16a34a"/>
+<line x1="145.6" y1="53.7" x2="145.6" y2="76.4" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="138.6" y="62.2" width="14.0" height="8.5" fill="#dc2626"/>
+<line x1="169.9" y1="90.6" x2="169.9" y2="119.0" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="162.9" y="93.5" width="14.0" height="22.7" fill="#dc2626"/>
+<line x1="202.0" y1="102.2" x2="202.0" y2="124.2" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M196.0,122.2 L202.0,131.2 L208.0,122.2 Z" fill="#dc2626"/>
+</svg>

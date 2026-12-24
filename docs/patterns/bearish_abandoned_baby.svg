@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170" role="img" aria-label="Bearish Abandoned Baby">
+<title>Bearish Abandoned Baby: bearish reversal</title>
+<rect x="0.5" y="0.5" width="219.0" height="169.0" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="110.0" y="19.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">Bearish Abandoned Baby</text>
+<text x="110.0" y="34.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#6b7280">bearish reversal - 3 candles</text>
+<line x1="26.2" y1="129.6" x2="26.2" y2="150.3" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="19.2" y="134.2" width="14.0" height="11.5" fill="#b6bcc6"/>
+<line x1="54.5" y1="120.4" x2="54.5" y2="141.1" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="47.5" y="125.0" width="14.0" height="11.5" fill="#b6bcc6"/>
+<line x1="82.8" y1="111.2" x2="82.8" y2="131.9" stroke="#b6bcc6" stroke-width="1.5"/>
+<rect x="75.8" y="115.8" width="14.0" height="11.5" fill="#b6bcc6"/>
+<line x1="111.2" y1="67.5" x2="111.2" y2="118.1" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="104.2" y="69.8" width="14.0" height="46.0" fill="#16a34a"/>
+<line x1="139.5" y1="53.7" x2="139.5" y2="62.9" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="132.5" y="58.1" width="14.0" height="1.6" fill="#16a34a"/>
+<line x1="167.8" y1="67.5" x2="167.8" y2="106.6" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="160.8" y="69.8" width="14.0" height="34.5" fill="#dc2626"/>
+<line x1="202.0" y1="90.3" x2="202.0" y2="112.3" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M196.0,110.3 L202.0,119.3 L208.0,110.3 Z" fill="#dc2626"/>
+</svg>
