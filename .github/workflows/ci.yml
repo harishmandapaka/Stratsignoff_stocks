@@ -1,8 +1,15 @@
 name: ci
 
+# Runs on each pull request and on each push to main. The rule of the repository for main
+# lets a pull request merge only when the job "CI passed" is green.
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -36,3 +43,18 @@ jobs:
         with:
           name: signoff-report
           path: signoff-report/
+
+  ci-passed:
+    # The one check that the rule for main requires. It runs after all the other jobs,
+    # also when one of them fails, and it passes only when each of them passes.
+    name: CI passed
+    if: always()
+    needs: [test, signoff-demo]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All jobs must pass
+        run: |
+          echo "test: ${{ needs.test.result }}"
+          echo "signoff-demo: ${{ needs.signoff-demo.result }}"
+          test "${{ needs.test.result }}" = "success"
+          test "${{ needs.signoff-demo.result }}" = "success"
