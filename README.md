@@ -2,14 +2,14 @@
 
 **A go-live sign-off for trading strategies and AI trading agents: stress scenarios, risk rules, P&L reconciliation, a pre-trade guard, a covered-call planner and candlestick patterns.**
 
-[![CI](https://github.com/<your-github-user>/stratsignoff/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-github-user>/stratsignoff/actions/workflows/ci.yml)
+[![CI](https://github.com/harishmandapaka/Stratsignoff_stocks/actions/workflows/ci.yml/badge.svg)](https://github.com/harishmandapaka/Stratsignoff_stocks/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
 
 A backtest shows the profit of a strategy on one price history. It does not show which market conditions you tested. It does not show if the strategy obeyed your risk rules on each bar, or if the accounting is correct.
 
-stratsignoff tests a trading strategy before you use it with actual money. It runs the strategy on many stress scenarios and examines your risk rules on each bar. Then it gives one verdict, PASS or FAIL, and an HTML report that shows the reasons. It also gives AI trading agents a pre-trade guard that uses the same risk policy. A covered-call planner chooses the call to sell for 7, 14 or 21 days. A pattern book of 108 candlestick patterns finds patterns in your prices and measures them.
+stratsignoff tests a trading strategy before you use it with actual money. It runs the strategy on many stress scenarios and examines your risk rules on each bar. Then it gives one verdict, PASS or FAIL, and an HTML report that shows the reasons. It also gives AI trading agents a pre-trade guard that uses the same risk policy. A covered-call planner chooses the call to sell for 7, 14 or 21 days. A pattern book of 108 candlestick patterns finds patterns in your prices and measures them. Paper trading runs your theories each trading day in virtual accounts without money, and a scorecard shows if they were correct.
 
 ```text
 $ stratsignoff demo
@@ -59,31 +59,22 @@ all_in_breakout          FAIL  conditions tested  93.3%  runs 20
    - [7.18 Choose a covered call for 7, 14 or 21 days](#718-choose-a-covered-call-for-7-14-or-21-days)
    - [7.19 Find candlestick patterns](#719-find-candlestick-patterns)
    - [7.20 Use the candle check in each decision](#720-use-the-candle-check-in-each-decision)
+   - [7.21 Test every feature on the prices of your stocks](#721-test-every-feature-on-the-prices-of-your-stocks)
+   - [7.22 Test your theories with paper trading](#722-test-your-theories-with-paper-trading)
 8. [Worked example: from FAIL to PASS](#8-worked-example-from-fail-to-pass)
 9. [Reference](#9-reference)
 10. [Troubleshooting](#10-troubleshooting)
 11. [Limits](#11-limits)
-12. [Project layout](#12-project-layout)
+12. [Directory structure](#12-directory-structure)
 13. [Roadmap](#13-roadmap)
 14. [Related projects](#14-related-projects)
 15. [Contribute, security and license](#15-contribute-security-and-license)
 
 ## 1. About this README
 
-This README uses ASD-STE100 Simplified Technical English (STE), Issue 9. STE is a controlled language for technical documents. It makes technical text clear for all readers, also for readers whose first language is not English.
+This README tells you how to install stratsignoff and how to use each feature. Each feature section gives the steps, the commands or the Python code, and the output. The outputs come from the examples, with the files in the folder `examples/`. The demo data in that folder ends on 2026-12-23.
 
-The text obeys these STE rules:
-
-- A sentence in a procedure has a maximum of 20 words.
-- A sentence in a description has a maximum of 25 words.
-- Each step in a procedure gives one instruction, in the active voice.
-- A paragraph has a maximum of 6 sentences.
-- A noun cluster has a maximum of 3 words.
-- One word has only one use. For example, "order" is always a trading order.
-
-The text also uses technical names, and technical verbs for computer processes, for example "install", "run", "clone" and "push". Code, commands and program output are not in STE. They show the exact text that you type or that the software shows.
-
-> **NOTE:** If your organization must have formal STE conformance, examine this text with a licensed STE checker.
+Code, commands and program output show the exact text that you type or that the software shows.
 
 ## 2. What stratsignoff does
 
@@ -104,6 +95,8 @@ Before a bank uses a trading model, a model risk team examines it. The team test
 | Candlestick pattern book | A knowledge graph of 108 candlestick patterns, a pattern scan at support levels and resistance levels, and statistics of each pattern on your prices | A pattern that you trust, but that did not work on your stock | [7.19](#719-find-candlestick-patterns) |
 | Candle check | Uses the pattern book in each stock decision: the guard, the MCP server, backtests, strategies and the covered-call planner | An order against the candles of the last 3 bars | [7.20](#720-use-the-candle-check-in-each-decision) |
 | Sign-off on stock history | Makes the stress scenarios from the daily history of your stock, with regime labels and stress events | A strategy that passes on synthetic prices, but not on the prices of your stock | [7.17](#717-use-actual-price-history) |
+| Paper trading | Virtual accounts without money. Your theories put orders each trading day, and a journal records their assessments and results | A theory that looks good in a backtest, but is not correct forward in time | [7.22](#722-test-your-theories-with-paper-trading) |
+| Stock tests | Runs every feature on the prices and option quotes of real stocks, and checks each result. The tests are in a separate private repository | A defect that only real market data shows, for example an expiration on a market holiday | [7.21](#721-test-every-feature-on-the-prices-of-your-stocks) |
 
 **One policy, two uses.** You write your risk limits one time, in one policy file. stratsignoff uses this policy in two places:
 
@@ -202,13 +195,13 @@ The MCP server uses only the Python standard library.
 2. Clone the repository:
 
    ```bash
-   git clone https://github.com/<your-github-user>/stratsignoff.git
+   git clone https://github.com/harishmandapaka/Stratsignoff_stocks.git
    ```
 
 3. Go into the project folder:
 
    ```bash
-   cd stratsignoff
+   cd Stratsignoff_stocks
    ```
 
 4. Make a virtual environment:
@@ -247,9 +240,10 @@ The MCP server uses only the Python standard library.
 
 ### 5.2 Install from a ZIP file
 
-1. Extract the ZIP file. The result is a folder with the name `stratsignoff`.
-2. Open a terminal in the `stratsignoff` folder.
-3. Do steps 4 to 7 of [5.1](#51-install-from-github).
+1. On the page https://github.com/harishmandapaka/Stratsignoff_stocks, click **Code**, then click **Download ZIP**.
+2. Extract the ZIP file. The result is a folder with the name `Stratsignoff_stocks-main`.
+3. Open a terminal in the `Stratsignoff_stocks-main` folder.
+4. Do steps 4 to 7 of [5.1](#51-install-from-github).
 
 ### 5.3 Install the development tools
 
@@ -1445,6 +1439,8 @@ To do a sign-off on the history of a stock:
        report: signoff-report/sma_cross_with_stop.html
    ```
 
+   In this example, the verdict is FAIL. The demo history has no period of high volatility, so its paths cannot test the regime `high_vol`. The conditions tested are 86.7%, less than the target of 90%. The targeted rounds can select the blocks of a regime, but they cannot make a regime that is not in the history. Use a longer history, or remove these conditions from the target with `--exclude`, for example `--exclude regime:high_vol`.
+
 3. To replay a run, use the same `--prices` and `--block` values. The HTML report shows the full `replay` command.
 
 To do the same sign-off in Python, give a `HistoryScenarios` object to `signoff()`:
@@ -2468,6 +2464,287 @@ The policy adds the rule `candle_conflict`. With `candle_check` `warn`, the rule
 
 > **CAUTION:** The candle check is context, not a forecast. Before you use it to block orders, measure the patterns on the prices of your stock with `candles stats`.
 
+### 7.21 Test every feature on the prices of your stocks
+
+The stock tests are an acceptance test of stratsignoff. They run every command, every option and the Python functions on the daily prices and the option quotes of real stocks. Then they check each result. Examples of checks:
+
+- Each option expiration is a trading day.
+- Each fill is between the bid price and the mid price.
+- The candle check on prices that stop at a date gives the same result as the candle check with `--as-of` at that date.
+- A replay gives the same failures as the sign-off.
+- The `--ticker` options give the same result as the same data in files.
+
+The tests are in six groups:
+
+| Group | Features |
+|---|---|
+| `g1` | Prices, stock view, support levels, resistance levels, and the covered-call planner with all its options |
+| `g2` | The candle check and the `candles` commands |
+| `g3` | The pre-trade guard with all its rules, `GuardedBroker` and the MCP server |
+| `g4` | Sign-off, demo and replay on the history of each stock, the backtest engine and the checks |
+| `g5` | The pattern book |
+| `g6` | Paper trading: replays of the theories with result checks, and the `paper` commands |
+
+The stock tests are not in this repository. They are in a separate private repository. If you have access to it, clone it into the folder `stock_tests/` of this repository:
+
+```bash
+git clone https://github.com/harishmandapaka/Stratsignoff_stock_tests.git stock_tests
+```
+
+Then do the steps in `stock_tests/README.md`. The file `.gitignore` of this repository includes the folder `stock_tests/`. Thus Git does not add the private tests to this public repository.
+
+The run on 2026-12-23 had 164 feature runs and 2,730 checks for MSFT, AMD, GOOGL, AVGO, CRDO and ARM. That run found 5 defects. The [CHANGELOG](CHANGELOG.md) lists the corrections.
+
+> **CAUTION:** The data of the stock tests comes from Yahoo Finance. It is for personal use only. Do not put it in a public repository.
+
+### 7.22 Test your theories with paper trading
+
+Paper trading uses virtual accounts with no money. You put orders into an account, and the account fills them at market prices. stratsignoff can also run your theories each trading day. Each theory puts its orders into its own account, and a journal records its assessments. After some weeks, the scorecard shows if each theory was correct.
+
+No order goes to a broker. The accounts are JSON files on your computer.
+
+| Part | What it does |
+|---|---|
+| Virtual account | Cash, stock and option positions, market and limit orders, protective stops, option expiration and assignment, fees and slippage. An independent check compares the cash and the positions with the fills. |
+| Pre-trade guard | Each order goes through the guard of the risk policy, with the candle check. The account keeps the rejected orders and their reasons. |
+| Theories | `candles` (the candle check), `covered_call` (the covered-call planner) and `strategy` (a stratsignoff strategy). Each theory has its own account. |
+| Journal | Each assessment and its result: a direction for a number of bars, a covered call that expires worthless, or a trade from the entry to the exit. |
+| Scorecard | For each theory: the hit rate against the base rate, the average result, and the predicted chance that a call expires worthless against the actual share. |
+
+#### The theories
+
+| Type | Assessment | Orders |
+|---|---|---|
+| `candles` | Each day with a candle bias: the price moves in the bias direction in `horizon` bars. | Buys when the candle check is bullish. Sells after `horizon` bars, at the stop, or when the candles become bearish. With `allow_short`, it also sells short. |
+| `covered_call` | Each call that it sells: the call expires worthless. The chance comes from the option prices. | Buys 100 shares with a stop, then sells the best call of the planner. At expiration, the shares can be called away. Then the theory buys them again. |
+| `strategy` | Each position, from the entry to the exit. | Runs the strategy on the history of each symbol, and follows its position. Each symbol gets an equal part of the account. |
+
+The orders of the theories stay inside the limits of the policy. When it is necessary, a theory makes the order smaller, or moves the stop nearer to the price. After a stop, a theory waits `cooldown` bars (default 5) before it buys the same symbol again.
+
+#### Replay past days
+
+A replay runs the daily cycle on each trading day of a period. It uses daily prices in files, and it uses only the bars up to each day. Use a replay to try a configuration before you start the daily run.
+
+1. Run the replay of the demo configuration. The demo data is in the folder `examples/paper_data/`:
+
+   ```bash
+   stratsignoff paper run --config examples/paper_demo.json --replay 2026-12-01 2026-12-23 > replay.log
+   ```
+
+2. Show the report:
+
+   ```bash
+   stratsignoff paper status --config examples/paper_demo.json
+   ```
+
+   Result:
+
+   ```text
+   # Paper trading report
+
+   Virtual accounts without money. Not investment advice.
+
+   | Theory | Start | Last day | Days | Equity | Return | Max drawdown | Buy-and-hold | Fills | Rejected orders |
+   |---|---|---|---|---|---|---|---|---|---|
+   | candle-swing | 2026-12-01 | 2026-12-23 | 17 | 100,000.00 | +0.00% | 0.00% | +0.71% | 0 | 0 |
+   | covered-calls | 2026-12-01 | 2026-12-23 | 17 | 100,044.97 | +0.04% | 0.16% | +0.71% | 4 | 0 |
+   | sma-trend | 2026-12-01 | 2026-12-23 | 17 | 98,988.79 | -1.01% | 1.26% | +0.71% | 7 | 0 |
+
+   ## Scorecard of the assessments
+
+   | Theory | Kind | Assessments | Scored | Hits | Hit rate | Base rate | Average result | Predicted keep |
+   |---|---|---|---|---|---|---|---|---|
+   | candle-swing | direction | 4 | 3 | 2 | 67% | 40% | +0.56% |  |
+   | covered-calls | covered_call | 2 | 1 | 1 | 100% |  |  | 78% |
+   | sma-trend | trade | 2 | 1 | 0 | 0% |  | -1.18% |  |
+
+   Hit rate: the share of scored assessments that were correct. Base rate: the share of all windows of the same length that moved in the same direction (a theory with an edge has a hit rate above the base rate). Predicted keep: the mean chance, from option prices, that the calls expire worthless; the hit rate of covered calls is the actual share.
+
+   ## candle-swing: positions
+
+   No positions.
+
+   ## covered-calls: positions
+
+   - DEMO: 100 at 99.83 (since 2026-12-02), stop 91.84
+   - DEMO261231C00102000: -1 at 0.19 (since 2026-12-18)
+
+   ## sma-trend: positions
+
+   - DEMO: 488 at 101.59 (since 2026-12-11), stop 97.79
+   ```
+
+The hit rate is the share of the scored assessments that were correct. The base rate is the share of all periods of the same length that moved in the same direction. A theory with an edge has a hit rate that is higher than the base rate. A short period proves little: wait for many assessments before you trust a theory.
+
+#### Put orders into an account
+
+The `paper` commands put one order into an account. The default account is `manual`. A market order fills at the last price. Each order goes through the pre-trade guard.
+
+1. Buy 100 shares with a stop:
+
+   ```bash
+   stratsignoff paper order --config examples/paper_demo.json --symbol DEMO --side buy --qty 100 --stop 95
+   ```
+
+   Result:
+
+   ```text
+   P000001  FILLED  buy 100 DEMO at 100.56
+   account manual: cash 89,943.99, equity 99,997.99
+   ```
+
+2. Sell the best covered call of the planner:
+
+   ```bash
+   stratsignoff paper sell-call --config examples/paper_demo.json --symbol DEMO
+   ```
+
+   Result:
+
+   ```text
+   best call: 2026-12-31 103 (7-day, delta 0.23, keep 78%)
+   P000002  FILLED  sell 1 DEMO261231C00103000 at 0.40
+   account manual: cash 89,983.34, equity 99,996.34
+   ```
+
+3. Show the account, its last fills and the result of the check:
+
+   ```bash
+   stratsignoff paper status --config examples/paper_demo.json --account manual
+   ```
+
+   Result:
+
+   ```text
+   {
+     "name": "manual",
+     "start": "2026-12-23",
+     "last": "2026-12-23",
+     "days": 1,
+     "start_cash": 100000.0,
+     "equity": 99996.34,
+     "return": -3.7e-05,
+     "max_drawdown": 0.0,
+     "fills": 2,
+     "orders": 2,
+     "rejected": 0,
+     "realized": 0.0,
+     "fees": 0.65,
+     "positions": {
+       "DEMO": 100.0,
+       "DEMO261231C00103000": -1.0
+     }
+   }
+     2026-12-23  DEMO                        100 at     100.56  market
+     2026-12-23  DEMO261231C00103000          -1 at       0.40  option quotes
+   check: OK
+   ```
+
+An order that the guard rejects does not fill. The command shows the violations, and gives the exit code 2.
+
+The `paper` command has these commands:
+
+| Command | Description |
+|---|---|
+| `paper run` | Runs the theories. With `--once`: one cycle now. With `--replay FROM TO`: each trading day of the period. With no option: each trading day after `run_at`, until you push Ctrl+C. |
+| `paper status` | Shows the report: the accounts, the scorecard and the positions. With `--account NAME`: one account, its last fills, its open orders and the check. |
+| `paper order` | Puts a stock order: `--symbol`, `--side buy` or `sell`, `--qty`, and optional `--stop` and `--limit`. |
+| `paper sell-call` | Sells a covered call: the best call of the planner, or the call of `--strike` and `--expiration`. |
+| `paper close` | Closes one position (a stock or an OCC option symbol) at the last price. |
+| `paper cancel` | Cancels an open limit order or a pending order: `--id`. |
+
+All `paper` commands have the option `--config FILE`. The order commands also have `--account NAME` (default `manual`) and `--as-of DATE` (for prices in files).
+
+#### Run it each trading day
+
+1. Install the package `yfinance`:
+
+   ```bash
+   pip install yfinance
+   ```
+
+2. Copy the file `examples/paper.json` to `paper.json`. Edit the watchlist, the policy and the theories.
+3. Start the daily run. The run does one cycle each trading day at `run_at` (16:15 New York time), after the market close:
+
+   ```bash
+   stratsignoff paper run --config paper.json
+   ```
+
+4. Keep the command running. To stop it, push Ctrl+C.
+5. Each day, read the file `paper/report.md`, or run `stratsignoff paper status --config paper.json`.
+
+You can also use a scheduler in place of the loop. Run `stratsignoff paper run --config paper.json --once` each weekday after 16:15 New York time. For example, use this crontab line on Linux or macOS:
+
+```text
+20 16 * * 1-5 cd /path/to/your/folder && stratsignoff paper run --config paper.json --once
+```
+
+A second run on the same day does nothing. The cycle also processes the accounts of manual orders: their stops, limit orders and expirations.
+
+#### Configuration
+
+This is the file `examples/paper.json`:
+
+```json
+{
+  "dir": "paper",
+  "watchlist": ["MSFT", "AMD", "GOOGL", "AVGO", "CRDO", "ARM"],
+  "data": {"source": "yahoo"},
+  "policy": {"max_order_notional": 60000, "max_position_notional": 60000, "max_gross_leverage": 1.0,
+             "require_stop": true, "max_stop_distance_pct": 0.10, "candle_check": "warn"},
+  "account": {"cash": 100000, "fee_per_share": 0.0, "fee_per_contract": 0.65, "slippage_bps": 2.0,
+              "option_spread": 0.10, "fill": "next_open"},
+  "run_at": "16:15",
+  "theories": [
+    {"name": "candle-swing", "type": "candles", "horizon": 5, "position_pct": 0.10, "stop_atr": 2.0, "cooldown": 5},
+    {"name": "covered-calls", "type": "covered_call", "cash": 300000, "tenors": [7, 14, 21], "stop_pct": 0.08,
+     "cooldown": 5, "model_vol_ratio": 0.6},
+    {"name": "sma-trend", "type": "strategy", "strategy": "builtin:sma_cross_with_stop"}
+  ]
+}
+```
+
+| Field | Description |
+|---|---|
+| `dir` | The folder of the accounts, the journal, the report and the log. The path is relative to the current folder. |
+| `watchlist` | The symbols of the theories. A theory can have its own `watchlist`. |
+| `data` | `{"source": "yahoo"}` for daily prices, quotes and events from Yahoo Finance. `{"source": "csv", "folder": "..."}` for files: `SYMBOL.csv`, and optional `chains/SYMBOL_chain.csv` and `events.json`. The folder is relative to the configuration file. |
+| `policy` | The risk policy: the fields of [7.12](#712-write-a-risk-policy), or the name of a policy file. |
+| `account` | The start cash, the fees, the slippage, the spread of model option prices and the fill rule of the theories (`next_open` or `close`). A theory can have its own `cash`. |
+| `run_at` | The time of the daily run, New York time. |
+| `theories` | The theories: `name`, `type` and the parameters of the type. |
+
+The theories have these parameters:
+
+| Type | Parameter | Default | Description |
+|---|---|---|---|
+| `candles` | `horizon` | 5 | The bars of the assessment and of the position. |
+| `candles` | `position_pct` | 0.10 | The part of the equity for each position. |
+| `candles` | `stop_atr` | 2.0 | The stop distance in ATR. |
+| `candles` | `min_score` | 2.0 | The score that sets a bias. |
+| `candles` | `allow_short` | `false` | Also sell short when the candles are bearish. |
+| `covered_call` | `tenors` | `[7, 14, 21]` | The tenors of the planner. |
+| `covered_call` | `shares` | 100 | The shares to own for each symbol. |
+| `covered_call` | `stop_pct` | 0.08 | The stop of the shares, below the price. |
+| `covered_call` | `model_vol_ratio` | 0.6 | Without quotes: the volatility of the model prices is this ratio × the realized volatility. |
+| `strategy` | `strategy` | `builtin:sma_cross_with_stop` | The strategy: `builtin:name`, `file.py:ClassName` or `package.module:ClassName`. |
+| All | `cooldown` | 5 | The bars to wait after a stop before a new position in the same symbol. |
+| All | `trade` | `true` | With `false`, the theory records its assessments, but puts no orders. |
+
+#### How orders fill
+
+| Order | Fill |
+|---|---|
+| Market order of a theory | At the open of the next bar, with the slippage (`"fill": "next_open"`). With `"fill": "close"`: at the close of the decision bar. |
+| Manual market order | At the last price, with the slippage. |
+| Limit order (stock) | At once if the price is at the limit or better. If not, the order stays open until a bar reaches the limit. The fill is at the limit, or at the open if the bar opens past the limit. |
+| Stop | When a bar reaches the stop: at the stop, or at the open if the bar opens past the stop. |
+| Option | At the quotes of the day: to sell, the mid price minus 0.25 × the spread. Without quotes: a Black-Scholes price, with the spread `option_spread`. |
+| Expiration | At the close of the expiration day. A short call in the money is assigned: the shares go at the strike price. Other options settle at their intrinsic value. |
+| Short call without shares | The account buys back the call at the ask price, on the same day. |
+
+> **CAUTION:** Paper results are not actual results. The fills, the quotes and the model prices are estimates. The data of Yahoo Finance is for personal use only.
+
 ## 8. Worked example: from FAIL to PASS
 
 This example shows the full workflow with a new strategy. The strategy buys a dip in an up-trend. The first version has a defect. The sign-off finds the defect, the replay shows the bars, and a change of one line corrects the defect.
@@ -2623,6 +2900,7 @@ The verdict is PASS. The `stop_behaviour` conditions now have bars, and the test
 | `stratsignoff check-order --order FILE --portfolio FILE` | Examine one order. | `--policy`, `--prices`, `--as-of` |
 | `stratsignoff covered-call --prices FILE` | Choose a covered call for 7, 14 or 21 days. | Refer to [7.18](#options-of-the-covered-call-command). |
 | `stratsignoff candles COMMAND` | Use the pattern book. The commands are `check`, `scan`, `stats`, `info`, `list` and `export`. | Refer to [7.19](#options-of-the-candles-command) and [7.20](#720-use-the-candle-check-in-each-decision). |
+| `stratsignoff paper COMMAND` | Paper trading. The commands are `run`, `status`, `order`, `sell-call`, `close` and `cancel`. | Refer to [7.22](#722-test-your-theories-with-paper-trading). |
 | `stratsignoff mcp` | Start the MCP server. | `--policy` |
 
 To show the options of a command, add `--help`, for example `stratsignoff run --help`. You can also use `python -m stratsignoff` in place of `stratsignoff`.
@@ -2637,6 +2915,7 @@ To show the options of a command, add `--help`, for example `stratsignoff run --
 | `check-order` | ALLOW | An error occurred. | REJECT, HALT or an incorrect command line |
 | `covered-call` | The plan has a best call. | An error occurred. | No call passes the filters, or an incorrect command line |
 | `candles` | The command completed. For `candles check --action`: AGREE or NEUTRAL. | An error occurred, or no pattern has the name. | `candles check --action`: CONFLICT. Also an incorrect command line. |
+| `paper` | The command completed. For an order: FILLED, OPEN or PENDING. | An error occurred, or the account check found a problem. | For an order: REJECTED or CANCELED. Also an incorrect command line. |
 | `mcp` | The input stream closed. | An error occurred. | Incorrect command line |
 
 ### 9.3 Snapshot fields
@@ -2739,6 +3018,7 @@ The package `stratsignoff` exports these names:
 | `candle_check`, `CandleCheck`, `CandleTimeline`, `Evidence`, `ACTIONS`, `action_direction`, `order_direction` | The candle check of a decision. | [7.20](#720-use-the-candle-check-in-each-decision) |
 | `CandleRule`, `no_trade_against_candles`, `config_for_rules` | The candle rule of backtests, and the engine configuration for a list of rules. | [7.20](#use-the-candle-check-in-a-strategy-and-in-a-sign-off) |
 | `prices_until`, `fetch_yahoo_prices` | Daily prices up to a date, and daily prices from Yahoo Finance. | [7.19](#find-patterns-in-your-prices) |
+| `PaperAccount`, `PaperConfig`, `Journal`, `CsvFeed`, `YahooFeed`, `run_cycle`, `replay`, `run_forever`, `parse_occ`, `occ_symbol` | Paper trading: virtual accounts, the configuration, the journal of assessments, the price feeds and the runs. | [7.22](#722-test-your-theories-with-paper-trading) |
 
 The module `stratsignoff.report` contains `write_all`, `write_html`, `write_junit` and `write_json`. The module `stratsignoff.examples` contains the built-in strategies `SmaCrossWithStop`, `LeakyMomentum` and `AllInBreakout`.
 
@@ -2801,37 +3081,188 @@ Read these limits before you use the results:
 - The pattern statistics use one stock and one period. Matches that are near each other share bars. When you test many patterns, some get high values by chance.
 - stratsignoff is version 0.1.0, with the status Alpha. The API can change.
 
-## 12. Project layout
+## 12. Directory structure
+
+This section defines the folders and the files of the repository. It also defines the folders and the files that stratsignoff makes when you use it. The root folder has the name of the repository, `Stratsignoff_stocks`. The Python package and the command have the name `stratsignoff`.
+
+### 12.1 Folders and files in Git
 
 ```text
-stratsignoff/
-├── src/stratsignoff/
-│   ├── scenarios.py    stress scenarios, scenarios from stock history, CSV loader, OHLC sanity check
-│   ├── strategy.py     Strategy and Context
-│   ├── engine.py       backtest engine: next-open fills, slippage, fees, stops, halts
-│   ├── rules.py        Limit, Prohibit, TimeLimit and the built-in risk rules
-│   ├── checklist.py    Dimension, Combination, Checklist
-│   ├── reconcile.py    independent P&L reconciliation (shadow ledger)
-│   ├── lookahead.py    look-ahead bias test
-│   ├── signoff.py      random phase, targeted rounds, verdict
-│   ├── report.py       HTML, JUnit XML and JSON reports
-│   ├── policy.py       risk policy, and risk rules from the policy
-│   ├── guard.py        pre-trade guard and GuardedBroker
-│   ├── covered_call.py covered-call planner: trend, levels, option scores
-│   ├── candle_book.py  pattern book (knowledge graph): queries, images, reference page, export
-│   ├── candles.py      candlestick pattern rules, pattern scan, pattern statistics
-│   ├── candle_check.py candle check of a decision: evidence, score, bias, verdict
-│   ├── market_calendar.py US market holidays and trading days
-│   ├── data/           candle_patterns.json: the pattern book
-│   ├── mcp_server.py   MCP server (stdio, standard library only)
-│   ├── examples.py     built-in strategies
-│   └── cli.py          command line
-├── examples/           policy, orders, portfolios, MCP configuration, strategy template, guarded agent,
-│                       demo stock and option chain for the covered-call planner
-├── docs/               concepts, landscape survey, sample reports, pattern reference page, pattern images and graph files
-├── tests/              unit tests
-└── .github/workflows/  CI workflow
+Stratsignoff_stocks/
+├── src/stratsignoff/                 the Python package
+│   ├── __init__.py                   the Python API
+│   ├── __main__.py                   makes "python -m stratsignoff" work
+│   ├── cli.py                        the command stratsignoff and its subcommands
+│   ├── strategy.py                   Strategy and Context: the base class of a strategy
+│   ├── examples.py                   the built-in strategies of the demo
+│   ├── scenarios.py                  stress scenarios, scenarios from stock history, CSV loader
+│   ├── engine.py                     backtest engine: next-open fills, slippage, fees, stops, halts
+│   ├── rules.py                      Limit, Prohibit, TimeLimit and the built-in risk rules
+│   ├── checklist.py                  market-condition checklist
+│   ├── reconcile.py                  independent P&L reconciliation (shadow ledger)
+│   ├── lookahead.py                  look-ahead bias test
+│   ├── signoff.py                    random phase, targeted rounds, verdict
+│   ├── report.py                     HTML, JUnit XML and JSON reports
+│   ├── policy.py                     risk policy, and risk rules from the policy
+│   ├── guard.py                      pre-trade guard and GuardedBroker
+│   ├── mcp_server.py                 MCP server for AI agents (stdio)
+│   ├── covered_call.py               covered-call planner: trend, levels, option scores
+│   ├── market_calendar.py            US market holidays and trading days
+│   ├── candles.py                    pattern rules, pattern scan, pattern statistics
+│   ├── candle_book.py                pattern book (knowledge graph): queries, images, export
+│   ├── candle_check.py               candle check of a decision: evidence, score, bias, verdict
+│   ├── paper.py                      paper trading: accounts, price feeds, theories, journal, daily run
+│   └── data/candle_patterns.json     the pattern book: 108 patterns, rules, examples and links
+├── examples/                         files that you can copy and change
+│   ├── my_strategy.py                strategy template
+│   ├── policy.json                   risk policy
+│   ├── order_ok.json                 an order that the guard allows
+│   ├── order_bad.json                an order that the guard rejects
+│   ├── portfolio.json                a portfolio for check-order
+│   ├── portfolio_covered.json        a portfolio with 100 shares of DEMO
+│   ├── guarded_agent.py              an agent that sends its orders through GuardedBroker
+│   ├── mcp.json                      MCP configuration for an AI agent
+│   ├── demo_prices.csv               daily prices of DEMO, a synthetic stock (generated)
+│   ├── demo_chain.csv                option quotes of DEMO (generated)
+│   ├── make_covered_call_demo.py     makes demo_prices.csv and demo_chain.csv
+│   ├── paper.json                    paper trading: six stocks, data from Yahoo Finance
+│   ├── paper_demo.json               paper trading: DEMO, data from paper_data/
+│   └── paper_data/                   the data folder of paper_demo.json
+│       ├── DEMO.csv                  daily prices (a copy of demo_prices.csv)
+│       ├── chains/DEMO_chain.csv     option quotes (a copy of demo_chain.csv)
+│       └── events.json               earnings date, ex-dividend date and dividend
+├── docs/
+│   ├── concepts.md                   the concepts and the modules that contain them
+│   ├── landscape.md                  survey of 16 open-source trading projects
+│   ├── candlestick-patterns.md       reference page of the pattern book (generated)
+│   ├── candle-knowledge-graph.json   the pattern book as nodes and edges (generated)
+│   ├── candle-knowledge-graph.mmd    the graph in Mermaid format (generated)
+│   ├── candle-knowledge-graph.dot    the graph in Graphviz DOT format (generated)
+│   ├── patterns/                     <pattern id>.svg for each pattern, cheat-sheet.svg (generated)
+│   └── sample-report/                sample output (generated)
+│       ├── <strategy>.html           sign-off report of each built-in strategy
+│       ├── <strategy>.json           the same report as JSON
+│       ├── <strategy>.junit.xml      the same report as JUnit XML
+│       ├── candle_check_demo.json    candle check of DEMO
+│       ├── candles_demo_scan.json    pattern scan of DEMO
+│       ├── candles_demo_stats.json   pattern statistics of DEMO
+│       └── covered_call_demo.json    covered-call plan of DEMO
+├── tests/                            unit tests: synthetic data, no internet
+│   ├── __init__.py
+│   ├── test_scenarios.py             stress scenarios and block bootstrap
+│   ├── test_checks.py                risk rules, checklist, P&L reconciliation, engine
+│   ├── test_signoff.py               sign-off verdicts, exclusions and reports
+│   ├── test_guard.py                 pre-trade guard, GuardedBroker and MCP
+│   ├── test_covered_call.py          covered-call planner
+│   ├── test_candles.py               pattern book, pattern scan and pattern statistics
+│   ├── test_candle_check.py          candle check in the guard, the engine, MCP and the commands
+│   ├── test_history_and_calendar.py  market calendar, stock history, corrections of the stock tests
+│   └── test_paper.py                 paper trading
+├── .github/workflows/ci.yml          CI: ruff and pytest on Python 3.10 to 3.13, then a sign-off
+├── README.md                         this guide
+├── CHANGELOG.md                      the changes of each version
+├── CONTRIBUTING.md                   the rules for contributions
+├── SECURITY.md                       how to report a vulnerability
+├── LICENSE                           the MIT license
+├── pyproject.toml                    package data, dependencies, the command, pytest and ruff settings
+└── .gitignore                        keeps build files, reports, paper accounts and the private stock tests out of Git
 ```
+
+- `<strategy>` is `sma_cross_with_stop`, `leaky_momentum` or `all_in_breakout`.
+- A file or a folder with the mark "(generated)" comes from a command. Do not edit it. Section [12.5](#125-make-the-generated-files-again) gives the commands.
+- The code of the package is only in `src/stratsignoff/`. The data files of the package are in `src/stratsignoff/data/`, because the package installs only the files `data/*.json`.
+- The unit tests in `tests/` and the files in `examples/` use only synthetic data. The market data of real stocks stays out of Git (section [12.3](#123-folders-and-files-that-stratsignoff-makes)).
+
+### 12.2 Modules of each feature
+
+| Feature | Files | Command | Section |
+|---|---|---|---|
+| Sign-off of a strategy | `strategy.py`, `scenarios.py`, `engine.py`, `rules.py`, `checklist.py`, `reconcile.py`, `lookahead.py`, `signoff.py`, `report.py`, `examples.py` | `run`, `demo`, `replay` | [7.1](#71-do-a-sign-off-of-a-strategy) to [7.11](#711-replay-one-run), [7.16](#716-add-the-sign-off-to-ci), [7.17](#717-use-actual-price-history) |
+| Pre-trade guard | `policy.py`, `guard.py` | `check-order` | [7.12](#712-write-a-risk-policy) to [7.14](#714-connect-the-guard-to-your-broker) |
+| MCP server for AI agents | `mcp_server.py` | `mcp` | [7.15](#715-connect-an-ai-agent-with-mcp) |
+| Covered-call planner | `covered_call.py`, `market_calendar.py` | `covered-call` | [7.18](#718-choose-a-covered-call-for-7-14-or-21-days) |
+| Candlestick pattern book | `candles.py`, `candle_book.py`, `data/candle_patterns.json` | `candles scan`, `stats`, `info`, `list`, `export` | [7.19](#719-find-candlestick-patterns) |
+| Candle check | `candle_check.py` | `candles check`, `check-order --prices` | [7.20](#720-use-the-candle-check-in-each-decision) |
+| Paper trading | `paper.py` | `paper run`, `status`, `order`, `sell-call`, `close`, `cancel` | [7.22](#722-test-your-theories-with-paper-trading) |
+| Command line | `cli.py`, `__main__.py` | `stratsignoff` | [9.1](#91-commands) |
+| Python API | `__init__.py` | none | [9.7](#97-python-api) |
+| Stock tests | a separate private repository, cloned into `stock_tests/` | `python stock_tests/run_all.py` | [7.21](#721-test-every-feature-on-the-prices-of-your-stocks) |
+
+All the modules are in `src/stratsignoff/`.
+
+### 12.3 Folders and files that stratsignoff makes
+
+The commands make these folders and files. The file `.gitignore` keeps them out of Git.
+
+| Folder or file | Made by | Contents |
+|---|---|---|
+| `signoff-report/` | `stratsignoff run` and `stratsignoff demo` (option `--out`) | `<strategy>.html`, `<strategy>.json` and `<strategy>.junit.xml` |
+| `pattern-book/` | `stratsignoff candles export` (option `--out`) | The reference page, the pattern images and the graph files |
+| `audit*.jsonl` | `GuardedBroker(audit_path=...)`, for example `audit.jsonl` of `examples/guarded_agent.py` | One line for each order: the order, the decision of the guard and if the order went to the broker |
+| `paper/` | `stratsignoff paper` with `examples/paper.json` (the field `dir`) | The paper accounts, the journal, the log and the report |
+| `paper-demo/` | `stratsignoff paper` with `examples/paper_demo.json` | The same files for the demo |
+| `replay.log` | The replay example of section [7.22](#722-test-your-theories-with-paper-trading) | The output of the replay |
+| `stock_tests/` | A clone of the private repository of the stock tests (section [7.21](#721-test-every-feature-on-the-prices-of-your-stocks)) | The stock tests, their data in `stock_tests/data/` and their results in `stock_tests/out/` |
+| `build/`, `dist/`, `*.egg-info/`, `.venv/`, `__pycache__/`, `.pytest_cache/`, `.ruff_cache/` | Python, pip, pytest and ruff | Build files and caches |
+
+The folder of a paper-trading configuration:
+
+```text
+paper/                        the field "dir" of the configuration, from the current folder
+├── accounts/
+│   ├── <theory name>.json    the virtual account of each theory, for example candle-swing.json
+│   └── manual.json           the account of your own orders (option --account, default manual)
+├── journal.json              each assessment of the theories, and its result
+├── log.jsonl                 one line for each daily cycle
+└── report.md                 the scorecard: return, hit rate against the base rate, positions
+```
+
+A paper-trading configuration with `"data": {"source": "csv", "folder": "..."}` reads a data folder with the layout of `examples/paper_data/`: the daily prices of each stock in `<SYMBOL>.csv`, the option quotes in `chains/<SYMBOL>_chain.csv` and the event dates in `events.json`. The path of the folder is relative to the configuration file.
+
+The options `--json` and `--order-out` write a file where you tell them to. The file `.gitignore` does not include these files.
+
+> **CAUTION:** Do not put the folders `stock_tests/` or `paper/` in a public repository. The data of Yahoo Finance is for personal use only.
+
+### 12.4 Where to put your own files
+
+| To do this | Use this file or folder | Section |
+|---|---|---|
+| Write a strategy | Copy `examples/my_strategy.py` into your project. Run `stratsignoff run <file>.py:<Class>`. | [7.2](#72-write-a-strategy) |
+| Set your risk limits | Copy `examples/policy.json`. Give the copy with `--policy`. | [7.12](#712-write-a-risk-policy) |
+| Use the prices of a stock | A CSV file with the columns `date`, `open`, `high`, `low`, `close` and, optionally, `volume`. Give it with `--prices`. | [7.17](#717-use-actual-price-history) |
+| Use the option quotes of your broker | A CSV file with the columns `expiration`, `strike`, `bid` and `ask`, and optionally `type`, `iv` and `open_interest`. Give it with `--chain`. | [7.18](#718-choose-a-covered-call-for-7-14-or-21-days) |
+| Do paper trading | Copy `examples/paper.json` to `paper.json` in the folder where you run `stratsignoff paper`. The accounts go into `paper/` in that folder. | [7.22](#722-test-your-theories-with-paper-trading) |
+| Do paper trading on your own data files | A data folder with the layout of `examples/paper_data/`. | [7.22](#722-test-your-theories-with-paper-trading) |
+| Run the stock tests | Clone the private repository of the stock tests into `stock_tests/`. Then do the steps in `stock_tests/README.md`. | [7.21](#721-test-every-feature-on-the-prices-of-your-stocks) |
+| Add or change a candlestick pattern | `src/stratsignoff/data/candle_patterns.json` and the `_RULES` table of `src/stratsignoff/candles.py` | [7.19](#719-find-candlestick-patterns) |
+| Add a test | `tests/test_<feature>.py` | [15](#15-contribute-security-and-license) |
+
+### 12.5 Make the generated files again
+
+When you change the source of a generated file, run these commands from the root folder of the repository:
+
+```bash
+# the pattern files of docs/ (source: src/stratsignoff/data/candle_patterns.json)
+stratsignoff candles export --out docs
+
+# the demo data of examples/ (source: examples/make_covered_call_demo.py)
+python examples/make_covered_call_demo.py
+cp examples/demo_prices.csv examples/paper_data/DEMO.csv
+cp examples/demo_chain.csv examples/paper_data/chains/DEMO_chain.csv
+
+# the sample output of docs/sample-report/
+stratsignoff demo --out docs/sample-report
+stratsignoff candles check --prices examples/demo_prices.csv --symbol DEMO --as-of 2026-12-15 \
+  --json docs/sample-report/candle_check_demo.json
+stratsignoff candles scan --prices examples/demo_prices.csv --symbol DEMO \
+  --json docs/sample-report/candles_demo_scan.json
+stratsignoff candles stats --prices examples/demo_prices.csv --symbol DEMO \
+  --json docs/sample-report/candles_demo_stats.json
+stratsignoff covered-call --prices examples/demo_prices.csv --chain examples/demo_chain.csv --symbol DEMO \
+  --earnings 2027-01-13 --ex-dividend 2027-01-07 --dividend 0.25 --json docs/sample-report/covered_call_demo.json
+```
+
+Then run `pytest -q`, and add the changed files to your commit.
 
 ## 13. Roadmap
 
