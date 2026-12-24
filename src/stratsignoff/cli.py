@@ -1,4 +1,4 @@
-"""Command line: stratsignoff demo | run | replay | check-order | covered-call | candles | mcp"""
+"""Command line: stratsignoff demo | run | replay | check-order | covered-call | candles | paper | mcp"""
 from __future__ import annotations
 
 import argparse
@@ -101,6 +101,109 @@ def _covered_call(a) -> int:
             json.dump(plan.order(), f, indent=2)
         print(f"order: {a.order_out}")
     return 0 if plan.best is not None else 2
+
+
+def _paper(a) -> int:
+    """stratsignoff paper run | status | order | sell-call | close | cancel"""
+    from .paper import (PaperAccount, PaperConfig, _guard, make_feed, occ_symbol, parse_occ, replay, run_cycle,
+                        run_forever, write_report)
+    try:
+        cfg = PaperConfig.from_json(a.config)
+        if a.paper_cmd == "run":
+            if a.replay:
+                replay(cfg, a.replay[0], a.replay[1])
+                print(f"report: {cfg.dir}/report.md")
+            elif a.once:
+                run_cycle(cfg, make_feed(cfg.data))
+                print(f"report: {cfg.dir}/report.md")
+            else:
+                run_forever(cfg)
+            return 0
+        if a.paper_cmd == "status":
+            feed = make_feed(cfg.data)
+            if a.account:
+                acct = PaperAccount.load(cfg.account_path(a.account))
+                print(json.dumps(acct.summary(), indent=2))
+                for f in acct.state["fills"][-10:]:
+                    print(f"  {f['date']}  {f['symbol']:<22}{f['qty']:>9g} at {f['price']:>10.2f}  {f['reason']}")
+                for x in acct.state["pending"] + acct.state["open_orders"]:
+                    o = x["order"]
+                    print(f"  open {x['id']}  {o['side']} {o['qty']:g} {o['symbol']}"
+                          + (f" limit {o['limit_price']}" if o.get("limit_price") is not None else " at the next open"))
+                problems = acct.verify()
+                print("check: " + ("OK" if not problems else "; ".join(problems)))
+                return 0 if not problems else 1
+            print(write_report(cfg, feed))
+            return 0
+        feed = make_feed(cfg.data, as_of=a.as_of)
+        sym = a.symbol.upper() if getattr(a, "symbol", None) else None
+        und = sym
+        if sym:
+            try:
+                und = parse_occ(sym)["underlying"]
+            except ValueError:
+                und = sym
+        today = feed.today([und] if und else cfg.watchlist)
+        acct = cfg.open_account(a.account, today)
+        acct.advance(feed, today)
+        if a.paper_cmd == "cancel":
+            ok = acct.cancel(a.id)
+            acct.save()
+            print("canceled" if ok else f"no open order {a.id}")
+            return 0 if ok else 1
+        guard = _guard(cfg.policy)
+        if a.paper_cmd == "order":
+            order = {"symbol": sym, "side": a.side, "qty": a.qty}
+            if a.stop is not None:
+                order["stop_price"] = a.stop
+            if a.limit is not None:
+                order["limit_price"] = a.limit
+            bars = feed.bars(sym)
+        elif a.paper_cmd == "close":
+            pos = acct.positions.get(sym)
+            if pos is None:
+                print(f"error: account {acct.name} has no position in {sym}", file=sys.stderr)
+                return 1
+            order = {"symbol": sym, "side": "sell" if pos["qty"] > 0 else "buy", "qty": abs(pos["qty"])}
+            if pos.get("asset_class") == "option":
+                order.update(asset_class="option", option_type=pos["option_type"], underlying=pos["underlying"],
+                             iv=pos.get("iv"))
+            bars = feed.bars(pos.get("underlying") or sym)
+        else:  # sell-call
+            from .covered_call import pick_covered_call, realized_vol
+            bars = feed.bars(sym)
+            c = bars["close"].to_numpy()
+            iv = 0.6 * (realized_vol(c, 20) + realized_vol(c, 60)) / 2.0
+            if a.strike is not None and a.expiration:
+                order = {"symbol": occ_symbol(sym, a.expiration, "call", a.strike), "side": "sell", "qty": a.contracts,
+                         "asset_class": "option", "option_type": "call", "underlying": sym, "iv": iv}
+            else:
+                chain = feed.chain(sym)
+                plan = pick_covered_call(bars, chain, symbol=sym, as_of=today.isoformat(), tenors=a.tenors,
+                                         shares=max(int(acct.qty(sym)), 100), iv=None if chain is not None else iv)
+                if plan.best is None:
+                    print("no call passes the filters of the planner", file=sys.stderr)
+                    return 2
+                b = plan.best
+                order = {**plan.order(), "qty": min(a.contracts, plan.contracts), "iv": b.iv or iv}
+                print(f"best call: {b.expiration} {b.strike:g} ({b.tenor}-day, delta {b.delta:.2f}, keep {b.p_keep:.0%})")
+        r = acct.place(order, feed, today, guard, bars, immediate=True, note=f"manual {a.paper_cmd}")
+        acct.snapshot(feed, today)
+        acct.save()
+        d = r.get("decision") or {}
+        print(f"{r['id']}  {r['status'].upper()}  {order['side']} {order['qty']:g} {order['symbol']}"
+              + (f" at {r['fill']['price']:.2f}" if r.get("fill") else "")
+              + (f"  ({r['why']})" if r.get("why") else ""))
+        for v in d.get("violations", []):
+            print(f"  violation {v['rule']}: {v['message']}")
+        for w in d.get("warnings", []):
+            print(f"  warning {w['rule']}: {w['message']}")
+        print(f"account {acct.name}: cash {acct.cash:,.2f}, equity {acct.equity(acct.marks(feed, today)):,.2f}")
+        return 0 if r["status"] in ("filled", "open", "pending") else 2
+    except (ValueError, KeyError, OSError, RuntimeError) as exc:
+        msg = exc.args[0] if isinstance(exc, KeyError) and exc.args else str(exc)
+        print(f"error: {msg}", file=sys.stderr)
+        return 1
 
 
 def _candle_prices(a):
@@ -281,6 +384,47 @@ def main(argv=None) -> int:
     q.add_argument("--json", action="store_true", help="print JSON")
     q = csub.add_parser("export", help="write the reference page, pattern images and graph files")
     q.add_argument("--out", default="pattern-book", help="output folder")
+    p = sub.add_parser("paper", help="paper trading: virtual accounts without money, theories and their scorecard")
+    psub = p.add_subparsers(dest="paper_cmd", required=True)
+
+    def pcfg(q):
+        q.add_argument("--config", default="paper.json", help="paper-trading configuration (JSON), for example examples/paper.json")
+
+    q = psub.add_parser("run", help="run the theories: one day (--once), past days (--replay), or each trading day")
+    pcfg(q)
+    q.add_argument("--once", action="store_true", help="run one cycle now, then stop (for a scheduler)")
+    q.add_argument("--replay", nargs=2, metavar=("FROM", "TO"), help="run each trading day from FROM to TO (prices in files)")
+    q = psub.add_parser("status", help="show the accounts, the positions and the scorecard of the theories")
+    pcfg(q)
+    q.add_argument("--account", help="show one account: summary, last fills, open orders and the check")
+    q = psub.add_parser("order", help="put one stock order into a paper account")
+    pcfg(q)
+    q.add_argument("--account", default="manual", help="account name (default: manual)")
+    q.add_argument("--symbol", required=True)
+    q.add_argument("--side", choices=["buy", "sell"], required=True)
+    q.add_argument("--qty", type=float, required=True)
+    q.add_argument("--stop", type=float, help="protective stop price")
+    q.add_argument("--limit", type=float, help="limit price (the order stays open until the price reaches it)")
+    q.add_argument("--as-of", help="date of the prices, for prices in files (default: the last date)")
+    q = psub.add_parser("sell-call", help="sell a covered call: the best call of the planner, or --strike and --expiration")
+    pcfg(q)
+    q.add_argument("--account", default="manual")
+    q.add_argument("--symbol", required=True)
+    q.add_argument("--strike", type=float)
+    q.add_argument("--expiration", help="YYYY-MM-DD")
+    q.add_argument("--contracts", type=int, default=1)
+    q.add_argument("--tenors", type=int, nargs="+", default=[7, 14, 21])
+    q.add_argument("--as-of")
+    q = psub.add_parser("close", help="close one position at the last price")
+    pcfg(q)
+    q.add_argument("--account", default="manual")
+    q.add_argument("--symbol", required=True, help="stock symbol or OCC option symbol")
+    q.add_argument("--as-of")
+    q = psub.add_parser("cancel", help="cancel an open limit order or a pending order")
+    pcfg(q)
+    q.add_argument("--account", default="manual")
+    q.add_argument("--id", required=True)
+    q.add_argument("--as-of")
     p = sub.add_parser("mcp", help="serve the pre-trade guard and the pattern tools over MCP (stdio)")
     p.add_argument("--policy")
 
@@ -336,6 +480,8 @@ def main(argv=None) -> int:
         return _covered_call(a)
     if a.cmd == "candles":
         return _candles(a)
+    if a.cmd == "paper":
+        return _paper(a)
     if a.cmd == "mcp":
         from .mcp_server import serve
         serve(_policy(a.policy))
