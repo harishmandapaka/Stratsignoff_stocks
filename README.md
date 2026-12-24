@@ -3157,7 +3157,8 @@ Stratsignoff_stocks/
 │   ├── test_candles.py               pattern book, pattern scan and pattern statistics
 │   ├── test_candle_check.py          candle check in the guard, the engine, MCP and the commands
 │   ├── test_history_and_calendar.py  market calendar, stock history, corrections of the stock tests
-│   └── test_paper.py                 paper trading
+│   ├── test_paper.py                 paper trading
+│   └── test_ci_workflow.py           the CI check "CI passed" that the rule for main requires
 ├── .github/                          files for GitHub
 │   ├── workflows/ci.yml              CI: ruff and pytest on Python 3.10 to 3.13, a sign-off, then the check "CI passed"
 │   └── pull_request_template.md      the checklist of each pull request
