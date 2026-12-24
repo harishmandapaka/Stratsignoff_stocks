@@ -30,8 +30,9 @@ yahoo = ["yfinance>=0.2.40"]
 stratsignoff = "stratsignoff.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/<your-github-user>/stratsignoff"
-Issues = "https://github.com/<your-github-user>/stratsignoff/issues"
+Homepage = "https://github.com/harishmandapaka/Stratsignoff_stocks"
+Repository = "https://github.com/harishmandapaka/Stratsignoff_stocks"
+Issues = "https://github.com/harishmandapaka/Stratsignoff_stocks/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -45,3 +46,7 @@ pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 130
+
+[tool.ruff.lint]
+# the classic rule set: syntax errors, pyflakes and the basic pycodestyle errors
+select = ["E4", "E7", "E9", "F"]
