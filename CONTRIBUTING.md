@@ -1,5 +1,18 @@
 # Contributing
 
+## How a change gets into `main`
+
+A change can go into `main` only through a pull request. A rule of the repository blocks direct pushes, force pushes and the deletion of `main`. The rule applies also to the maintainers.
+
+1. Make a branch or a fork. Make the change and add its tests.
+2. Open a pull request into `main`. Complete the checklist of the pull request.
+3. GitHub Actions runs the CI workflow on the pull request: `ruff check src tests examples`, `pytest -q` on Python 3.10, 3.11, 3.12 and 3.13, and a sign-off of the example strategy.
+4. The last job, `CI passed`, is green only when all the other jobs pass. The pull request can merge only when `CI passed` is green.
+5. If `main` has new commits, select `Update branch`. The tests then run again on the updated branch.
+6. Merge the pull request. Or select `Enable auto-merge`: GitHub merges the pull request when `CI passed` is green.
+
+## Rules for each change
+
 1. Fork, then run `pip install -e ".[dev]"`.
 2. Add a test for any new behaviour. `pytest -q` and `ruff check src tests examples` must pass.
 3. New checks must come with a test that shows they **catch** a problem (a control test with a known error, or a deliberately broken strategy), and a test that shows they stay quiet on clean input.
