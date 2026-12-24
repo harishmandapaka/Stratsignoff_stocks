@@ -1,0 +1,4877 @@
+{
+ "schema": "stratsignoff.candle-graph/1",
+ "version": "1.0.0",
+ "directed": true,
+ "nodes": [
+  {
+   "id": "family:basic",
+   "type": "family",
+   "label": "Basic candles",
+   "about": "Long and short candles. They show the force of one session."
+  },
+  {
+   "id": "family:marubozu",
+   "type": "family",
+   "label": "Marubozu and belt hold",
+   "about": "Long candles with no shadow at one end or at both ends."
+  },
+  {
+   "id": "family:spinning",
+   "type": "family",
+   "label": "Spinning tops",
+   "about": "Small bodies with shadows on both sides. They show indecision."
+  },
+  {
+   "id": "family:doji",
+   "type": "family",
+   "label": "Doji",
+   "about": "Candles that close at the open price. They show balance between buyers and sellers."
+  },
+  {
+   "id": "family:hammer",
+   "type": "family",
+   "label": "Hammer and shooting star",
+   "about": "One long shadow and a small body at the other end of the range."
+  },
+  {
+   "id": "family:engulfing",
+   "type": "family",
+   "label": "Engulfing",
+   "about": "A body that covers the full body of the candle before it."
+  },
+  {
+   "id": "family:harami",
+   "type": "family",
+   "label": "Harami",
+   "about": "A small body inside the long body of the candle before it."
+  },
+  {
+   "id": "family:piercing",
+   "type": "family",
+   "label": "Piercing and neck lines",
+   "about": "Candle 2 opens past candle 1 and closes back into its body, or near it."
+  },
+  {
+   "id": "family:lines",
+   "type": "family",
+   "label": "Kickers and line pairs",
+   "about": "Two candles of opposite color that start or end at the same level, or jump away from it."
+  },
+  {
+   "id": "family:tweezers",
+   "type": "family",
+   "label": "Tweezers and matching prices",
+   "about": "Two or three candles that share a high, a low or a close."
+  },
+  {
+   "id": "family:stars",
+   "type": "family",
+   "label": "Stars",
+   "about": "A small body that gaps away from a long body."
+  },
+  {
+   "id": "family:three",
+   "type": "family",
+   "label": "Three-candle runs",
+   "about": "Three or four candles that move in one direction, and how the run ends."
+  },
+  {
+   "id": "family:methods",
+   "type": "family",
+   "label": "Three methods and holds",
+   "about": "A pause inside a trend, then a candle that continues the trend."
+  },
+  {
+   "id": "family:gaps",
+   "type": "family",
+   "label": "Windows and gaps",
+   "about": "Patterns built on a gap between two candles."
+  },
+  {
+   "id": "family:reversals",
+   "type": "family",
+   "label": "Long reversals",
+   "about": "Patterns of four or five candles that turn a trend."
+  },
+  {
+   "id": "family:price_action",
+   "type": "family",
+   "label": "Price-action setups",
+   "about": "Bar patterns that use highs, lows and closes, not body colors."
+  },
+  {
+   "id": "concept:open",
+   "type": "concept",
+   "label": "Open",
+   "group": "anatomy",
+   "about": "The first price of the period."
+  },
+  {
+   "id": "concept:high",
+   "type": "concept",
+   "label": "High",
+   "group": "anatomy",
+   "about": "The highest price of the period."
+  },
+  {
+   "id": "concept:low",
+   "type": "concept",
+   "label": "Low",
+   "group": "anatomy",
+   "about": "The lowest price of the period."
+  },
+  {
+   "id": "concept:close",
+   "type": "concept",
+   "label": "Close",
+   "group": "anatomy",
+   "about": "The last price of the period."
+  },
+  {
+   "id": "concept:real_body",
+   "type": "concept",
+   "label": "Real body",
+   "group": "anatomy",
+   "about": "The part between the open and the close. Green when the close is higher than the open, red when it is lower."
+  },
+  {
+   "id": "concept:upper_shadow",
+   "type": "concept",
+   "label": "Upper shadow",
+   "group": "anatomy",
+   "about": "The line from the top of the body to the high."
+  },
+  {
+   "id": "concept:lower_shadow",
+   "type": "concept",
+   "label": "Lower shadow",
+   "group": "anatomy",
+   "about": "The line from the bottom of the body to the low."
+  },
+  {
+   "id": "concept:range",
+   "type": "concept",
+   "label": "Range",
+   "group": "anatomy",
+   "about": "The distance from the low to the high."
+  },
+  {
+   "id": "concept:long_body",
+   "type": "concept",
+   "label": "Long body",
+   "group": "feature",
+   "about": "A body that is long compared with the recent bodies."
+  },
+  {
+   "id": "concept:short_body",
+   "type": "concept",
+   "label": "Short body",
+   "group": "feature",
+   "about": "A body that is short compared with the recent bodies or with the range."
+  },
+  {
+   "id": "concept:doji_body",
+   "type": "concept",
+   "label": "Doji body",
+   "group": "feature",
+   "about": "The open and the close are at the same price, or almost."
+  },
+  {
+   "id": "concept:no_upper_shadow",
+   "type": "concept",
+   "label": "No upper shadow",
+   "group": "feature",
+   "about": "The body ends at the high."
+  },
+  {
+   "id": "concept:no_lower_shadow",
+   "type": "concept",
+   "label": "No lower shadow",
+   "group": "feature",
+   "about": "The body ends at the low."
+  },
+  {
+   "id": "concept:long_upper_shadow",
+   "type": "concept",
+   "label": "Long upper shadow",
+   "group": "feature",
+   "about": "Buyers lifted the price, but it fell back."
+  },
+  {
+   "id": "concept:long_lower_shadow",
+   "type": "concept",
+   "label": "Long lower shadow",
+   "group": "feature",
+   "about": "Sellers pushed the price down, but it came back."
+  },
+  {
+   "id": "concept:gap",
+   "type": "concept",
+   "label": "Gap",
+   "group": "feature",
+   "about": "No overlap between two candles or between two bodies."
+  },
+  {
+   "id": "concept:engulf",
+   "type": "concept",
+   "label": "Engulf",
+   "group": "feature",
+   "about": "A body or a range covers the body or the range of the candle before it."
+  },
+  {
+   "id": "concept:inside",
+   "type": "concept",
+   "label": "Inside",
+   "group": "feature",
+   "about": "A body or a range sits inside the body or the range of the candle before it."
+  },
+  {
+   "id": "concept:same_price",
+   "type": "concept",
+   "label": "Same price",
+   "group": "feature",
+   "about": "Two candles share a price: the same low, high, open or close."
+  },
+  {
+   "id": "concept:midpoint",
+   "type": "concept",
+   "label": "Midpoint",
+   "group": "feature",
+   "about": "An open or a close that passes the middle of the body before it."
+  },
+  {
+   "id": "concept:three_in_a_row",
+   "type": "concept",
+   "label": "Three in a row",
+   "group": "feature",
+   "about": "Three candles of the same color that move in one direction."
+  },
+  {
+   "id": "concept:star",
+   "type": "concept",
+   "label": "Star",
+   "group": "feature",
+   "about": "A small body that gaps away from a long body."
+  },
+  {
+   "id": "concept:confirmation",
+   "type": "concept",
+   "label": "Confirmation candle",
+   "group": "feature",
+   "about": "A last candle that closes in the direction of the signal."
+  },
+  {
+   "id": "concept:false_break",
+   "type": "concept",
+   "label": "False break",
+   "group": "feature",
+   "about": "The price breaks one side of a small range and then closes past the other side."
+  },
+  {
+   "id": "concept:breakout",
+   "type": "concept",
+   "label": "Breakout",
+   "group": "feature",
+   "about": "A close that passes a recent high or low."
+  },
+  {
+   "id": "signal:bearish_breakout",
+   "type": "signal",
+   "label": "bearish breakout"
+  },
+  {
+   "id": "signal:bearish_continuation",
+   "type": "signal",
+   "label": "bearish continuation"
+  },
+  {
+   "id": "signal:bearish_momentum",
+   "type": "signal",
+   "label": "bearish momentum"
+  },
+  {
+   "id": "signal:bearish_reversal",
+   "type": "signal",
+   "label": "bearish reversal"
+  },
+  {
+   "id": "signal:bullish_breakout",
+   "type": "signal",
+   "label": "bullish breakout"
+  },
+  {
+   "id": "signal:bullish_continuation",
+   "type": "signal",
+   "label": "bullish continuation"
+  },
+  {
+   "id": "signal:bullish_momentum",
+   "type": "signal",
+   "label": "bullish momentum"
+  },
+  {
+   "id": "signal:bullish_reversal",
+   "type": "signal",
+   "label": "bullish reversal"
+  },
+  {
+   "id": "signal:indecision",
+   "type": "signal",
+   "label": "indecision"
+  },
+  {
+   "id": "long_green_candle",
+   "type": "pattern",
+   "label": "Long Green Candle",
+   "family": "basic",
+   "signal": "bullish momentum",
+   "direction": "bullish",
+   "kind": "momentum",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLLONGLINE"
+  },
+  {
+   "id": "long_red_candle",
+   "type": "pattern",
+   "label": "Long Red Candle",
+   "family": "basic",
+   "signal": "bearish momentum",
+   "direction": "bearish",
+   "kind": "momentum",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLLONGLINE"
+  },
+  {
+   "id": "short_green_candle",
+   "type": "pattern",
+   "label": "Short Green Candle",
+   "family": "basic",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLSHORTLINE"
+  },
+  {
+   "id": "short_red_candle",
+   "type": "pattern",
+   "label": "Short Red Candle",
+   "family": "basic",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLSHORTLINE"
+  },
+  {
+   "id": "green_marubozu",
+   "type": "pattern",
+   "label": "Green Marubozu",
+   "family": "marubozu",
+   "signal": "bullish momentum",
+   "direction": "bullish",
+   "kind": "momentum",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLMARUBOZU"
+  },
+  {
+   "id": "red_marubozu",
+   "type": "pattern",
+   "label": "Red Marubozu",
+   "family": "marubozu",
+   "signal": "bearish momentum",
+   "direction": "bearish",
+   "kind": "momentum",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLMARUBOZU"
+  },
+  {
+   "id": "bullish_closing_marubozu",
+   "type": "pattern",
+   "label": "Bullish Closing Marubozu",
+   "family": "marubozu",
+   "signal": "bullish momentum",
+   "direction": "bullish",
+   "kind": "momentum",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLCLOSINGMARUBOZU"
+  },
+  {
+   "id": "bearish_closing_marubozu",
+   "type": "pattern",
+   "label": "Bearish Closing Marubozu",
+   "family": "marubozu",
+   "signal": "bearish momentum",
+   "direction": "bearish",
+   "kind": "momentum",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLCLOSINGMARUBOZU"
+  },
+  {
+   "id": "bullish_opening_marubozu",
+   "type": "pattern",
+   "label": "Bullish Opening Marubozu",
+   "family": "marubozu",
+   "signal": "bullish momentum",
+   "direction": "bullish",
+   "kind": "momentum",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "bearish_opening_marubozu",
+   "type": "pattern",
+   "label": "Bearish Opening Marubozu",
+   "family": "marubozu",
+   "signal": "bearish momentum",
+   "direction": "bearish",
+   "kind": "momentum",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "bullish_belt_hold",
+   "type": "pattern",
+   "label": "Bullish Belt Hold",
+   "family": "marubozu",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLBELTHOLD"
+  },
+  {
+   "id": "bearish_belt_hold",
+   "type": "pattern",
+   "label": "Bearish Belt Hold",
+   "family": "marubozu",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLBELTHOLD"
+  },
+  {
+   "id": "spinning_top",
+   "type": "pattern",
+   "label": "Spinning Top",
+   "family": "spinning",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLSPINNINGTOP"
+  },
+  {
+   "id": "bullish_spinning_top",
+   "type": "pattern",
+   "label": "Bullish Spinning Top",
+   "family": "spinning",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLSPINNINGTOP"
+  },
+  {
+   "id": "bearish_spinning_top",
+   "type": "pattern",
+   "label": "Bearish Spinning Top",
+   "family": "spinning",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLSPINNINGTOP"
+  },
+  {
+   "id": "high_wave",
+   "type": "pattern",
+   "label": "High Wave",
+   "family": "spinning",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLHIGHWAVE"
+  },
+  {
+   "id": "doji",
+   "type": "pattern",
+   "label": "Doji",
+   "family": "doji",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLDOJI"
+  },
+  {
+   "id": "long_legged_doji",
+   "type": "pattern",
+   "label": "Long-Legged Doji",
+   "family": "doji",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLLONGLEGGEDDOJI"
+  },
+  {
+   "id": "rickshaw_man",
+   "type": "pattern",
+   "label": "Rickshaw Man",
+   "family": "doji",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLRICKSHAWMAN"
+  },
+  {
+   "id": "cross_doji",
+   "type": "pattern",
+   "label": "Cross Doji",
+   "family": "doji",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "inverted_cross_doji",
+   "type": "pattern",
+   "label": "Inverted Cross Doji",
+   "family": "doji",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "dragonfly_doji",
+   "type": "pattern",
+   "label": "Dragonfly Doji",
+   "family": "doji",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLDRAGONFLYDOJI"
+  },
+  {
+   "id": "gravestone_doji",
+   "type": "pattern",
+   "label": "Gravestone Doji",
+   "family": "doji",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 1,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLGRAVESTONEDOJI"
+  },
+  {
+   "id": "northern_doji",
+   "type": "pattern",
+   "label": "Northern Doji",
+   "family": "doji",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "southern_doji",
+   "type": "pattern",
+   "label": "Southern Doji",
+   "family": "doji",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "hammer",
+   "type": "pattern",
+   "label": "Hammer",
+   "family": "hammer",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLHAMMER"
+  },
+  {
+   "id": "hanging_man",
+   "type": "pattern",
+   "label": "Hanging Man",
+   "family": "hammer",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLHANGINGMAN"
+  },
+  {
+   "id": "inverted_hammer",
+   "type": "pattern",
+   "label": "Inverted Hammer",
+   "family": "hammer",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLINVERTEDHAMMER"
+  },
+  {
+   "id": "shooting_star",
+   "type": "pattern",
+   "label": "Shooting Star",
+   "family": "hammer",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLSHOOTINGSTAR"
+  },
+  {
+   "id": "takuri_line",
+   "type": "pattern",
+   "label": "Takuri Line",
+   "family": "hammer",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 1,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLTAKURI"
+  },
+  {
+   "id": "bullish_engulfing",
+   "type": "pattern",
+   "label": "Bullish Engulfing",
+   "family": "engulfing",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLENGULFING"
+  },
+  {
+   "id": "bearish_engulfing",
+   "type": "pattern",
+   "label": "Bearish Engulfing",
+   "family": "engulfing",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLENGULFING"
+  },
+  {
+   "id": "last_engulfing_bottom",
+   "type": "pattern",
+   "label": "Last Engulfing Bottom",
+   "family": "engulfing",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": true,
+   "talib": ""
+  },
+  {
+   "id": "last_engulfing_top",
+   "type": "pattern",
+   "label": "Last Engulfing Top",
+   "family": "engulfing",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "three_outside_up",
+   "type": "pattern",
+   "label": "Three Outside Up",
+   "family": "engulfing",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDL3OUTSIDE"
+  },
+  {
+   "id": "three_outside_down",
+   "type": "pattern",
+   "label": "Three Outside Down",
+   "family": "engulfing",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDL3OUTSIDE"
+  },
+  {
+   "id": "bullish_harami",
+   "type": "pattern",
+   "label": "Bullish Harami",
+   "family": "harami",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLHARAMI"
+  },
+  {
+   "id": "bearish_harami",
+   "type": "pattern",
+   "label": "Bearish Harami",
+   "family": "harami",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLHARAMI"
+  },
+  {
+   "id": "bullish_harami_cross",
+   "type": "pattern",
+   "label": "Bullish Harami Cross",
+   "family": "harami",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLHARAMICROSS"
+  },
+  {
+   "id": "bearish_harami_cross",
+   "type": "pattern",
+   "label": "Bearish Harami Cross",
+   "family": "harami",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLHARAMICROSS"
+  },
+  {
+   "id": "homing_pigeon",
+   "type": "pattern",
+   "label": "Homing Pigeon",
+   "family": "harami",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLHOMINGPIGEON"
+  },
+  {
+   "id": "three_inside_up",
+   "type": "pattern",
+   "label": "Three Inside Up",
+   "family": "harami",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDL3INSIDE"
+  },
+  {
+   "id": "three_inside_down",
+   "type": "pattern",
+   "label": "Three Inside Down",
+   "family": "harami",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDL3INSIDE"
+  },
+  {
+   "id": "piercing_pattern",
+   "type": "pattern",
+   "label": "Piercing Pattern",
+   "family": "piercing",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLPIERCING"
+  },
+  {
+   "id": "dark_cloud_cover",
+   "type": "pattern",
+   "label": "Dark Cloud Cover",
+   "family": "piercing",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLDARKCLOUDCOVER"
+  },
+  {
+   "id": "above_the_stomach",
+   "type": "pattern",
+   "label": "Above the Stomach",
+   "family": "piercing",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "below_the_stomach",
+   "type": "pattern",
+   "label": "Below the Stomach",
+   "family": "piercing",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "on_neck",
+   "type": "pattern",
+   "label": "On-Neck",
+   "family": "piercing",
+   "signal": "bearish continuation",
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLONNECK"
+  },
+  {
+   "id": "in_neck",
+   "type": "pattern",
+   "label": "In-Neck",
+   "family": "piercing",
+   "signal": "bearish continuation",
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLINNECK"
+  },
+  {
+   "id": "thrusting",
+   "type": "pattern",
+   "label": "Thrusting",
+   "family": "piercing",
+   "signal": "bearish continuation",
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLTHRUSTING"
+  },
+  {
+   "id": "bullish_kicker",
+   "type": "pattern",
+   "label": "Bullish Kicker",
+   "family": "lines",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLKICKING"
+  },
+  {
+   "id": "bearish_kicker",
+   "type": "pattern",
+   "label": "Bearish Kicker",
+   "family": "lines",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLKICKING"
+  },
+  {
+   "id": "bullish_meeting_line",
+   "type": "pattern",
+   "label": "Bullish Meeting Line",
+   "family": "lines",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLCOUNTERATTACK"
+  },
+  {
+   "id": "bearish_meeting_line",
+   "type": "pattern",
+   "label": "Bearish Meeting Line",
+   "family": "lines",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLCOUNTERATTACK"
+  },
+  {
+   "id": "bullish_separating_lines",
+   "type": "pattern",
+   "label": "Bullish Separating Lines",
+   "family": "lines",
+   "signal": "bullish continuation",
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLSEPARATINGLINES"
+  },
+  {
+   "id": "bearish_separating_lines",
+   "type": "pattern",
+   "label": "Bearish Separating Lines",
+   "family": "lines",
+   "signal": "bearish continuation",
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLSEPARATINGLINES"
+  },
+  {
+   "id": "tweezer_bottom",
+   "type": "pattern",
+   "label": "Tweezer Bottom",
+   "family": "tweezers",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "tweezer_top",
+   "type": "pattern",
+   "label": "Tweezer Top",
+   "family": "tweezers",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "matching_low",
+   "type": "pattern",
+   "label": "Matching Low",
+   "family": "tweezers",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLMATCHINGLOW"
+  },
+  {
+   "id": "matching_high",
+   "type": "pattern",
+   "label": "Matching High",
+   "family": "tweezers",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "bullish_stick_sandwich",
+   "type": "pattern",
+   "label": "Bullish Stick Sandwich",
+   "family": "tweezers",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLSTICKSANDWICH"
+  },
+  {
+   "id": "bearish_stick_sandwich",
+   "type": "pattern",
+   "label": "Bearish Stick Sandwich",
+   "family": "tweezers",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "morning_star",
+   "type": "pattern",
+   "label": "Morning Star",
+   "family": "stars",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLMORNINGSTAR"
+  },
+  {
+   "id": "evening_star",
+   "type": "pattern",
+   "label": "Evening Star",
+   "family": "stars",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLEVENINGSTAR"
+  },
+  {
+   "id": "morning_doji_star",
+   "type": "pattern",
+   "label": "Morning Doji Star",
+   "family": "stars",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLMORNINGDOJISTAR"
+  },
+  {
+   "id": "evening_doji_star",
+   "type": "pattern",
+   "label": "Evening Doji Star",
+   "family": "stars",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLEVENINGDOJISTAR"
+  },
+  {
+   "id": "bullish_doji_star",
+   "type": "pattern",
+   "label": "Bullish Doji Star",
+   "family": "stars",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLDOJISTAR"
+  },
+  {
+   "id": "bearish_doji_star",
+   "type": "pattern",
+   "label": "Bearish Doji Star",
+   "family": "stars",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": true,
+   "talib": "CDLDOJISTAR"
+  },
+  {
+   "id": "bullish_abandoned_baby",
+   "type": "pattern",
+   "label": "Bullish Abandoned Baby",
+   "family": "stars",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLABANDONEDBABY"
+  },
+  {
+   "id": "bearish_abandoned_baby",
+   "type": "pattern",
+   "label": "Bearish Abandoned Baby",
+   "family": "stars",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLABANDONEDBABY"
+  },
+  {
+   "id": "bullish_tri_star",
+   "type": "pattern",
+   "label": "Bullish Tri-Star",
+   "family": "stars",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLTRISTAR"
+  },
+  {
+   "id": "bearish_tri_star",
+   "type": "pattern",
+   "label": "Bearish Tri-Star",
+   "family": "stars",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLTRISTAR"
+  },
+  {
+   "id": "three_white_soldiers",
+   "type": "pattern",
+   "label": "Three White Soldiers",
+   "family": "three",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDL3WHITESOLDIERS"
+  },
+  {
+   "id": "three_black_crows",
+   "type": "pattern",
+   "label": "Three Black Crows",
+   "family": "three",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDL3BLACKCROWS"
+  },
+  {
+   "id": "identical_three_crows",
+   "type": "pattern",
+   "label": "Identical Three Crows",
+   "family": "three",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLIDENTICAL3CROWS"
+  },
+  {
+   "id": "advance_block",
+   "type": "pattern",
+   "label": "Advance Block",
+   "family": "three",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLADVANCEBLOCK"
+  },
+  {
+   "id": "deliberation",
+   "type": "pattern",
+   "label": "Deliberation",
+   "family": "three",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLSTALLEDPATTERN"
+  },
+  {
+   "id": "three_line_strike_up",
+   "type": "pattern",
+   "label": "Upward Three-Line Strike",
+   "family": "three",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 4,
+   "prior_trend": "down",
+   "contested": true,
+   "talib": "CDL3LINESTRIKE (-100)"
+  },
+  {
+   "id": "three_line_strike_down",
+   "type": "pattern",
+   "label": "Downward Three-Line Strike",
+   "family": "three",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 4,
+   "prior_trend": "up",
+   "contested": true,
+   "talib": "CDL3LINESTRIKE (+100)"
+  },
+  {
+   "id": "three_stars_in_the_south",
+   "type": "pattern",
+   "label": "Three Stars in the South",
+   "family": "three",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDL3STARSINSOUTH"
+  },
+  {
+   "id": "unique_three_river",
+   "type": "pattern",
+   "label": "Unique Three River",
+   "family": "three",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLUNIQUE3RIVER"
+  },
+  {
+   "id": "two_crows",
+   "type": "pattern",
+   "label": "Two Crows",
+   "family": "three",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDL2CROWS"
+  },
+  {
+   "id": "upside_gap_two_crows",
+   "type": "pattern",
+   "label": "Upside Gap Two Crows",
+   "family": "three",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLUPSIDEGAP2CROWS"
+  },
+  {
+   "id": "rising_three_methods",
+   "type": "pattern",
+   "label": "Rising Three Methods",
+   "family": "methods",
+   "signal": "bullish continuation",
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 5,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLRISEFALL3METHODS"
+  },
+  {
+   "id": "falling_three_methods",
+   "type": "pattern",
+   "label": "Falling Three Methods",
+   "family": "methods",
+   "signal": "bearish continuation",
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 5,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLRISEFALL3METHODS"
+  },
+  {
+   "id": "mat_hold",
+   "type": "pattern",
+   "label": "Mat Hold",
+   "family": "methods",
+   "signal": "bullish continuation",
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 5,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLMATHOLD"
+  },
+  {
+   "id": "rising_window",
+   "type": "pattern",
+   "label": "Rising Window",
+   "family": "gaps",
+   "signal": "bullish continuation",
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "falling_window",
+   "type": "pattern",
+   "label": "Falling Window",
+   "family": "gaps",
+   "signal": "bearish continuation",
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "upside_tasuki_gap",
+   "type": "pattern",
+   "label": "Upside Tasuki Gap",
+   "family": "gaps",
+   "signal": "bullish continuation",
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLTASUKIGAP"
+  },
+  {
+   "id": "downside_tasuki_gap",
+   "type": "pattern",
+   "label": "Downside Tasuki Gap",
+   "family": "gaps",
+   "signal": "bearish continuation",
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLTASUKIGAP"
+  },
+  {
+   "id": "upside_gap_three_methods",
+   "type": "pattern",
+   "label": "Upside Gap Three Methods",
+   "family": "gaps",
+   "signal": "bullish continuation",
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLXSIDEGAP3METHODS"
+  },
+  {
+   "id": "downside_gap_three_methods",
+   "type": "pattern",
+   "label": "Downside Gap Three Methods",
+   "family": "gaps",
+   "signal": "bearish continuation",
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLXSIDEGAP3METHODS"
+  },
+  {
+   "id": "bullish_side_by_side_white_lines",
+   "type": "pattern",
+   "label": "Bullish Side-by-Side White Lines",
+   "family": "gaps",
+   "signal": "bullish continuation",
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLGAPSIDESIDEWHITE"
+  },
+  {
+   "id": "bearish_side_by_side_white_lines",
+   "type": "pattern",
+   "label": "Bearish Side-by-Side White Lines",
+   "family": "gaps",
+   "signal": "bearish continuation",
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLGAPSIDESIDEWHITE"
+  },
+  {
+   "id": "bullish_island_reversal",
+   "type": "pattern",
+   "label": "Bullish Island Reversal",
+   "family": "gaps",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "bearish_island_reversal",
+   "type": "pattern",
+   "label": "Bearish Island Reversal",
+   "family": "gaps",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 3,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "bullish_breakaway",
+   "type": "pattern",
+   "label": "Bullish Breakaway",
+   "family": "reversals",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 5,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLBREAKAWAY"
+  },
+  {
+   "id": "bearish_breakaway",
+   "type": "pattern",
+   "label": "Bearish Breakaway",
+   "family": "reversals",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 5,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": "CDLBREAKAWAY"
+  },
+  {
+   "id": "ladder_bottom",
+   "type": "pattern",
+   "label": "Ladder Bottom",
+   "family": "reversals",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 5,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLLADDERBOTTOM"
+  },
+  {
+   "id": "concealing_baby_swallow",
+   "type": "pattern",
+   "label": "Concealing Baby Swallow",
+   "family": "reversals",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 4,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": "CDLCONCEALBABYSWALL"
+  },
+  {
+   "id": "inside_bar",
+   "type": "pattern",
+   "label": "Inside Bar",
+   "family": "price_action",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 2,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "outside_bar",
+   "type": "pattern",
+   "label": "Outside Bar",
+   "family": "price_action",
+   "signal": "indecision",
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "candles": 2,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "bullish_key_reversal",
+   "type": "pattern",
+   "label": "Bullish Key Reversal",
+   "family": "price_action",
+   "signal": "bullish reversal",
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "bearish_key_reversal",
+   "type": "pattern",
+   "label": "Bearish Key Reversal",
+   "family": "price_action",
+   "signal": "bearish reversal",
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "candles": 2,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "bullish_hikkake",
+   "type": "pattern",
+   "label": "Bullish Hikkake",
+   "family": "price_action",
+   "signal": "bullish breakout",
+   "direction": "bullish",
+   "kind": "breakout",
+   "role": "signal",
+   "candles": 4,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLHIKKAKE"
+  },
+  {
+   "id": "bearish_hikkake",
+   "type": "pattern",
+   "label": "Bearish Hikkake",
+   "family": "price_action",
+   "signal": "bearish breakout",
+   "direction": "bearish",
+   "kind": "breakout",
+   "role": "signal",
+   "candles": 4,
+   "prior_trend": "any",
+   "contested": false,
+   "talib": "CDLHIKKAKE"
+  },
+  {
+   "id": "bullish_j_hook",
+   "type": "pattern",
+   "label": "Bullish J-Hook",
+   "family": "price_action",
+   "signal": "bullish continuation",
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 4,
+   "prior_trend": "up",
+   "contested": false,
+   "talib": ""
+  },
+  {
+   "id": "bearish_j_hook",
+   "type": "pattern",
+   "label": "Bearish J-Hook",
+   "family": "price_action",
+   "signal": "bearish continuation",
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "candles": 4,
+   "prior_trend": "down",
+   "contested": false,
+   "talib": ""
+  }
+ ],
+ "edges": [
+  {
+   "source": "concept:real_body",
+   "target": "concept:open",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:real_body",
+   "target": "concept:close",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:upper_shadow",
+   "target": "concept:high",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:upper_shadow",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:lower_shadow",
+   "target": "concept:low",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:lower_shadow",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:range",
+   "target": "concept:high",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:range",
+   "target": "concept:low",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:long_body",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:short_body",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:doji_body",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:no_upper_shadow",
+   "target": "concept:upper_shadow",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:no_lower_shadow",
+   "target": "concept:lower_shadow",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:long_upper_shadow",
+   "target": "concept:upper_shadow",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:long_lower_shadow",
+   "target": "concept:lower_shadow",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:gap",
+   "target": "concept:range",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:gap",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:engulf",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:engulf",
+   "target": "concept:range",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:inside",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:inside",
+   "target": "concept:range",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:same_price",
+   "target": "concept:open",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:same_price",
+   "target": "concept:high",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:same_price",
+   "target": "concept:low",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:same_price",
+   "target": "concept:close",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:midpoint",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:three_in_a_row",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:three_in_a_row",
+   "target": "concept:close",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:star",
+   "target": "concept:real_body",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:confirmation",
+   "target": "concept:close",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:false_break",
+   "target": "concept:high",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:false_break",
+   "target": "concept:low",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:false_break",
+   "target": "concept:close",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:breakout",
+   "target": "concept:close",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:breakout",
+   "target": "concept:high",
+   "type": "part_of"
+  },
+  {
+   "source": "concept:breakout",
+   "target": "concept:low",
+   "type": "part_of"
+  },
+  {
+   "source": "long_green_candle",
+   "target": "family:basic",
+   "type": "member_of"
+  },
+  {
+   "source": "long_green_candle",
+   "target": "signal:bullish_momentum",
+   "type": "signals"
+  },
+  {
+   "source": "long_green_candle",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "long_red_candle",
+   "target": "family:basic",
+   "type": "member_of"
+  },
+  {
+   "source": "long_red_candle",
+   "target": "signal:bearish_momentum",
+   "type": "signals"
+  },
+  {
+   "source": "long_red_candle",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "short_green_candle",
+   "target": "family:basic",
+   "type": "member_of"
+  },
+  {
+   "source": "short_green_candle",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "short_green_candle",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "short_red_candle",
+   "target": "family:basic",
+   "type": "member_of"
+  },
+  {
+   "source": "short_red_candle",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "short_red_candle",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "green_marubozu",
+   "target": "family:marubozu",
+   "type": "member_of"
+  },
+  {
+   "source": "green_marubozu",
+   "target": "signal:bullish_momentum",
+   "type": "signals"
+  },
+  {
+   "source": "green_marubozu",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "green_marubozu",
+   "target": "concept:no_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "green_marubozu",
+   "target": "concept:no_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "red_marubozu",
+   "target": "family:marubozu",
+   "type": "member_of"
+  },
+  {
+   "source": "red_marubozu",
+   "target": "signal:bearish_momentum",
+   "type": "signals"
+  },
+  {
+   "source": "red_marubozu",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "red_marubozu",
+   "target": "concept:no_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "red_marubozu",
+   "target": "concept:no_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_closing_marubozu",
+   "target": "family:marubozu",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_closing_marubozu",
+   "target": "signal:bullish_momentum",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_closing_marubozu",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_closing_marubozu",
+   "target": "concept:no_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_closing_marubozu",
+   "target": "family:marubozu",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_closing_marubozu",
+   "target": "signal:bearish_momentum",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_closing_marubozu",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_closing_marubozu",
+   "target": "concept:no_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_opening_marubozu",
+   "target": "family:marubozu",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_opening_marubozu",
+   "target": "signal:bullish_momentum",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_opening_marubozu",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_opening_marubozu",
+   "target": "concept:no_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_opening_marubozu",
+   "target": "family:marubozu",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_opening_marubozu",
+   "target": "signal:bearish_momentum",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_opening_marubozu",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_opening_marubozu",
+   "target": "concept:no_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_belt_hold",
+   "target": "family:marubozu",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_belt_hold",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_belt_hold",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_belt_hold",
+   "target": "concept:no_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_belt_hold",
+   "target": "family:marubozu",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_belt_hold",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_belt_hold",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_belt_hold",
+   "target": "concept:no_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "spinning_top",
+   "target": "family:spinning",
+   "type": "member_of"
+  },
+  {
+   "source": "spinning_top",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "spinning_top",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "spinning_top",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "spinning_top",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_spinning_top",
+   "target": "family:spinning",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_spinning_top",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_spinning_top",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_spinning_top",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_spinning_top",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_spinning_top",
+   "target": "family:spinning",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_spinning_top",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_spinning_top",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_spinning_top",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_spinning_top",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "high_wave",
+   "target": "family:spinning",
+   "type": "member_of"
+  },
+  {
+   "source": "high_wave",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "high_wave",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "high_wave",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "high_wave",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "doji",
+   "target": "family:doji",
+   "type": "member_of"
+  },
+  {
+   "source": "doji",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "doji",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "long_legged_doji",
+   "target": "family:doji",
+   "type": "member_of"
+  },
+  {
+   "source": "long_legged_doji",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "long_legged_doji",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "long_legged_doji",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "long_legged_doji",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "rickshaw_man",
+   "target": "family:doji",
+   "type": "member_of"
+  },
+  {
+   "source": "rickshaw_man",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "rickshaw_man",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "rickshaw_man",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "rickshaw_man",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "cross_doji",
+   "target": "family:doji",
+   "type": "member_of"
+  },
+  {
+   "source": "cross_doji",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "cross_doji",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "cross_doji",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "inverted_cross_doji",
+   "target": "family:doji",
+   "type": "member_of"
+  },
+  {
+   "source": "inverted_cross_doji",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "inverted_cross_doji",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "inverted_cross_doji",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "dragonfly_doji",
+   "target": "family:doji",
+   "type": "member_of"
+  },
+  {
+   "source": "dragonfly_doji",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "dragonfly_doji",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "dragonfly_doji",
+   "target": "concept:no_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "dragonfly_doji",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "gravestone_doji",
+   "target": "family:doji",
+   "type": "member_of"
+  },
+  {
+   "source": "gravestone_doji",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "gravestone_doji",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "gravestone_doji",
+   "target": "concept:no_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "gravestone_doji",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "northern_doji",
+   "target": "family:doji",
+   "type": "member_of"
+  },
+  {
+   "source": "northern_doji",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "northern_doji",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "southern_doji",
+   "target": "family:doji",
+   "type": "member_of"
+  },
+  {
+   "source": "southern_doji",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "southern_doji",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "hammer",
+   "target": "family:hammer",
+   "type": "member_of"
+  },
+  {
+   "source": "hammer",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "hammer",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "hammer",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "hanging_man",
+   "target": "family:hammer",
+   "type": "member_of"
+  },
+  {
+   "source": "hanging_man",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "hanging_man",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "hanging_man",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "inverted_hammer",
+   "target": "family:hammer",
+   "type": "member_of"
+  },
+  {
+   "source": "inverted_hammer",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "inverted_hammer",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "inverted_hammer",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "shooting_star",
+   "target": "family:hammer",
+   "type": "member_of"
+  },
+  {
+   "source": "shooting_star",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "shooting_star",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "shooting_star",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "takuri_line",
+   "target": "family:hammer",
+   "type": "member_of"
+  },
+  {
+   "source": "takuri_line",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "takuri_line",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "takuri_line",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "takuri_line",
+   "target": "concept:no_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_engulfing",
+   "target": "family:engulfing",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_engulfing",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_engulfing",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_engulfing",
+   "target": "family:engulfing",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_engulfing",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_engulfing",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "last_engulfing_bottom",
+   "target": "family:engulfing",
+   "type": "member_of"
+  },
+  {
+   "source": "last_engulfing_bottom",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "last_engulfing_bottom",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "last_engulfing_top",
+   "target": "family:engulfing",
+   "type": "member_of"
+  },
+  {
+   "source": "last_engulfing_top",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "last_engulfing_top",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_outside_up",
+   "target": "family:engulfing",
+   "type": "member_of"
+  },
+  {
+   "source": "three_outside_up",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "three_outside_up",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_outside_up",
+   "target": "concept:confirmation",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_outside_down",
+   "target": "family:engulfing",
+   "type": "member_of"
+  },
+  {
+   "source": "three_outside_down",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "three_outside_down",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_outside_down",
+   "target": "concept:confirmation",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_harami",
+   "target": "family:harami",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_harami",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_harami",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_harami",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_harami",
+   "target": "family:harami",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_harami",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_harami",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_harami",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_harami_cross",
+   "target": "family:harami",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_harami_cross",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_harami_cross",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_harami_cross",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_harami_cross",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_harami_cross",
+   "target": "family:harami",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_harami_cross",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_harami_cross",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_harami_cross",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_harami_cross",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "homing_pigeon",
+   "target": "family:harami",
+   "type": "member_of"
+  },
+  {
+   "source": "homing_pigeon",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "homing_pigeon",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "homing_pigeon",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_inside_up",
+   "target": "family:harami",
+   "type": "member_of"
+  },
+  {
+   "source": "three_inside_up",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "three_inside_up",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_inside_up",
+   "target": "concept:confirmation",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_inside_down",
+   "target": "family:harami",
+   "type": "member_of"
+  },
+  {
+   "source": "three_inside_down",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "three_inside_down",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_inside_down",
+   "target": "concept:confirmation",
+   "type": "has_feature"
+  },
+  {
+   "source": "piercing_pattern",
+   "target": "family:piercing",
+   "type": "member_of"
+  },
+  {
+   "source": "piercing_pattern",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "piercing_pattern",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "piercing_pattern",
+   "target": "concept:midpoint",
+   "type": "has_feature"
+  },
+  {
+   "source": "dark_cloud_cover",
+   "target": "family:piercing",
+   "type": "member_of"
+  },
+  {
+   "source": "dark_cloud_cover",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "dark_cloud_cover",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "dark_cloud_cover",
+   "target": "concept:midpoint",
+   "type": "has_feature"
+  },
+  {
+   "source": "above_the_stomach",
+   "target": "family:piercing",
+   "type": "member_of"
+  },
+  {
+   "source": "above_the_stomach",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "above_the_stomach",
+   "target": "concept:midpoint",
+   "type": "has_feature"
+  },
+  {
+   "source": "below_the_stomach",
+   "target": "family:piercing",
+   "type": "member_of"
+  },
+  {
+   "source": "below_the_stomach",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "below_the_stomach",
+   "target": "concept:midpoint",
+   "type": "has_feature"
+  },
+  {
+   "source": "on_neck",
+   "target": "family:piercing",
+   "type": "member_of"
+  },
+  {
+   "source": "on_neck",
+   "target": "signal:bearish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "on_neck",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "on_neck",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "in_neck",
+   "target": "family:piercing",
+   "type": "member_of"
+  },
+  {
+   "source": "in_neck",
+   "target": "signal:bearish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "in_neck",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "in_neck",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "thrusting",
+   "target": "family:piercing",
+   "type": "member_of"
+  },
+  {
+   "source": "thrusting",
+   "target": "signal:bearish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "thrusting",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "thrusting",
+   "target": "concept:midpoint",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_kicker",
+   "target": "family:lines",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_kicker",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_kicker",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_kicker",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_kicker",
+   "target": "family:lines",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_kicker",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_kicker",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_kicker",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_meeting_line",
+   "target": "family:lines",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_meeting_line",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_meeting_line",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_meeting_line",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_meeting_line",
+   "target": "family:lines",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_meeting_line",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_meeting_line",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_meeting_line",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_separating_lines",
+   "target": "family:lines",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_separating_lines",
+   "target": "signal:bullish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_separating_lines",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_separating_lines",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_separating_lines",
+   "target": "family:lines",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_separating_lines",
+   "target": "signal:bearish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_separating_lines",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_separating_lines",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "tweezer_bottom",
+   "target": "family:tweezers",
+   "type": "member_of"
+  },
+  {
+   "source": "tweezer_bottom",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "tweezer_bottom",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "tweezer_top",
+   "target": "family:tweezers",
+   "type": "member_of"
+  },
+  {
+   "source": "tweezer_top",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "tweezer_top",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "matching_low",
+   "target": "family:tweezers",
+   "type": "member_of"
+  },
+  {
+   "source": "matching_low",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "matching_low",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "matching_low",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "matching_high",
+   "target": "family:tweezers",
+   "type": "member_of"
+  },
+  {
+   "source": "matching_high",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "matching_high",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "matching_high",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_stick_sandwich",
+   "target": "family:tweezers",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_stick_sandwich",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_stick_sandwich",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_stick_sandwich",
+   "target": "family:tweezers",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_stick_sandwich",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_stick_sandwich",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "morning_star",
+   "target": "family:stars",
+   "type": "member_of"
+  },
+  {
+   "source": "morning_star",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "morning_star",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "morning_star",
+   "target": "concept:star",
+   "type": "has_feature"
+  },
+  {
+   "source": "morning_star",
+   "target": "concept:midpoint",
+   "type": "has_feature"
+  },
+  {
+   "source": "evening_star",
+   "target": "family:stars",
+   "type": "member_of"
+  },
+  {
+   "source": "evening_star",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "evening_star",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "evening_star",
+   "target": "concept:star",
+   "type": "has_feature"
+  },
+  {
+   "source": "evening_star",
+   "target": "concept:midpoint",
+   "type": "has_feature"
+  },
+  {
+   "source": "morning_doji_star",
+   "target": "family:stars",
+   "type": "member_of"
+  },
+  {
+   "source": "morning_doji_star",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "morning_doji_star",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "morning_doji_star",
+   "target": "concept:star",
+   "type": "has_feature"
+  },
+  {
+   "source": "morning_doji_star",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "morning_doji_star",
+   "target": "concept:midpoint",
+   "type": "has_feature"
+  },
+  {
+   "source": "evening_doji_star",
+   "target": "family:stars",
+   "type": "member_of"
+  },
+  {
+   "source": "evening_doji_star",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "evening_doji_star",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "evening_doji_star",
+   "target": "concept:star",
+   "type": "has_feature"
+  },
+  {
+   "source": "evening_doji_star",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "evening_doji_star",
+   "target": "concept:midpoint",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_doji_star",
+   "target": "family:stars",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_doji_star",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_doji_star",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_doji_star",
+   "target": "concept:star",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_doji_star",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_doji_star",
+   "target": "family:stars",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_doji_star",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_doji_star",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_doji_star",
+   "target": "concept:star",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_doji_star",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_abandoned_baby",
+   "target": "family:stars",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_abandoned_baby",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_abandoned_baby",
+   "target": "concept:star",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_abandoned_baby",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_abandoned_baby",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_abandoned_baby",
+   "target": "family:stars",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_abandoned_baby",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_abandoned_baby",
+   "target": "concept:star",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_abandoned_baby",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_abandoned_baby",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_tri_star",
+   "target": "family:stars",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_tri_star",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_tri_star",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_tri_star",
+   "target": "concept:star",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_tri_star",
+   "target": "family:stars",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_tri_star",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_tri_star",
+   "target": "concept:doji_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_tri_star",
+   "target": "concept:star",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_white_soldiers",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "three_white_soldiers",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "three_white_soldiers",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_white_soldiers",
+   "target": "concept:three_in_a_row",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_black_crows",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "three_black_crows",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "three_black_crows",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_black_crows",
+   "target": "concept:three_in_a_row",
+   "type": "has_feature"
+  },
+  {
+   "source": "identical_three_crows",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "identical_three_crows",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "identical_three_crows",
+   "target": "concept:three_in_a_row",
+   "type": "has_feature"
+  },
+  {
+   "source": "identical_three_crows",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "advance_block",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "advance_block",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "advance_block",
+   "target": "concept:three_in_a_row",
+   "type": "has_feature"
+  },
+  {
+   "source": "advance_block",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "deliberation",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "deliberation",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "deliberation",
+   "target": "concept:three_in_a_row",
+   "type": "has_feature"
+  },
+  {
+   "source": "deliberation",
+   "target": "concept:short_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_line_strike_up",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "three_line_strike_up",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "three_line_strike_up",
+   "target": "concept:three_in_a_row",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_line_strike_up",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_line_strike_down",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "three_line_strike_down",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "three_line_strike_down",
+   "target": "concept:three_in_a_row",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_line_strike_down",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_stars_in_the_south",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "three_stars_in_the_south",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "three_stars_in_the_south",
+   "target": "concept:long_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "three_stars_in_the_south",
+   "target": "concept:three_in_a_row",
+   "type": "has_feature"
+  },
+  {
+   "source": "unique_three_river",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "unique_three_river",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "unique_three_river",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "unique_three_river",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "two_crows",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "two_crows",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "two_crows",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "two_crows",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "upside_gap_two_crows",
+   "target": "family:three",
+   "type": "member_of"
+  },
+  {
+   "source": "upside_gap_two_crows",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "upside_gap_two_crows",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "upside_gap_two_crows",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "rising_three_methods",
+   "target": "family:methods",
+   "type": "member_of"
+  },
+  {
+   "source": "rising_three_methods",
+   "target": "signal:bullish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "rising_three_methods",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "rising_three_methods",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "falling_three_methods",
+   "target": "family:methods",
+   "type": "member_of"
+  },
+  {
+   "source": "falling_three_methods",
+   "target": "signal:bearish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "falling_three_methods",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "falling_three_methods",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "mat_hold",
+   "target": "family:methods",
+   "type": "member_of"
+  },
+  {
+   "source": "mat_hold",
+   "target": "signal:bullish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "mat_hold",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "mat_hold",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "rising_window",
+   "target": "family:gaps",
+   "type": "member_of"
+  },
+  {
+   "source": "rising_window",
+   "target": "signal:bullish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "rising_window",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "falling_window",
+   "target": "family:gaps",
+   "type": "member_of"
+  },
+  {
+   "source": "falling_window",
+   "target": "signal:bearish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "falling_window",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "upside_tasuki_gap",
+   "target": "family:gaps",
+   "type": "member_of"
+  },
+  {
+   "source": "upside_tasuki_gap",
+   "target": "signal:bullish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "upside_tasuki_gap",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "downside_tasuki_gap",
+   "target": "family:gaps",
+   "type": "member_of"
+  },
+  {
+   "source": "downside_tasuki_gap",
+   "target": "signal:bearish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "downside_tasuki_gap",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "upside_gap_three_methods",
+   "target": "family:gaps",
+   "type": "member_of"
+  },
+  {
+   "source": "upside_gap_three_methods",
+   "target": "signal:bullish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "upside_gap_three_methods",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "upside_gap_three_methods",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "downside_gap_three_methods",
+   "target": "family:gaps",
+   "type": "member_of"
+  },
+  {
+   "source": "downside_gap_three_methods",
+   "target": "signal:bearish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "downside_gap_three_methods",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "downside_gap_three_methods",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_side_by_side_white_lines",
+   "target": "family:gaps",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_side_by_side_white_lines",
+   "target": "signal:bullish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_side_by_side_white_lines",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_side_by_side_white_lines",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_side_by_side_white_lines",
+   "target": "family:gaps",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_side_by_side_white_lines",
+   "target": "signal:bearish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_side_by_side_white_lines",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_side_by_side_white_lines",
+   "target": "concept:same_price",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_island_reversal",
+   "target": "family:gaps",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_island_reversal",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_island_reversal",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_island_reversal",
+   "target": "family:gaps",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_island_reversal",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_island_reversal",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_breakaway",
+   "target": "family:reversals",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_breakaway",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_breakaway",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_breakaway",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_breakaway",
+   "target": "family:reversals",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_breakaway",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_breakaway",
+   "target": "concept:long_body",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_breakaway",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "ladder_bottom",
+   "target": "family:reversals",
+   "type": "member_of"
+  },
+  {
+   "source": "ladder_bottom",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "ladder_bottom",
+   "target": "concept:three_in_a_row",
+   "type": "has_feature"
+  },
+  {
+   "source": "ladder_bottom",
+   "target": "concept:long_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "concealing_baby_swallow",
+   "target": "family:reversals",
+   "type": "member_of"
+  },
+  {
+   "source": "concealing_baby_swallow",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "concealing_baby_swallow",
+   "target": "concept:no_upper_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "concealing_baby_swallow",
+   "target": "concept:no_lower_shadow",
+   "type": "has_feature"
+  },
+  {
+   "source": "concealing_baby_swallow",
+   "target": "concept:gap",
+   "type": "has_feature"
+  },
+  {
+   "source": "concealing_baby_swallow",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "inside_bar",
+   "target": "family:price_action",
+   "type": "member_of"
+  },
+  {
+   "source": "inside_bar",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "inside_bar",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "outside_bar",
+   "target": "family:price_action",
+   "type": "member_of"
+  },
+  {
+   "source": "outside_bar",
+   "target": "signal:indecision",
+   "type": "signals"
+  },
+  {
+   "source": "outside_bar",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_key_reversal",
+   "target": "family:price_action",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_key_reversal",
+   "target": "signal:bullish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_key_reversal",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_key_reversal",
+   "target": "concept:breakout",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_key_reversal",
+   "target": "family:price_action",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_key_reversal",
+   "target": "signal:bearish_reversal",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_key_reversal",
+   "target": "concept:engulf",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_key_reversal",
+   "target": "concept:breakout",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_hikkake",
+   "target": "family:price_action",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_hikkake",
+   "target": "signal:bullish_breakout",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_hikkake",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_hikkake",
+   "target": "concept:false_break",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_hikkake",
+   "target": "family:price_action",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_hikkake",
+   "target": "signal:bearish_breakout",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_hikkake",
+   "target": "concept:inside",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_hikkake",
+   "target": "concept:false_break",
+   "type": "has_feature"
+  },
+  {
+   "source": "bullish_j_hook",
+   "target": "family:price_action",
+   "type": "member_of"
+  },
+  {
+   "source": "bullish_j_hook",
+   "target": "signal:bullish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "bullish_j_hook",
+   "target": "concept:breakout",
+   "type": "has_feature"
+  },
+  {
+   "source": "bearish_j_hook",
+   "target": "family:price_action",
+   "type": "member_of"
+  },
+  {
+   "source": "bearish_j_hook",
+   "target": "signal:bearish_continuation",
+   "type": "signals"
+  },
+  {
+   "source": "bearish_j_hook",
+   "target": "concept:breakout",
+   "type": "has_feature"
+  },
+  {
+   "source": "long_green_candle",
+   "target": "long_red_candle",
+   "type": "opposite"
+  },
+  {
+   "source": "green_marubozu",
+   "target": "red_marubozu",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_closing_marubozu",
+   "target": "bearish_closing_marubozu",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_opening_marubozu",
+   "target": "bearish_opening_marubozu",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_belt_hold",
+   "target": "bearish_belt_hold",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_spinning_top",
+   "target": "bearish_spinning_top",
+   "type": "opposite"
+  },
+  {
+   "source": "cross_doji",
+   "target": "inverted_cross_doji",
+   "type": "opposite"
+  },
+  {
+   "source": "dragonfly_doji",
+   "target": "gravestone_doji",
+   "type": "opposite"
+  },
+  {
+   "source": "southern_doji",
+   "target": "northern_doji",
+   "type": "opposite"
+  },
+  {
+   "source": "hammer",
+   "target": "shooting_star",
+   "type": "opposite"
+  },
+  {
+   "source": "inverted_hammer",
+   "target": "hanging_man",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_engulfing",
+   "target": "bearish_engulfing",
+   "type": "opposite"
+  },
+  {
+   "source": "last_engulfing_bottom",
+   "target": "last_engulfing_top",
+   "type": "opposite"
+  },
+  {
+   "source": "three_outside_up",
+   "target": "three_outside_down",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_key_reversal",
+   "target": "bearish_key_reversal",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_harami",
+   "target": "bearish_harami",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_harami_cross",
+   "target": "bearish_harami_cross",
+   "type": "opposite"
+  },
+  {
+   "source": "three_inside_up",
+   "target": "three_inside_down",
+   "type": "opposite"
+  },
+  {
+   "source": "piercing_pattern",
+   "target": "dark_cloud_cover",
+   "type": "opposite"
+  },
+  {
+   "source": "above_the_stomach",
+   "target": "below_the_stomach",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_kicker",
+   "target": "bearish_kicker",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_meeting_line",
+   "target": "bearish_meeting_line",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_separating_lines",
+   "target": "bearish_separating_lines",
+   "type": "opposite"
+  },
+  {
+   "source": "tweezer_bottom",
+   "target": "tweezer_top",
+   "type": "opposite"
+  },
+  {
+   "source": "matching_low",
+   "target": "matching_high",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_stick_sandwich",
+   "target": "bearish_stick_sandwich",
+   "type": "opposite"
+  },
+  {
+   "source": "morning_star",
+   "target": "evening_star",
+   "type": "opposite"
+  },
+  {
+   "source": "morning_doji_star",
+   "target": "evening_doji_star",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_doji_star",
+   "target": "bearish_doji_star",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_abandoned_baby",
+   "target": "bearish_abandoned_baby",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_tri_star",
+   "target": "bearish_tri_star",
+   "type": "opposite"
+  },
+  {
+   "source": "three_white_soldiers",
+   "target": "three_black_crows",
+   "type": "opposite"
+  },
+  {
+   "source": "three_line_strike_up",
+   "target": "three_line_strike_down",
+   "type": "opposite"
+  },
+  {
+   "source": "rising_three_methods",
+   "target": "falling_three_methods",
+   "type": "opposite"
+  },
+  {
+   "source": "rising_window",
+   "target": "falling_window",
+   "type": "opposite"
+  },
+  {
+   "source": "upside_tasuki_gap",
+   "target": "downside_tasuki_gap",
+   "type": "opposite"
+  },
+  {
+   "source": "upside_gap_three_methods",
+   "target": "downside_gap_three_methods",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_side_by_side_white_lines",
+   "target": "bearish_side_by_side_white_lines",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_island_reversal",
+   "target": "bearish_island_reversal",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_breakaway",
+   "target": "bearish_breakaway",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_hikkake",
+   "target": "bearish_hikkake",
+   "type": "opposite"
+  },
+  {
+   "source": "bullish_j_hook",
+   "target": "bearish_j_hook",
+   "type": "opposite"
+  },
+  {
+   "source": "hammer",
+   "target": "hanging_man",
+   "type": "same_shape"
+  },
+  {
+   "source": "inverted_hammer",
+   "target": "shooting_star",
+   "type": "same_shape"
+  },
+  {
+   "source": "bullish_engulfing",
+   "target": "last_engulfing_top",
+   "type": "same_shape"
+  },
+  {
+   "source": "bearish_engulfing",
+   "target": "last_engulfing_bottom",
+   "type": "same_shape"
+  },
+  {
+   "source": "green_marubozu",
+   "target": "long_green_candle",
+   "type": "variant_of"
+  },
+  {
+   "source": "red_marubozu",
+   "target": "long_red_candle",
+   "type": "variant_of"
+  },
+  {
+   "source": "bullish_closing_marubozu",
+   "target": "long_green_candle",
+   "type": "variant_of"
+  },
+  {
+   "source": "bearish_closing_marubozu",
+   "target": "long_red_candle",
+   "type": "variant_of"
+  },
+  {
+   "source": "bullish_opening_marubozu",
+   "target": "long_green_candle",
+   "type": "variant_of"
+  },
+  {
+   "source": "bearish_opening_marubozu",
+   "target": "long_red_candle",
+   "type": "variant_of"
+  },
+  {
+   "source": "bullish_belt_hold",
+   "target": "bullish_opening_marubozu",
+   "type": "variant_of"
+  },
+  {
+   "source": "bearish_belt_hold",
+   "target": "bearish_opening_marubozu",
+   "type": "variant_of"
+  },
+  {
+   "source": "bullish_spinning_top",
+   "target": "spinning_top",
+   "type": "variant_of"
+  },
+  {
+   "source": "bearish_spinning_top",
+   "target": "spinning_top",
+   "type": "variant_of"
+  },
+  {
+   "source": "high_wave",
+   "target": "spinning_top",
+   "type": "variant_of"
+  },
+  {
+   "source": "long_legged_doji",
+   "target": "doji",
+   "type": "variant_of"
+  },
+  {
+   "source": "rickshaw_man",
+   "target": "long_legged_doji",
+   "type": "variant_of"
+  },
+  {
+   "source": "cross_doji",
+   "target": "doji",
+   "type": "variant_of"
+  },
+  {
+   "source": "inverted_cross_doji",
+   "target": "doji",
+   "type": "variant_of"
+  },
+  {
+   "source": "dragonfly_doji",
+   "target": "doji",
+   "type": "variant_of"
+  },
+  {
+   "source": "gravestone_doji",
+   "target": "doji",
+   "type": "variant_of"
+  },
+  {
+   "source": "northern_doji",
+   "target": "doji",
+   "type": "variant_of"
+  },
+  {
+   "source": "southern_doji",
+   "target": "doji",
+   "type": "variant_of"
+  },
+  {
+   "source": "takuri_line",
+   "target": "hammer",
+   "type": "variant_of"
+  },
+  {
+   "source": "bullish_harami_cross",
+   "target": "bullish_harami",
+   "type": "variant_of"
+  },
+  {
+   "source": "bearish_harami_cross",
+   "target": "bearish_harami",
+   "type": "variant_of"
+  },
+  {
+   "source": "homing_pigeon",
+   "target": "bullish_harami",
+   "type": "variant_of"
+  },
+  {
+   "source": "morning_doji_star",
+   "target": "morning_star",
+   "type": "variant_of"
+  },
+  {
+   "source": "evening_doji_star",
+   "target": "evening_star",
+   "type": "variant_of"
+  },
+  {
+   "source": "bullish_abandoned_baby",
+   "target": "morning_doji_star",
+   "type": "variant_of"
+  },
+  {
+   "source": "bearish_abandoned_baby",
+   "target": "evening_doji_star",
+   "type": "variant_of"
+  },
+  {
+   "source": "identical_three_crows",
+   "target": "three_black_crows",
+   "type": "variant_of"
+  },
+  {
+   "source": "bullish_harami_cross",
+   "target": "doji",
+   "type": "contains"
+  },
+  {
+   "source": "bearish_harami_cross",
+   "target": "doji",
+   "type": "contains"
+  },
+  {
+   "source": "bullish_doji_star",
+   "target": "doji",
+   "type": "contains"
+  },
+  {
+   "source": "bearish_doji_star",
+   "target": "doji",
+   "type": "contains"
+  },
+  {
+   "source": "bullish_tri_star",
+   "target": "doji",
+   "type": "contains"
+  },
+  {
+   "source": "bearish_tri_star",
+   "target": "doji",
+   "type": "contains"
+  },
+  {
+   "source": "three_line_strike_up",
+   "target": "bullish_engulfing",
+   "type": "contains"
+  },
+  {
+   "source": "three_line_strike_down",
+   "target": "bearish_engulfing",
+   "type": "contains"
+  },
+  {
+   "source": "three_inside_up",
+   "target": "bullish_harami",
+   "type": "confirms"
+  },
+  {
+   "source": "three_inside_down",
+   "target": "bearish_harami",
+   "type": "confirms"
+  },
+  {
+   "source": "three_outside_up",
+   "target": "bullish_engulfing",
+   "type": "confirms"
+  },
+  {
+   "source": "three_outside_down",
+   "target": "bearish_engulfing",
+   "type": "confirms"
+  },
+  {
+   "source": "morning_doji_star",
+   "target": "bullish_doji_star",
+   "type": "builds_on"
+  },
+  {
+   "source": "evening_doji_star",
+   "target": "bearish_doji_star",
+   "type": "builds_on"
+  },
+  {
+   "source": "bullish_hikkake",
+   "target": "inside_bar",
+   "type": "builds_on"
+  },
+  {
+   "source": "bearish_hikkake",
+   "target": "inside_bar",
+   "type": "builds_on"
+  },
+  {
+   "source": "bullish_island_reversal",
+   "target": "falling_window",
+   "type": "builds_on"
+  },
+  {
+   "source": "bullish_island_reversal",
+   "target": "rising_window",
+   "type": "builds_on"
+  },
+  {
+   "source": "bearish_island_reversal",
+   "target": "rising_window",
+   "type": "builds_on"
+  },
+  {
+   "source": "bearish_island_reversal",
+   "target": "falling_window",
+   "type": "builds_on"
+  },
+  {
+   "source": "bullish_abandoned_baby",
+   "target": "falling_window",
+   "type": "builds_on"
+  },
+  {
+   "source": "bullish_abandoned_baby",
+   "target": "rising_window",
+   "type": "builds_on"
+  },
+  {
+   "source": "bearish_abandoned_baby",
+   "target": "rising_window",
+   "type": "builds_on"
+  },
+  {
+   "source": "bearish_abandoned_baby",
+   "target": "falling_window",
+   "type": "builds_on"
+  },
+  {
+   "source": "inside_bar",
+   "target": "bullish_harami",
+   "type": "similar_to"
+  },
+  {
+   "source": "inside_bar",
+   "target": "bearish_harami",
+   "type": "similar_to"
+  },
+  {
+   "source": "outside_bar",
+   "target": "bullish_engulfing",
+   "type": "similar_to"
+  },
+  {
+   "source": "outside_bar",
+   "target": "bearish_engulfing",
+   "type": "similar_to"
+  },
+  {
+   "source": "bullish_key_reversal",
+   "target": "outside_bar",
+   "type": "similar_to"
+  },
+  {
+   "source": "bearish_key_reversal",
+   "target": "outside_bar",
+   "type": "similar_to"
+  },
+  {
+   "source": "piercing_pattern",
+   "target": "above_the_stomach",
+   "type": "similar_to"
+  },
+  {
+   "source": "dark_cloud_cover",
+   "target": "below_the_stomach",
+   "type": "similar_to"
+  },
+  {
+   "source": "on_neck",
+   "target": "in_neck",
+   "type": "similar_to"
+  },
+  {
+   "source": "in_neck",
+   "target": "thrusting",
+   "type": "similar_to"
+  },
+  {
+   "source": "thrusting",
+   "target": "piercing_pattern",
+   "type": "similar_to"
+  },
+  {
+   "source": "tweezer_bottom",
+   "target": "matching_low",
+   "type": "similar_to"
+  },
+  {
+   "source": "tweezer_top",
+   "target": "matching_high",
+   "type": "similar_to"
+  },
+  {
+   "source": "matching_low",
+   "target": "homing_pigeon",
+   "type": "similar_to"
+  },
+  {
+   "source": "bullish_kicker",
+   "target": "bullish_separating_lines",
+   "type": "similar_to"
+  },
+  {
+   "source": "bearish_kicker",
+   "target": "bearish_separating_lines",
+   "type": "similar_to"
+  },
+  {
+   "source": "bullish_meeting_line",
+   "target": "piercing_pattern",
+   "type": "similar_to"
+  },
+  {
+   "source": "bearish_meeting_line",
+   "target": "dark_cloud_cover",
+   "type": "similar_to"
+  },
+  {
+   "source": "advance_block",
+   "target": "three_white_soldiers",
+   "type": "similar_to"
+  },
+  {
+   "source": "deliberation",
+   "target": "three_white_soldiers",
+   "type": "similar_to"
+  },
+  {
+   "source": "advance_block",
+   "target": "deliberation",
+   "type": "similar_to"
+  },
+  {
+   "source": "two_crows",
+   "target": "upside_gap_two_crows",
+   "type": "similar_to"
+  },
+  {
+   "source": "mat_hold",
+   "target": "rising_three_methods",
+   "type": "similar_to"
+  },
+  {
+   "source": "upside_gap_three_methods",
+   "target": "upside_tasuki_gap",
+   "type": "similar_to"
+  },
+  {
+   "source": "downside_gap_three_methods",
+   "target": "downside_tasuki_gap",
+   "type": "similar_to"
+  },
+  {
+   "source": "three_line_strike_up",
+   "target": "three_black_crows",
+   "type": "similar_to"
+  },
+  {
+   "source": "three_line_strike_down",
+   "target": "three_white_soldiers",
+   "type": "similar_to"
+  },
+  {
+   "source": "bullish_j_hook",
+   "target": "rising_three_methods",
+   "type": "similar_to"
+  },
+  {
+   "source": "bearish_j_hook",
+   "target": "falling_three_methods",
+   "type": "similar_to"
+  },
+  {
+   "source": "high_wave",
+   "target": "long_legged_doji",
+   "type": "similar_to"
+  },
+  {
+   "source": "takuri_line",
+   "target": "dragonfly_doji",
+   "type": "similar_to"
+  },
+  {
+   "source": "hammer",
+   "target": "dragonfly_doji",
+   "type": "similar_to"
+  },
+  {
+   "source": "shooting_star",
+   "target": "gravestone_doji",
+   "type": "similar_to"
+  },
+  {
+   "source": "bullish_spinning_top",
+   "target": "southern_doji",
+   "type": "similar_to"
+  },
+  {
+   "source": "bearish_spinning_top",
+   "target": "northern_doji",
+   "type": "similar_to"
+  },
+  {
+   "source": "unique_three_river",
+   "target": "morning_star",
+   "type": "similar_to"
+  },
+  {
+   "source": "ladder_bottom",
+   "target": "three_black_crows",
+   "type": "similar_to"
+  },
+  {
+   "source": "upside_tasuki_gap",
+   "target": "rising_window",
+   "type": "similar_to"
+  },
+  {
+   "source": "downside_tasuki_gap",
+   "target": "falling_window",
+   "type": "similar_to"
+  },
+  {
+   "source": "bullish_side_by_side_white_lines",
+   "target": "rising_window",
+   "type": "similar_to"
+  },
+  {
+   "source": "bearish_side_by_side_white_lines",
+   "target": "falling_window",
+   "type": "similar_to"
+  },
+  {
+   "source": "bullish_abandoned_baby",
+   "target": "bullish_island_reversal",
+   "type": "similar_to"
+  },
+  {
+   "source": "bearish_abandoned_baby",
+   "target": "bearish_island_reversal",
+   "type": "similar_to"
+  },
+  {
+   "source": "short_green_candle",
+   "target": "short_red_candle",
+   "type": "similar_to"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "allowed_symbols": ["AAPL", "MSFT", "SPY", "QQQ"],
+  "max_order_notional": 25000,
+  "max_position_notional": 50000,
+  "max_gross_leverage": 1.0,
+  "max_drawdown_pct": 0.25,
+  "max_daily_loss_pct": 0.03,
+  "require_stop": true,
+  "max_stop_distance_pct": 0.10,
+  "max_orders_per_day": 50,
+  "forbid_naked_short_calls": true,
+  "max_price_age_seconds": 60,
+  "kill_switch": false
+}

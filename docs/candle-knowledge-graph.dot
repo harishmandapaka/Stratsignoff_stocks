@@ -1,0 +1,302 @@
+digraph candle_patterns {
+  rankdir=LR;
+  node [shape=box,style="rounded,filled",fontname="Helvetica"];
+  subgraph "cluster_basic" {
+    label="Basic candles"; color="#d1d5db";
+    long_green_candle [label="Long Green Candle",fillcolor="#dcfce7"];
+    long_red_candle [label="Long Red Candle",fillcolor="#fee2e2"];
+    short_green_candle [label="Short Green Candle",fillcolor="#f3f4f6"];
+    short_red_candle [label="Short Red Candle",fillcolor="#f3f4f6"];
+  }
+  subgraph "cluster_marubozu" {
+    label="Marubozu and belt hold"; color="#d1d5db";
+    green_marubozu [label="Green Marubozu",fillcolor="#dcfce7"];
+    red_marubozu [label="Red Marubozu",fillcolor="#fee2e2"];
+    bullish_closing_marubozu [label="Bullish Closing Marubozu",fillcolor="#dcfce7"];
+    bearish_closing_marubozu [label="Bearish Closing Marubozu",fillcolor="#fee2e2"];
+    bullish_opening_marubozu [label="Bullish Opening Marubozu",fillcolor="#dcfce7"];
+    bearish_opening_marubozu [label="Bearish Opening Marubozu",fillcolor="#fee2e2"];
+    bullish_belt_hold [label="Bullish Belt Hold",fillcolor="#dcfce7"];
+    bearish_belt_hold [label="Bearish Belt Hold",fillcolor="#fee2e2"];
+  }
+  subgraph "cluster_spinning" {
+    label="Spinning tops"; color="#d1d5db";
+    spinning_top [label="Spinning Top",fillcolor="#f3f4f6"];
+    bullish_spinning_top [label="Bullish Spinning Top",fillcolor="#dcfce7"];
+    bearish_spinning_top [label="Bearish Spinning Top",fillcolor="#fee2e2"];
+    high_wave [label="High Wave",fillcolor="#f3f4f6"];
+  }
+  subgraph "cluster_doji" {
+    label="Doji"; color="#d1d5db";
+    doji [label="Doji",fillcolor="#f3f4f6"];
+    long_legged_doji [label="Long-Legged Doji",fillcolor="#f3f4f6"];
+    rickshaw_man [label="Rickshaw Man",fillcolor="#f3f4f6"];
+    cross_doji [label="Cross Doji",fillcolor="#f3f4f6"];
+    inverted_cross_doji [label="Inverted Cross Doji",fillcolor="#f3f4f6"];
+    dragonfly_doji [label="Dragonfly Doji",fillcolor="#f3f4f6"];
+    gravestone_doji [label="Gravestone Doji",fillcolor="#f3f4f6"];
+    northern_doji [label="Northern Doji",fillcolor="#fee2e2"];
+    southern_doji [label="Southern Doji",fillcolor="#dcfce7"];
+  }
+  subgraph "cluster_hammer" {
+    label="Hammer and shooting star"; color="#d1d5db";
+    hammer [label="Hammer",fillcolor="#dcfce7"];
+    hanging_man [label="Hanging Man",fillcolor="#fee2e2"];
+    inverted_hammer [label="Inverted Hammer",fillcolor="#dcfce7"];
+    shooting_star [label="Shooting Star",fillcolor="#fee2e2"];
+    takuri_line [label="Takuri Line",fillcolor="#dcfce7"];
+  }
+  subgraph "cluster_engulfing" {
+    label="Engulfing"; color="#d1d5db";
+    bullish_engulfing [label="Bullish Engulfing",fillcolor="#dcfce7"];
+    bearish_engulfing [label="Bearish Engulfing",fillcolor="#fee2e2"];
+    last_engulfing_bottom [label="Last Engulfing Bottom",fillcolor="#dcfce7"];
+    last_engulfing_top [label="Last Engulfing Top",fillcolor="#fee2e2"];
+    three_outside_up [label="Three Outside Up",fillcolor="#dcfce7"];
+    three_outside_down [label="Three Outside Down",fillcolor="#fee2e2"];
+  }
+  subgraph "cluster_harami" {
+    label="Harami"; color="#d1d5db";
+    bullish_harami [label="Bullish Harami",fillcolor="#dcfce7"];
+    bearish_harami [label="Bearish Harami",fillcolor="#fee2e2"];
+    bullish_harami_cross [label="Bullish Harami Cross",fillcolor="#dcfce7"];
+    bearish_harami_cross [label="Bearish Harami Cross",fillcolor="#fee2e2"];
+    homing_pigeon [label="Homing Pigeon",fillcolor="#dcfce7"];
+    three_inside_up [label="Three Inside Up",fillcolor="#dcfce7"];
+    three_inside_down [label="Three Inside Down",fillcolor="#fee2e2"];
+  }
+  subgraph "cluster_piercing" {
+    label="Piercing and neck lines"; color="#d1d5db";
+    piercing_pattern [label="Piercing Pattern",fillcolor="#dcfce7"];
+    dark_cloud_cover [label="Dark Cloud Cover",fillcolor="#fee2e2"];
+    above_the_stomach [label="Above the Stomach",fillcolor="#dcfce7"];
+    below_the_stomach [label="Below the Stomach",fillcolor="#fee2e2"];
+    on_neck [label="On-Neck",fillcolor="#fee2e2"];
+    in_neck [label="In-Neck",fillcolor="#fee2e2"];
+    thrusting [label="Thrusting",fillcolor="#fee2e2"];
+  }
+  subgraph "cluster_lines" {
+    label="Kickers and line pairs"; color="#d1d5db";
+    bullish_kicker [label="Bullish Kicker",fillcolor="#dcfce7"];
+    bearish_kicker [label="Bearish Kicker",fillcolor="#fee2e2"];
+    bullish_meeting_line [label="Bullish Meeting Line",fillcolor="#dcfce7"];
+    bearish_meeting_line [label="Bearish Meeting Line",fillcolor="#fee2e2"];
+    bullish_separating_lines [label="Bullish Separating Lines",fillcolor="#dcfce7"];
+    bearish_separating_lines [label="Bearish Separating Lines",fillcolor="#fee2e2"];
+  }
+  subgraph "cluster_tweezers" {
+    label="Tweezers and matching prices"; color="#d1d5db";
+    tweezer_bottom [label="Tweezer Bottom",fillcolor="#dcfce7"];
+    tweezer_top [label="Tweezer Top",fillcolor="#fee2e2"];
+    matching_low [label="Matching Low",fillcolor="#dcfce7"];
+    matching_high [label="Matching High",fillcolor="#fee2e2"];
+    bullish_stick_sandwich [label="Bullish Stick Sandwich",fillcolor="#dcfce7"];
+    bearish_stick_sandwich [label="Bearish Stick Sandwich",fillcolor="#fee2e2"];
+  }
+  subgraph "cluster_stars" {
+    label="Stars"; color="#d1d5db";
+    morning_star [label="Morning Star",fillcolor="#dcfce7"];
+    evening_star [label="Evening Star",fillcolor="#fee2e2"];
+    morning_doji_star [label="Morning Doji Star",fillcolor="#dcfce7"];
+    evening_doji_star [label="Evening Doji Star",fillcolor="#fee2e2"];
+    bullish_doji_star [label="Bullish Doji Star",fillcolor="#dcfce7"];
+    bearish_doji_star [label="Bearish Doji Star",fillcolor="#fee2e2"];
+    bullish_abandoned_baby [label="Bullish Abandoned Baby",fillcolor="#dcfce7"];
+    bearish_abandoned_baby [label="Bearish Abandoned Baby",fillcolor="#fee2e2"];
+    bullish_tri_star [label="Bullish Tri-Star",fillcolor="#dcfce7"];
+    bearish_tri_star [label="Bearish Tri-Star",fillcolor="#fee2e2"];
+  }
+  subgraph "cluster_three" {
+    label="Three-candle runs"; color="#d1d5db";
+    three_white_soldiers [label="Three White Soldiers",fillcolor="#dcfce7"];
+    three_black_crows [label="Three Black Crows",fillcolor="#fee2e2"];
+    identical_three_crows [label="Identical Three Crows",fillcolor="#fee2e2"];
+    advance_block [label="Advance Block",fillcolor="#fee2e2"];
+    deliberation [label="Deliberation",fillcolor="#fee2e2"];
+    three_line_strike_up [label="Upward Three-Line Strike",fillcolor="#dcfce7"];
+    three_line_strike_down [label="Downward Three-Line Strike",fillcolor="#fee2e2"];
+    three_stars_in_the_south [label="Three Stars in the South",fillcolor="#dcfce7"];
+    unique_three_river [label="Unique Three River",fillcolor="#dcfce7"];
+    two_crows [label="Two Crows",fillcolor="#fee2e2"];
+    upside_gap_two_crows [label="Upside Gap Two Crows",fillcolor="#fee2e2"];
+  }
+  subgraph "cluster_methods" {
+    label="Three methods and holds"; color="#d1d5db";
+    rising_three_methods [label="Rising Three Methods",fillcolor="#dcfce7"];
+    falling_three_methods [label="Falling Three Methods",fillcolor="#fee2e2"];
+    mat_hold [label="Mat Hold",fillcolor="#dcfce7"];
+  }
+  subgraph "cluster_gaps" {
+    label="Windows and gaps"; color="#d1d5db";
+    rising_window [label="Rising Window",fillcolor="#dcfce7"];
+    falling_window [label="Falling Window",fillcolor="#fee2e2"];
+    upside_tasuki_gap [label="Upside Tasuki Gap",fillcolor="#dcfce7"];
+    downside_tasuki_gap [label="Downside Tasuki Gap",fillcolor="#fee2e2"];
+    upside_gap_three_methods [label="Upside Gap Three Methods",fillcolor="#dcfce7"];
+    downside_gap_three_methods [label="Downside Gap Three Methods",fillcolor="#fee2e2"];
+    bullish_side_by_side_white_lines [label="Bullish Side-by-Side White Lines",fillcolor="#dcfce7"];
+    bearish_side_by_side_white_lines [label="Bearish Side-by-Side White Lines",fillcolor="#fee2e2"];
+    bullish_island_reversal [label="Bullish Island Reversal",fillcolor="#dcfce7"];
+    bearish_island_reversal [label="Bearish Island Reversal",fillcolor="#fee2e2"];
+  }
+  subgraph "cluster_reversals" {
+    label="Long reversals"; color="#d1d5db";
+    bullish_breakaway [label="Bullish Breakaway",fillcolor="#dcfce7"];
+    bearish_breakaway [label="Bearish Breakaway",fillcolor="#fee2e2"];
+    ladder_bottom [label="Ladder Bottom",fillcolor="#dcfce7"];
+    concealing_baby_swallow [label="Concealing Baby Swallow",fillcolor="#dcfce7"];
+  }
+  subgraph "cluster_price_action" {
+    label="Price-action setups"; color="#d1d5db";
+    inside_bar [label="Inside Bar",fillcolor="#f3f4f6"];
+    outside_bar [label="Outside Bar",fillcolor="#f3f4f6"];
+    bullish_key_reversal [label="Bullish Key Reversal",fillcolor="#dcfce7"];
+    bearish_key_reversal [label="Bearish Key Reversal",fillcolor="#fee2e2"];
+    bullish_hikkake [label="Bullish Hikkake",fillcolor="#dcfce7"];
+    bearish_hikkake [label="Bearish Hikkake",fillcolor="#fee2e2"];
+    bullish_j_hook [label="Bullish J-Hook",fillcolor="#dcfce7"];
+    bearish_j_hook [label="Bearish J-Hook",fillcolor="#fee2e2"];
+  }
+  long_green_candle -> long_red_candle [label="opposite",dir=both,color="#7c3aed"];
+  green_marubozu -> red_marubozu [label="opposite",dir=both,color="#7c3aed"];
+  bullish_closing_marubozu -> bearish_closing_marubozu [label="opposite",dir=both,color="#7c3aed"];
+  bullish_opening_marubozu -> bearish_opening_marubozu [label="opposite",dir=both,color="#7c3aed"];
+  bullish_belt_hold -> bearish_belt_hold [label="opposite",dir=both,color="#7c3aed"];
+  bullish_spinning_top -> bearish_spinning_top [label="opposite",dir=both,color="#7c3aed"];
+  cross_doji -> inverted_cross_doji [label="opposite",dir=both,color="#7c3aed"];
+  dragonfly_doji -> gravestone_doji [label="opposite",dir=both,color="#7c3aed"];
+  southern_doji -> northern_doji [label="opposite",dir=both,color="#7c3aed"];
+  hammer -> shooting_star [label="opposite",dir=both,color="#7c3aed"];
+  inverted_hammer -> hanging_man [label="opposite",dir=both,color="#7c3aed"];
+  bullish_engulfing -> bearish_engulfing [label="opposite",dir=both,color="#7c3aed"];
+  last_engulfing_bottom -> last_engulfing_top [label="opposite",dir=both,color="#7c3aed"];
+  three_outside_up -> three_outside_down [label="opposite",dir=both,color="#7c3aed"];
+  bullish_key_reversal -> bearish_key_reversal [label="opposite",dir=both,color="#7c3aed"];
+  bullish_harami -> bearish_harami [label="opposite",dir=both,color="#7c3aed"];
+  bullish_harami_cross -> bearish_harami_cross [label="opposite",dir=both,color="#7c3aed"];
+  three_inside_up -> three_inside_down [label="opposite",dir=both,color="#7c3aed"];
+  piercing_pattern -> dark_cloud_cover [label="opposite",dir=both,color="#7c3aed"];
+  above_the_stomach -> below_the_stomach [label="opposite",dir=both,color="#7c3aed"];
+  bullish_kicker -> bearish_kicker [label="opposite",dir=both,color="#7c3aed"];
+  bullish_meeting_line -> bearish_meeting_line [label="opposite",dir=both,color="#7c3aed"];
+  bullish_separating_lines -> bearish_separating_lines [label="opposite",dir=both,color="#7c3aed"];
+  tweezer_bottom -> tweezer_top [label="opposite",dir=both,color="#7c3aed"];
+  matching_low -> matching_high [label="opposite",dir=both,color="#7c3aed"];
+  bullish_stick_sandwich -> bearish_stick_sandwich [label="opposite",dir=both,color="#7c3aed"];
+  morning_star -> evening_star [label="opposite",dir=both,color="#7c3aed"];
+  morning_doji_star -> evening_doji_star [label="opposite",dir=both,color="#7c3aed"];
+  bullish_doji_star -> bearish_doji_star [label="opposite",dir=both,color="#7c3aed"];
+  bullish_abandoned_baby -> bearish_abandoned_baby [label="opposite",dir=both,color="#7c3aed"];
+  bullish_tri_star -> bearish_tri_star [label="opposite",dir=both,color="#7c3aed"];
+  three_white_soldiers -> three_black_crows [label="opposite",dir=both,color="#7c3aed"];
+  three_line_strike_up -> three_line_strike_down [label="opposite",dir=both,color="#7c3aed"];
+  rising_three_methods -> falling_three_methods [label="opposite",dir=both,color="#7c3aed"];
+  rising_window -> falling_window [label="opposite",dir=both,color="#7c3aed"];
+  upside_tasuki_gap -> downside_tasuki_gap [label="opposite",dir=both,color="#7c3aed"];
+  upside_gap_three_methods -> downside_gap_three_methods [label="opposite",dir=both,color="#7c3aed"];
+  bullish_side_by_side_white_lines -> bearish_side_by_side_white_lines [label="opposite",dir=both,color="#7c3aed"];
+  bullish_island_reversal -> bearish_island_reversal [label="opposite",dir=both,color="#7c3aed"];
+  bullish_breakaway -> bearish_breakaway [label="opposite",dir=both,color="#7c3aed"];
+  bullish_hikkake -> bearish_hikkake [label="opposite",dir=both,color="#7c3aed"];
+  bullish_j_hook -> bearish_j_hook [label="opposite",dir=both,color="#7c3aed"];
+  hammer -> hanging_man [label="same shape",dir=none,style=bold,color="#0891b2"];
+  inverted_hammer -> shooting_star [label="same shape",dir=none,style=bold,color="#0891b2"];
+  bullish_engulfing -> last_engulfing_top [label="same shape",dir=none,style=bold,color="#0891b2"];
+  bearish_engulfing -> last_engulfing_bottom [label="same shape",dir=none,style=bold,color="#0891b2"];
+  green_marubozu -> long_green_candle [label="variant of",color="#374151"];
+  red_marubozu -> long_red_candle [label="variant of",color="#374151"];
+  bullish_closing_marubozu -> long_green_candle [label="variant of",color="#374151"];
+  bearish_closing_marubozu -> long_red_candle [label="variant of",color="#374151"];
+  bullish_opening_marubozu -> long_green_candle [label="variant of",color="#374151"];
+  bearish_opening_marubozu -> long_red_candle [label="variant of",color="#374151"];
+  bullish_belt_hold -> bullish_opening_marubozu [label="variant of",color="#374151"];
+  bearish_belt_hold -> bearish_opening_marubozu [label="variant of",color="#374151"];
+  bullish_spinning_top -> spinning_top [label="variant of",color="#374151"];
+  bearish_spinning_top -> spinning_top [label="variant of",color="#374151"];
+  high_wave -> spinning_top [label="variant of",color="#374151"];
+  long_legged_doji -> doji [label="variant of",color="#374151"];
+  rickshaw_man -> long_legged_doji [label="variant of",color="#374151"];
+  cross_doji -> doji [label="variant of",color="#374151"];
+  inverted_cross_doji -> doji [label="variant of",color="#374151"];
+  dragonfly_doji -> doji [label="variant of",color="#374151"];
+  gravestone_doji -> doji [label="variant of",color="#374151"];
+  northern_doji -> doji [label="variant of",color="#374151"];
+  southern_doji -> doji [label="variant of",color="#374151"];
+  takuri_line -> hammer [label="variant of",color="#374151"];
+  bullish_harami_cross -> bullish_harami [label="variant of",color="#374151"];
+  bearish_harami_cross -> bearish_harami [label="variant of",color="#374151"];
+  homing_pigeon -> bullish_harami [label="variant of",color="#374151"];
+  morning_doji_star -> morning_star [label="variant of",color="#374151"];
+  evening_doji_star -> evening_star [label="variant of",color="#374151"];
+  bullish_abandoned_baby -> morning_doji_star [label="variant of",color="#374151"];
+  bearish_abandoned_baby -> evening_doji_star [label="variant of",color="#374151"];
+  identical_three_crows -> three_black_crows [label="variant of",color="#374151"];
+  bullish_harami_cross -> doji [label="contains",color="#374151",style=dashed];
+  bearish_harami_cross -> doji [label="contains",color="#374151",style=dashed];
+  bullish_doji_star -> doji [label="contains",color="#374151",style=dashed];
+  bearish_doji_star -> doji [label="contains",color="#374151",style=dashed];
+  bullish_tri_star -> doji [label="contains",color="#374151",style=dashed];
+  bearish_tri_star -> doji [label="contains",color="#374151",style=dashed];
+  three_line_strike_up -> bullish_engulfing [label="contains",color="#374151",style=dashed];
+  three_line_strike_down -> bearish_engulfing [label="contains",color="#374151",style=dashed];
+  three_inside_up -> bullish_harami [label="confirms",color="#16a34a",penwidth=2];
+  three_inside_down -> bearish_harami [label="confirms",color="#16a34a",penwidth=2];
+  three_outside_up -> bullish_engulfing [label="confirms",color="#16a34a",penwidth=2];
+  three_outside_down -> bearish_engulfing [label="confirms",color="#16a34a",penwidth=2];
+  morning_doji_star -> bullish_doji_star [label="builds on",color="#6b7280"];
+  evening_doji_star -> bearish_doji_star [label="builds on",color="#6b7280"];
+  bullish_hikkake -> inside_bar [label="builds on",color="#6b7280"];
+  bearish_hikkake -> inside_bar [label="builds on",color="#6b7280"];
+  bullish_island_reversal -> falling_window [label="builds on",color="#6b7280"];
+  bullish_island_reversal -> rising_window [label="builds on",color="#6b7280"];
+  bearish_island_reversal -> rising_window [label="builds on",color="#6b7280"];
+  bearish_island_reversal -> falling_window [label="builds on",color="#6b7280"];
+  bullish_abandoned_baby -> falling_window [label="builds on",color="#6b7280"];
+  bullish_abandoned_baby -> rising_window [label="builds on",color="#6b7280"];
+  bearish_abandoned_baby -> rising_window [label="builds on",color="#6b7280"];
+  bearish_abandoned_baby -> falling_window [label="builds on",color="#6b7280"];
+  inside_bar -> bullish_harami [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  inside_bar -> bearish_harami [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  outside_bar -> bullish_engulfing [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  outside_bar -> bearish_engulfing [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bullish_key_reversal -> outside_bar [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bearish_key_reversal -> outside_bar [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  piercing_pattern -> above_the_stomach [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  dark_cloud_cover -> below_the_stomach [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  on_neck -> in_neck [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  in_neck -> thrusting [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  thrusting -> piercing_pattern [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  tweezer_bottom -> matching_low [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  tweezer_top -> matching_high [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  matching_low -> homing_pigeon [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bullish_kicker -> bullish_separating_lines [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bearish_kicker -> bearish_separating_lines [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bullish_meeting_line -> piercing_pattern [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bearish_meeting_line -> dark_cloud_cover [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  advance_block -> three_white_soldiers [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  deliberation -> three_white_soldiers [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  advance_block -> deliberation [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  two_crows -> upside_gap_two_crows [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  mat_hold -> rising_three_methods [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  upside_gap_three_methods -> upside_tasuki_gap [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  downside_gap_three_methods -> downside_tasuki_gap [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  three_line_strike_up -> three_black_crows [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  three_line_strike_down -> three_white_soldiers [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bullish_j_hook -> rising_three_methods [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bearish_j_hook -> falling_three_methods [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  high_wave -> long_legged_doji [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  takuri_line -> dragonfly_doji [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  hammer -> dragonfly_doji [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  shooting_star -> gravestone_doji [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bullish_spinning_top -> southern_doji [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bearish_spinning_top -> northern_doji [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  unique_three_river -> morning_star [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  ladder_bottom -> three_black_crows [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  upside_tasuki_gap -> rising_window [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  downside_tasuki_gap -> falling_window [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bullish_side_by_side_white_lines -> rising_window [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bearish_side_by_side_white_lines -> falling_window [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bullish_abandoned_baby -> bullish_island_reversal [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  bearish_abandoned_baby -> bearish_island_reversal [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+  short_green_candle -> short_red_candle [label="similar to",dir=none,style=dotted,color="#9ca3af"];
+}

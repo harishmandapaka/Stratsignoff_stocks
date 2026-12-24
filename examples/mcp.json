@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "stratsignoff-guard": {
+      "type": "stdio",
+      "command": "stratsignoff",
+      "args": ["mcp", "--policy", "examples/policy.json"]
+    }
+  }
+}

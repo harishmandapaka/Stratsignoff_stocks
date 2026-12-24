@@ -1,0 +1,347 @@
+"""Command line: stratsignoff demo | run | replay | check-order | covered-call | candles | mcp"""
+from __future__ import annotations
+
+import argparse
+import importlib
+import importlib.util
+import json
+import os
+import sys
+
+from .policy import Policy
+
+#: the actions of ``stratsignoff candles check`` (the same keys as ``candle_check.ACTIONS``)
+CHECK_ACTIONS = ("buy", "sell", "sell-call", "buy-call", "buy-put", "sell-put")
+
+
+def load_strategy(target: str):
+    """'builtin:name', 'path/to/file.py:Class' or 'package.module:Class'."""
+    from .examples import BUILTIN
+    if target.startswith("builtin:"):
+        return BUILTIN[target.split(":", 1)[1]]
+    if target in BUILTIN:
+        return BUILTIN[target]
+    mod_name, _, cls_name = target.rpartition(":")
+    if not mod_name:
+        raise SystemExit("strategy must look like file.py:ClassName or package.module:ClassName")
+    if mod_name.endswith(".py") or os.path.sep in mod_name:
+        spec = importlib.util.spec_from_file_location("user_strategy", mod_name)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["user_strategy"] = mod
+        spec.loader.exec_module(mod)
+    else:
+        mod = importlib.import_module(mod_name)
+    return getattr(mod, cls_name)
+
+
+def _policy(path):
+    return Policy.from_json(path) if path else Policy()
+
+
+def _generator(args):
+    """History scenarios of --prices FILE, or None for the synthetic generator."""
+    if not getattr(args, "prices", None):
+        return None
+    from .scenarios import HistoryScenarios
+    return HistoryScenarios.from_csv(args.prices, block=args.block)
+
+
+def _signoff_one(cls, args, policy, generator=None):
+    from .report import write_all
+    from .signoff import signoff
+    sr = signoff(cls, scenarios=args.scenarios, n_bars=args.bars, policy=policy, target=args.target,
+                 targeted_rounds=args.targeted_rounds, first_seed=args.first_seed, exclude=args.exclude or (),
+                 generator=generator)
+    paths = write_all(sr, args.out)
+    print(f"{sr.strategy:<24} {sr.verdict:<5} conditions tested {sr.percent_tested():5.1f}%  runs {len(sr.runs)}")
+    for r in sr.reasons:
+        print(f"    - {r}")
+    cs = sr.candle_summary()
+    if cs is not None:
+        print(f"    candles: {cs['conflicts']} of {cs['orders']} orders against the candle check "
+              f"({'soft' if cs['soft'] else 'hard'} limit)")
+    print(f"    report: {paths['html']}")
+    return sr
+
+
+def _covered_call(a) -> int:
+    from .covered_call import fetch_yahoo, load_option_chain, load_prices, pick_covered_call
+    prices = chain = None
+    events: dict = {}
+    symbol, label = a.symbol, None
+    try:
+        if a.ticker:
+            prices, chain, events = fetch_yahoo(a.ticker)
+            symbol = symbol or a.ticker.upper()
+            label = "Yahoo Finance" if chain is not None else None
+        if a.prices:
+            prices = load_prices(a.prices)
+            symbol = symbol or os.path.splitext(os.path.basename(a.prices))[0].upper()
+        if a.chain:
+            chain, label = load_option_chain(a.chain), a.chain
+        if prices is None:
+            raise ValueError("give --prices FILE or --ticker SYMBOL")
+        plan = pick_covered_call(
+            prices, chain, symbol=symbol or "", as_of=a.as_of, tenors=a.tenors, shares=a.shares,
+            cost_basis=a.cost_basis, earnings=a.earnings or events.get("earnings"),
+            ex_dividend=a.ex_dividend or events.get("ex_dividend"),
+            dividend=a.dividend if a.dividend is not None else events.get("dividend", 0.0),
+            rate=a.rate, iv=a.iv, fee=a.fee, max_delta=a.max_delta, min_open_interest=a.min_open_interest,
+            chain_label=label, candles=not a.no_candles)
+    except (ValueError, RuntimeError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(plan.report(top=a.top))
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as f:
+            json.dump(plan.to_dict(), f, indent=2)
+        print(f"plan: {a.json}")
+    if a.order_out and plan.best is not None:
+        with open(a.order_out, "w", encoding="utf-8") as f:
+            json.dump(plan.order(), f, indent=2)
+        print(f"order: {a.order_out}")
+    return 0 if plan.best is not None else 2
+
+
+def _candle_prices(a):
+    from .covered_call import fetch_yahoo_prices, load_prices
+    if a.ticker:
+        return fetch_yahoo_prices(a.ticker), a.symbol or a.ticker.upper()
+    if a.prices:
+        return load_prices(a.prices), a.symbol or os.path.splitext(os.path.basename(a.prices))[0].upper()
+    raise ValueError("give --prices FILE or --ticker SYMBOL")
+
+
+def _write_json(path, data, label) -> None:
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+    print(f"{label}: {path}")
+
+
+def _candles(a) -> int:
+    from .candle_book import export_book, pattern_book, pattern_card
+    from .candles import pattern_stats, scan_candles
+    try:
+        book = pattern_book()
+        if a.candles_cmd == "info":
+            p = book.find(" ".join(a.name))
+            if a.json:
+                links = [{"link": label, "id": q.id, "name": q.name} for label, q in book.related(p.id)]
+                print(json.dumps({**p.to_dict(), "links": links}, indent=2))
+            else:
+                print(pattern_card(p, book))
+            return 0
+        if a.candles_cmd == "list":
+            pats = book.select(family=a.family, direction=a.direction, kind=a.kind, role=a.role, feature=a.feature)
+            if a.json:
+                print(json.dumps([{"id": p.id, "name": p.name, "family": p.family, "signal": p.signal,
+                                   "candles": p.candles, "prior_trend": p.prior_trend} for p in pats], indent=2))
+                return 0
+            print(f"{len(pats)} of {len(book)} patterns")
+            print(f"  {'Pattern':<34}{'Signal':<24}{'Candles':>7}  {'Trend':<6}Family")
+            for p in pats:
+                count = f"{p.candles}{'+' if p.variable else ''}"
+                print(f"  {p.name:<34}{p.signal:<24}{count:>7}  {p.prior_trend:<6}{book.families[p.family]['name']}")
+            return 0
+        if a.candles_cmd == "export":
+            paths = export_book(a.out, book)
+            print(f"wrote {len(book)} pattern cards to {paths['cards']}")
+            for key in ("sheet", "markdown", "graph_json", "mermaid", "dot"):
+                print(f"wrote {paths[key]}")
+            return 0
+        prices, symbol = _candle_prices(a)
+        if a.candles_cmd == "check":
+            from .candle_check import candle_check
+            chk = candle_check(prices, symbol=symbol, as_of=a.as_of, recent=a.recent, min_score=a.min_score,
+                               book=book)
+            print(chk.report(a.action))
+            if a.json:
+                _write_json(a.json, chk.to_dict(a.action), "check")
+            return 2 if a.action and chk.verdict(a.action) == "CONFLICT" else 0
+        if a.candles_cmd == "scan":
+            scan = scan_candles(prices, symbol=symbol, as_of=a.as_of, last=a.last, patterns=a.pattern,
+                                levels=not a.no_levels, book=book)
+            print(scan.report(show_shapes=a.all))
+            if a.json:
+                _write_json(a.json, scan.to_dict(), "scan")
+            return 0
+        stats = pattern_stats(prices, symbol=symbol, as_of=a.as_of, horizon=a.horizon, confirm=a.confirm,
+                              min_count=a.min_count, patterns=a.pattern, book=book)
+        print(stats.report(top=a.top))
+        if a.json:
+            _write_json(a.json, stats.to_dict(), "stats")
+        return 0
+    except KeyError as exc:
+        print(f"error: {exc.args[0]}", file=sys.stderr)
+        return 1
+    except (ValueError, RuntimeError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="stratsignoff",
+                                 description="Go-live sign-off for trading strategies and AI trading agents.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def common(p):
+        p.add_argument("--scenarios", type=int, default=20, help="number of random scenarios")
+        p.add_argument("--bars", type=int, default=500, help="bars in each scenario")
+        p.add_argument("--target", type=float, default=90.0, help="percent of market conditions to test")
+        p.add_argument("--targeted-rounds", type=int, default=3, help="maximum extra rounds aimed at untested conditions")
+        p.add_argument("--first-seed", type=int, default=0, help="seed of the first scenario")
+        p.add_argument("--policy", help="risk policy JSON file")
+        p.add_argument("--exclude", action="append",
+                       help="market condition to leave out of the target, e.g. 'event_x_position:halt x long'")
+        p.add_argument("--out", default="signoff-report", help="folder for the reports")
+        p.add_argument("--prices", help="CSV of daily prices of a stock: the scenarios are block-bootstrap paths "
+                                        "of this history (default: synthetic scenarios)")
+        p.add_argument("--block", type=int, default=20, help="bars in each block of the history (with --prices)")
+
+    p = sub.add_parser("demo", help="sign off the three built-in example strategies")
+    common(p)
+    p = sub.add_parser("run", help="sign off one strategy")
+    p.add_argument("strategy")
+    common(p)
+    p = sub.add_parser("replay", help="replay one scenario and print every rule breach")
+    p.add_argument("strategy")
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--bars", type=int, default=500)
+    p.add_argument("--policy")
+    p.add_argument("--mix", help="JSON market mix from the report, for targeted runs")
+    p.add_argument("--prices", help="CSV of daily prices: replay a scenario of this history (as in the sign-off)")
+    p.add_argument("--block", type=int, default=20, help="bars in each block of the history (with --prices)")
+    p = sub.add_parser("check-order", help="check one order against a risk policy")
+    p.add_argument("--policy")
+    p.add_argument("--order", required=True)
+    p.add_argument("--portfolio", required=True)
+    p.add_argument("--prices", help="CSV of daily prices of the symbol (or the underlying) for the candle check")
+    p.add_argument("--as-of", help="last date of the prices to use, YYYY-MM-DD")
+    p = sub.add_parser("covered-call", help="choose the best covered call for 7, 14 or 21 days")
+    p.add_argument("--prices", help="CSV of daily prices: date, open, high, low, close[, volume]")
+    p.add_argument("--chain", help="CSV of option quotes: expiration, strike, bid, ask[, type, iv, open_interest]")
+    p.add_argument("--ticker", help="read prices, quotes and events from Yahoo Finance (needs: pip install yfinance)")
+    p.add_argument("--symbol", help="stock symbol for the report and the order")
+    p.add_argument("--as-of", help="analysis date YYYY-MM-DD (default: the last date in the prices)")
+    p.add_argument("--tenors", type=int, nargs="+", default=[7, 14, 21], help="days to expiration to examine")
+    p.add_argument("--shares", type=int, default=100, help="shares that you own (100 for each contract)")
+    p.add_argument("--cost-basis", type=float, help="your cost for each share: strikes below it are not used")
+    p.add_argument("--earnings", help="next earnings date YYYY-MM-DD")
+    p.add_argument("--ex-dividend", help="next ex-dividend date YYYY-MM-DD")
+    p.add_argument("--dividend", type=float, help="dividend for each share")
+    p.add_argument("--rate", type=float, default=0.04, help="risk-free rate as a decimal")
+    p.add_argument("--iv", type=float, help="volatility for model prices when there is no chain, for example 0.30")
+    p.add_argument("--fee", type=float, default=0.65, help="commission for each contract")
+    p.add_argument("--max-delta", type=float, default=0.50, help="highest call delta to use")
+    p.add_argument("--min-open-interest", type=int, default=10, help="lowest open interest to use")
+    p.add_argument("--top", type=int, default=3, help="calls to show for each tenor")
+    p.add_argument("--json", help="write the full plan to this JSON file")
+    p.add_argument("--order-out", help="write the best call as an order JSON file for check-order")
+    p.add_argument("--no-candles", action="store_true", help="do not use candlestick signals for the target delta")
+    p = sub.add_parser("candles", help="find candlestick patterns and read the pattern book")
+    csub = p.add_subparsers(dest="candles_cmd", required=True)
+
+    def price_args(q):
+        q.add_argument("--prices", help="CSV of daily prices: date, open, high, low, close[, volume]")
+        q.add_argument("--ticker", help="read 2 years of daily prices from Yahoo Finance (needs: pip install yfinance)")
+        q.add_argument("--symbol", help="stock symbol for the report")
+        q.add_argument("--as-of", help="last date to use, YYYY-MM-DD (default: the last date in the prices)")
+        q.add_argument("--pattern", nargs="+", help="find only these patterns (ids or names)")
+        q.add_argument("--json", help="also write the full result to this JSON file")
+
+    q = csub.add_parser("check", help="examine a stock decision with the candles of the pattern book")
+    q.add_argument("--prices", help="CSV of daily prices: date, open, high, low, close[, volume]")
+    q.add_argument("--ticker", help="read 2 years of daily prices from Yahoo Finance (needs: pip install yfinance)")
+    q.add_argument("--symbol", help="stock symbol for the report")
+    q.add_argument("--as-of", help="decision date YYYY-MM-DD (default: the last date in the prices)")
+    q.add_argument("--action", choices=CHECK_ACTIONS, help="the decision to examine (default: all decisions)")
+    q.add_argument("--min-score", type=float, default=2.0, help="evidence score that sets a bias")
+    q.add_argument("--recent", type=int, default=3, help="bars of signals to read, with the decision bar")
+    q.add_argument("--json", help="also write the full result to this JSON file")
+    q = csub.add_parser("scan", help="find the patterns of the last bars")
+    price_args(q)
+    q.add_argument("--last", type=int, default=30, help="bars to report (0 = all bars)")
+    q.add_argument("--all", action="store_true", help="also show shapes (candles without a trend rule)")
+    q.add_argument("--no-levels", action="store_true", help="do not look for support and resistance levels")
+    q = csub.add_parser("stats", help="measure how each pattern worked on the prices")
+    price_args(q)
+    q.add_argument("--horizon", type=int, default=5, help="bars from the signal to the measured close")
+    q.add_argument("--confirm", action="store_true", help="start at the close of a confirmation candle")
+    q.add_argument("--min-count", type=int, default=5, help="fewest matches for a pattern in the table")
+    q.add_argument("--top", type=int, default=20, help="patterns to show")
+    q = csub.add_parser("info", help="show one pattern of the pattern book")
+    q.add_argument("name", nargs="+", help="pattern id, name or other name, for example: morning star")
+    q.add_argument("--json", action="store_true", help="print JSON")
+    q = csub.add_parser("list", help="list the patterns of the pattern book")
+    q.add_argument("--family", help="family id, for example: doji")
+    q.add_argument("--direction", choices=["bullish", "bearish", "neutral"])
+    q.add_argument("--kind", choices=["reversal", "continuation", "breakout", "momentum", "indecision"])
+    q.add_argument("--role", choices=["signal", "shape"])
+    q.add_argument("--feature", help="feature id, for example: gap or long_lower_shadow")
+    q.add_argument("--json", action="store_true", help="print JSON")
+    q = csub.add_parser("export", help="write the reference page, pattern images and graph files")
+    q.add_argument("--out", default="pattern-book", help="output folder")
+    p = sub.add_parser("mcp", help="serve the pre-trade guard and the pattern tools over MCP (stdio)")
+    p.add_argument("--policy")
+
+    a = ap.parse_args(argv)
+    if a.cmd in ("demo", "run", "replay"):
+        try:
+            gen = _generator(a)
+        except (ValueError, OSError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        if gen is not None and a.cmd != "replay":
+            print(f"scenarios: {gen.describe()}")
+    if a.cmd == "demo":
+        from .examples import BUILTIN
+        results = [_signoff_one(c, a, _policy(a.policy), gen) for c in BUILTIN.values()]
+        return 0 if results[0].passed and not any(r.passed for r in results[1:]) else 1
+    if a.cmd == "run":
+        return 0 if _signoff_one(load_strategy(a.strategy), a, _policy(a.policy), gen).passed else 1
+    if a.cmd == "replay":
+        from .engine import Engine
+        from .reconcile import Reconciler
+        from .scenarios import ScenarioGenerator
+        mix = json.loads(a.mix) if a.mix else {}
+        from .signoff import config_for_rules
+        data = (gen or ScenarioGenerator()).generate(a.seed, a.bars, **mix)
+        rules = _policy(a.policy).as_rules()
+        res = Engine(load_strategy(a.strategy)(), data, config_for_rules(rules)).run()
+        n = 0
+        for rule in rules:
+            for b in rule.check(res.snapshots):
+                s = res.snapshots[b.t]
+                name = f"{b.rule} (soft)" if rule.soft else b.rule
+                print(f"bar {b.t:>4}  {name:<24} {b.message}  [regime={s['regime']} event={s['event'] or '-'} qty={s['qty']:g}]")
+                n += 0 if rule.soft else 1
+        for k in Reconciler().check(res):
+            print(f"bar {k.t:>4}  reconciliation {k.field}: engine {k.engine:.4f} vs reference {k.reference:.4f}")
+            n += 1
+        print(f"{n} failure(s) for seed {a.seed}")
+        return 1 if n else 0
+    if a.cmd == "check-order":
+        from .candles import prices_until
+        from .guard import PreTradeGuard
+        try:
+            bars = prices_until(a.prices, a.as_of) if a.prices else None
+        except (ValueError, OSError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        with open(a.order) as f1, open(a.portfolio) as f2:
+            d = PreTradeGuard(_policy(a.policy)).check(json.load(f1), json.load(f2), bars=bars)
+        print(json.dumps(d.to_dict(), indent=2))
+        return 0 if d.allowed else 2
+    if a.cmd == "covered-call":
+        return _covered_call(a)
+    if a.cmd == "candles":
+        return _candles(a)
+    if a.cmd == "mcp":
+        from .mcp_server import serve
+        serve(_policy(a.policy))
+        return 0
+    return 1
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())

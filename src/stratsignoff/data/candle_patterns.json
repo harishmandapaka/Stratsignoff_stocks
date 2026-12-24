@@ -1,0 +1,5364 @@
+{
+ "schema": "stratsignoff.candle-patterns/1",
+ "version": "1.0.0",
+ "about": "The pattern book of stratsignoff: candlestick and price-action patterns with rules, examples and links.",
+ "families": {
+  "basic": {
+   "name": "Basic candles",
+   "about": "Long and short candles. They show the force of one session."
+  },
+  "marubozu": {
+   "name": "Marubozu and belt hold",
+   "about": "Long candles with no shadow at one end or at both ends."
+  },
+  "spinning": {
+   "name": "Spinning tops",
+   "about": "Small bodies with shadows on both sides. They show indecision."
+  },
+  "doji": {
+   "name": "Doji",
+   "about": "Candles that close at the open price. They show balance between buyers and sellers."
+  },
+  "hammer": {
+   "name": "Hammer and shooting star",
+   "about": "One long shadow and a small body at the other end of the range."
+  },
+  "engulfing": {
+   "name": "Engulfing",
+   "about": "A body that covers the full body of the candle before it."
+  },
+  "harami": {
+   "name": "Harami",
+   "about": "A small body inside the long body of the candle before it."
+  },
+  "piercing": {
+   "name": "Piercing and neck lines",
+   "about": "Candle 2 opens past candle 1 and closes back into its body, or near it."
+  },
+  "lines": {
+   "name": "Kickers and line pairs",
+   "about": "Two candles of opposite color that start or end at the same level, or jump away from it."
+  },
+  "tweezers": {
+   "name": "Tweezers and matching prices",
+   "about": "Two or three candles that share a high, a low or a close."
+  },
+  "stars": {
+   "name": "Stars",
+   "about": "A small body that gaps away from a long body."
+  },
+  "three": {
+   "name": "Three-candle runs",
+   "about": "Three or four candles that move in one direction, and how the run ends."
+  },
+  "methods": {
+   "name": "Three methods and holds",
+   "about": "A pause inside a trend, then a candle that continues the trend."
+  },
+  "gaps": {
+   "name": "Windows and gaps",
+   "about": "Patterns built on a gap between two candles."
+  },
+  "reversals": {
+   "name": "Long reversals",
+   "about": "Patterns of four or five candles that turn a trend."
+  },
+  "price_action": {
+   "name": "Price-action setups",
+   "about": "Bar patterns that use highs, lows and closes, not body colors."
+  }
+ },
+ "concepts": {
+  "open": {
+   "name": "Open",
+   "group": "anatomy",
+   "about": "The first price of the period.",
+   "parts": []
+  },
+  "high": {
+   "name": "High",
+   "group": "anatomy",
+   "about": "The highest price of the period.",
+   "parts": []
+  },
+  "low": {
+   "name": "Low",
+   "group": "anatomy",
+   "about": "The lowest price of the period.",
+   "parts": []
+  },
+  "close": {
+   "name": "Close",
+   "group": "anatomy",
+   "about": "The last price of the period.",
+   "parts": []
+  },
+  "real_body": {
+   "name": "Real body",
+   "group": "anatomy",
+   "about": "The part between the open and the close. Green when the close is higher than the open, red when it is lower.",
+   "parts": [
+    "open",
+    "close"
+   ]
+  },
+  "upper_shadow": {
+   "name": "Upper shadow",
+   "group": "anatomy",
+   "about": "The line from the top of the body to the high.",
+   "parts": [
+    "high",
+    "real_body"
+   ]
+  },
+  "lower_shadow": {
+   "name": "Lower shadow",
+   "group": "anatomy",
+   "about": "The line from the bottom of the body to the low.",
+   "parts": [
+    "low",
+    "real_body"
+   ]
+  },
+  "range": {
+   "name": "Range",
+   "group": "anatomy",
+   "about": "The distance from the low to the high.",
+   "parts": [
+    "high",
+    "low"
+   ]
+  },
+  "long_body": {
+   "name": "Long body",
+   "group": "feature",
+   "about": "A body that is long compared with the recent bodies.",
+   "parts": [
+    "real_body"
+   ]
+  },
+  "short_body": {
+   "name": "Short body",
+   "group": "feature",
+   "about": "A body that is short compared with the recent bodies or with the range.",
+   "parts": [
+    "real_body"
+   ]
+  },
+  "doji_body": {
+   "name": "Doji body",
+   "group": "feature",
+   "about": "The open and the close are at the same price, or almost.",
+   "parts": [
+    "real_body"
+   ]
+  },
+  "no_upper_shadow": {
+   "name": "No upper shadow",
+   "group": "feature",
+   "about": "The body ends at the high.",
+   "parts": [
+    "upper_shadow"
+   ]
+  },
+  "no_lower_shadow": {
+   "name": "No lower shadow",
+   "group": "feature",
+   "about": "The body ends at the low.",
+   "parts": [
+    "lower_shadow"
+   ]
+  },
+  "long_upper_shadow": {
+   "name": "Long upper shadow",
+   "group": "feature",
+   "about": "Buyers lifted the price, but it fell back.",
+   "parts": [
+    "upper_shadow"
+   ]
+  },
+  "long_lower_shadow": {
+   "name": "Long lower shadow",
+   "group": "feature",
+   "about": "Sellers pushed the price down, but it came back.",
+   "parts": [
+    "lower_shadow"
+   ]
+  },
+  "gap": {
+   "name": "Gap",
+   "group": "feature",
+   "about": "No overlap between two candles or between two bodies.",
+   "parts": [
+    "range",
+    "real_body"
+   ]
+  },
+  "engulf": {
+   "name": "Engulf",
+   "group": "feature",
+   "about": "A body or a range covers the body or the range of the candle before it.",
+   "parts": [
+    "real_body",
+    "range"
+   ]
+  },
+  "inside": {
+   "name": "Inside",
+   "group": "feature",
+   "about": "A body or a range sits inside the body or the range of the candle before it.",
+   "parts": [
+    "real_body",
+    "range"
+   ]
+  },
+  "same_price": {
+   "name": "Same price",
+   "group": "feature",
+   "about": "Two candles share a price: the same low, high, open or close.",
+   "parts": [
+    "open",
+    "high",
+    "low",
+    "close"
+   ]
+  },
+  "midpoint": {
+   "name": "Midpoint",
+   "group": "feature",
+   "about": "An open or a close that passes the middle of the body before it.",
+   "parts": [
+    "real_body"
+   ]
+  },
+  "three_in_a_row": {
+   "name": "Three in a row",
+   "group": "feature",
+   "about": "Three candles of the same color that move in one direction.",
+   "parts": [
+    "real_body",
+    "close"
+   ]
+  },
+  "star": {
+   "name": "Star",
+   "group": "feature",
+   "about": "A small body that gaps away from a long body.",
+   "parts": [
+    "real_body"
+   ]
+  },
+  "confirmation": {
+   "name": "Confirmation candle",
+   "group": "feature",
+   "about": "A last candle that closes in the direction of the signal.",
+   "parts": [
+    "close"
+   ]
+  },
+  "false_break": {
+   "name": "False break",
+   "group": "feature",
+   "about": "The price breaks one side of a small range and then closes past the other side.",
+   "parts": [
+    "high",
+    "low",
+    "close"
+   ]
+  },
+  "breakout": {
+   "name": "Breakout",
+   "group": "feature",
+   "about": "A close that passes a recent high or low.",
+   "parts": [
+    "close",
+    "high",
+    "low"
+   ]
+  }
+ },
+ "references": [
+  {
+   "text": "Steve Nison. Japanese Candlestick Charting Techniques, 2nd edition. New York Institute of Finance, 2001."
+  },
+  {
+   "text": "Gregory L. Morris. Candlestick Charting Explained, 3rd edition. McGraw-Hill, 2006."
+  },
+  {
+   "text": "Thomas N. Bulkowski. Encyclopedia of Candlestick Charts. Wiley, 2008. Test results at thepatternsite.com."
+  },
+  {
+   "text": "Daniel L. Chesler. Trading False Moves with the Hikkake Pattern. Active Trader, April 2004."
+  },
+  {
+   "text": "TA-Lib pattern recognition functions (CDL...): https://ta-lib.github.io/function.html"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "long_green_candle",
+   "name": "Long Green Candle",
+   "family": "basic",
+   "candles": 1,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "momentum",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A green candle with a long body. Buyers kept control for most of the session.",
+   "rules": [
+    "The candle is green with a long body.",
+    "The body is at least 60% of the range."
+   ],
+   "example": [
+    [
+     100.0,
+     102.3,
+     99.8,
+     102.0
+    ]
+   ],
+   "aliases": [
+    "Long White Candle",
+    "Long Line (bullish)"
+   ],
+   "features": [
+    "long_body"
+   ],
+   "talib": "CDLLONGLINE"
+  },
+  {
+   "id": "long_red_candle",
+   "name": "Long Red Candle",
+   "family": "basic",
+   "candles": 1,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "momentum",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A red candle with a long body. Sellers kept control for most of the session.",
+   "rules": [
+    "The candle is red with a long body.",
+    "The body is at least 60% of the range."
+   ],
+   "example": [
+    [
+     102.0,
+     102.2,
+     99.7,
+     100.0
+    ]
+   ],
+   "aliases": [
+    "Long Black Candle",
+    "Long Line (bearish)"
+   ],
+   "features": [
+    "long_body"
+   ],
+   "talib": "CDLLONGLINE"
+  },
+  {
+   "id": "short_green_candle",
+   "name": "Short Green Candle",
+   "family": "basic",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A green candle with a short body. The price moved little, so the market is quiet.",
+   "rules": [
+    "The candle is green with a short body.",
+    "The body is at least 50% of the range."
+   ],
+   "example": [
+    [
+     100.0,
+     100.25,
+     99.95,
+     100.2
+    ]
+   ],
+   "aliases": [
+    "Short White Candle",
+    "Short Line (bullish)"
+   ],
+   "features": [
+    "short_body"
+   ],
+   "talib": "CDLSHORTLINE"
+  },
+  {
+   "id": "short_red_candle",
+   "name": "Short Red Candle",
+   "family": "basic",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A red candle with a short body. The price moved little, so the market is quiet.",
+   "rules": [
+    "The candle is red with a short body.",
+    "The body is at least 50% of the range."
+   ],
+   "example": [
+    [
+     100.2,
+     100.25,
+     99.95,
+     100.0
+    ]
+   ],
+   "aliases": [
+    "Short Black Candle",
+    "Short Line (bearish)"
+   ],
+   "features": [
+    "short_body"
+   ],
+   "talib": "CDLSHORTLINE"
+  },
+  {
+   "id": "green_marubozu",
+   "name": "Green Marubozu",
+   "family": "marubozu",
+   "candles": 1,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "momentum",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A long green candle with no shadows. The session opened at the low and closed at the high, so buyers had full control.",
+   "rules": [
+    "The candle is green with a long body.",
+    "It has no upper shadow and no lower shadow."
+   ],
+   "example": [
+    [
+     100.0,
+     102.0,
+     100.0,
+     102.0
+    ]
+   ],
+   "aliases": [
+    "White Marubozu",
+    "Bullish Marubozu"
+   ],
+   "features": [
+    "long_body",
+    "no_upper_shadow",
+    "no_lower_shadow"
+   ],
+   "talib": "CDLMARUBOZU"
+  },
+  {
+   "id": "red_marubozu",
+   "name": "Red Marubozu",
+   "family": "marubozu",
+   "candles": 1,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "momentum",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A long red candle with no shadows. The session opened at the high and closed at the low, so sellers had full control.",
+   "rules": [
+    "The candle is red with a long body.",
+    "It has no upper shadow and no lower shadow."
+   ],
+   "example": [
+    [
+     102.0,
+     102.0,
+     100.0,
+     100.0
+    ]
+   ],
+   "aliases": [
+    "Black Marubozu",
+    "Bearish Marubozu"
+   ],
+   "features": [
+    "long_body",
+    "no_upper_shadow",
+    "no_lower_shadow"
+   ],
+   "talib": "CDLMARUBOZU"
+  },
+  {
+   "id": "bullish_closing_marubozu",
+   "name": "Bullish Closing Marubozu",
+   "family": "marubozu",
+   "candles": 1,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "momentum",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A long green candle that closes at the high. Buyers stayed strong until the close.",
+   "rules": [
+    "The candle is green with a long body.",
+    "It has no upper shadow.",
+    "It has a lower shadow."
+   ],
+   "example": [
+    [
+     100.0,
+     102.0,
+     99.6,
+     102.0
+    ]
+   ],
+   "aliases": [
+    "White Closing Marubozu"
+   ],
+   "features": [
+    "long_body",
+    "no_upper_shadow"
+   ],
+   "talib": "CDLCLOSINGMARUBOZU"
+  },
+  {
+   "id": "bearish_closing_marubozu",
+   "name": "Bearish Closing Marubozu",
+   "family": "marubozu",
+   "candles": 1,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "momentum",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A long red candle that closes at the low. Sellers stayed strong until the close.",
+   "rules": [
+    "The candle is red with a long body.",
+    "It has no lower shadow.",
+    "It has an upper shadow."
+   ],
+   "example": [
+    [
+     102.0,
+     102.4,
+     100.0,
+     100.0
+    ]
+   ],
+   "aliases": [
+    "Black Closing Marubozu"
+   ],
+   "features": [
+    "long_body",
+    "no_lower_shadow"
+   ],
+   "talib": "CDLCLOSINGMARUBOZU"
+  },
+  {
+   "id": "bullish_opening_marubozu",
+   "name": "Bullish Opening Marubozu",
+   "family": "marubozu",
+   "candles": 1,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "momentum",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A long green candle that opens at the low. Buyers took control at the open.",
+   "rules": [
+    "The candle is green with a long body.",
+    "It has no lower shadow.",
+    "It has an upper shadow."
+   ],
+   "example": [
+    [
+     100.0,
+     102.4,
+     100.0,
+     102.0
+    ]
+   ],
+   "aliases": [
+    "White Opening Marubozu"
+   ],
+   "features": [
+    "long_body",
+    "no_lower_shadow"
+   ]
+  },
+  {
+   "id": "bearish_opening_marubozu",
+   "name": "Bearish Opening Marubozu",
+   "family": "marubozu",
+   "candles": 1,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "momentum",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A long red candle that opens at the high. Sellers took control at the open.",
+   "rules": [
+    "The candle is red with a long body.",
+    "It has no upper shadow.",
+    "It has a lower shadow."
+   ],
+   "example": [
+    [
+     102.0,
+     102.0,
+     99.6,
+     100.0
+    ]
+   ],
+   "aliases": [
+    "Black Opening Marubozu"
+   ],
+   "features": [
+    "long_body",
+    "no_upper_shadow"
+   ]
+  },
+  {
+   "id": "bullish_belt_hold",
+   "name": "Bullish Belt Hold",
+   "family": "marubozu",
+   "candles": 1,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a long green candle opens at the low of the session. Buyers took control from the first trade.",
+   "rules": [
+    "The candle is green with a long body.",
+    "It has no lower shadow, so it opens at the low."
+   ],
+   "example": [
+    [
+     100.0,
+     102.4,
+     100.0,
+     102.0
+    ]
+   ],
+   "aliases": [
+    "Bullish Belt-Hold Line"
+   ],
+   "features": [
+    "long_body",
+    "no_lower_shadow"
+   ],
+   "talib": "CDLBELTHOLD"
+  },
+  {
+   "id": "bearish_belt_hold",
+   "name": "Bearish Belt Hold",
+   "family": "marubozu",
+   "candles": 1,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a long red candle opens at the high of the session. Sellers took control from the first trade.",
+   "rules": [
+    "The candle is red with a long body.",
+    "It has no upper shadow, so it opens at the high."
+   ],
+   "example": [
+    [
+     102.0,
+     102.0,
+     99.6,
+     100.0
+    ]
+   ],
+   "aliases": [
+    "Bearish Belt-Hold Line"
+   ],
+   "features": [
+    "long_body",
+    "no_upper_shadow"
+   ],
+   "talib": "CDLBELTHOLD"
+  },
+  {
+   "id": "spinning_top",
+   "name": "Spinning Top",
+   "family": "spinning",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A small body with shadows on both sides. Buyers and sellers both moved the price, but neither side won.",
+   "rules": [
+    "The body is larger than a doji body and at most 33% of the range.",
+    "The upper shadow and the lower shadow are both longer than the body."
+   ],
+   "example": [
+    [
+     100.0,
+     100.6,
+     99.4,
+     100.2
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "short_body",
+    "long_upper_shadow",
+    "long_lower_shadow"
+   ],
+   "talib": "CDLSPINNINGTOP"
+  },
+  {
+   "id": "bullish_spinning_top",
+   "name": "Bullish Spinning Top",
+   "family": "spinning",
+   "candles": 1,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "A green spinning top after a decline. The decline lost force, and buyers started to push back.",
+   "rules": [
+    "The candle is a spinning top.",
+    "The body is green."
+   ],
+   "example": [
+    [
+     100.0,
+     100.6,
+     99.4,
+     100.2
+    ]
+   ],
+   "aliases": [
+    "White Spinning Top"
+   ],
+   "features": [
+    "short_body",
+    "long_upper_shadow",
+    "long_lower_shadow"
+   ],
+   "talib": "CDLSPINNINGTOP"
+  },
+  {
+   "id": "bearish_spinning_top",
+   "name": "Bearish Spinning Top",
+   "family": "spinning",
+   "candles": 1,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "A red spinning top after a rise. The rise lost force, and sellers started to push back.",
+   "rules": [
+    "The candle is a spinning top.",
+    "The body is red."
+   ],
+   "example": [
+    [
+     100.2,
+     100.6,
+     99.4,
+     100.0
+    ]
+   ],
+   "aliases": [
+    "Black Spinning Top"
+   ],
+   "features": [
+    "short_body",
+    "long_upper_shadow",
+    "long_lower_shadow"
+   ],
+   "talib": "CDLSPINNINGTOP"
+  },
+  {
+   "id": "high_wave",
+   "name": "High Wave",
+   "family": "spinning",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A spinning top with long shadows on both sides. The market moved far in both directions and closed near the open.",
+   "rules": [
+    "The candle is a spinning top.",
+    "Each shadow is at least 3 times the body.",
+    "The range is at least the average range."
+   ],
+   "example": [
+    [
+     100.0,
+     101.7,
+     98.7,
+     100.4
+    ]
+   ],
+   "aliases": [
+    "High-Wave Candle"
+   ],
+   "features": [
+    "short_body",
+    "long_upper_shadow",
+    "long_lower_shadow"
+   ],
+   "talib": "CDLHIGHWAVE"
+  },
+  {
+   "id": "doji",
+   "name": "Doji",
+   "family": "doji",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "The open and the close are at the same price, or almost. The market is in balance between buyers and sellers.",
+   "rules": [
+    "The body is at most 10% of the range."
+   ],
+   "example": [
+    [
+     100.0,
+     100.3,
+     99.7,
+     100.02
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "doji_body"
+   ],
+   "talib": "CDLDOJI"
+  },
+  {
+   "id": "long_legged_doji",
+   "name": "Long-Legged Doji",
+   "family": "doji",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A doji with long shadows on both sides and a large range. The market moved far in both directions and closed where it opened.",
+   "rules": [
+    "The candle is a doji.",
+    "Each shadow is at least 30% of the range.",
+    "The range is at least the average range."
+   ],
+   "example": [
+    [
+     100.5,
+     101.2,
+     99.0,
+     100.52
+    ]
+   ],
+   "aliases": [
+    "Long Legged Doji"
+   ],
+   "features": [
+    "doji_body",
+    "long_upper_shadow",
+    "long_lower_shadow"
+   ],
+   "talib": "CDLLONGLEGGEDDOJI"
+  },
+  {
+   "id": "rickshaw_man",
+   "name": "Rickshaw Man",
+   "family": "doji",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A long-legged doji with the body near the center of the range. It shows strong indecision.",
+   "rules": [
+    "The candle is a long-legged doji.",
+    "The middle of the body is within 10% of the range from the middle of the range."
+   ],
+   "example": [
+    [
+     100.0,
+     101.0,
+     99.0,
+     100.02
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "doji_body",
+    "long_upper_shadow",
+    "long_lower_shadow"
+   ],
+   "talib": "CDLRICKSHAWMAN"
+  },
+  {
+   "id": "cross_doji",
+   "name": "Cross Doji",
+   "family": "doji",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A doji with the body in the upper part of the range and a short upper shadow. Sellers pushed the price down, but buyers took back most of the loss.",
+   "rules": [
+    "The candle is a doji.",
+    "The upper shadow is more than 5% and less than 25% of the range."
+   ],
+   "example": [
+    [
+     100.0,
+     100.2,
+     99.0,
+     100.02
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "doji_body",
+    "long_lower_shadow"
+   ],
+   "note": "Some sources use the name cross for any doji. This book uses it for a doji with a short upper shadow and a long lower shadow."
+  },
+  {
+   "id": "inverted_cross_doji",
+   "name": "Inverted Cross Doji",
+   "family": "doji",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A doji with the body in the lower part of the range and a short lower shadow. Buyers lifted the price, but sellers took back most of the gain.",
+   "rules": [
+    "The candle is a doji.",
+    "The lower shadow is more than 5% and less than 25% of the range."
+   ],
+   "example": [
+    [
+     100.0,
+     101.0,
+     99.8,
+     100.02
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "doji_body",
+    "long_upper_shadow"
+   ],
+   "note": "This book uses the name for a doji with a short lower shadow and a long upper shadow."
+  },
+  {
+   "id": "dragonfly_doji",
+   "name": "Dragonfly Doji",
+   "family": "doji",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A doji that opens and closes at the high, with a long lower shadow. Sellers pushed the price down, but buyers pushed it back to the open.",
+   "rules": [
+    "The candle is a doji.",
+    "It has no upper shadow."
+   ],
+   "example": [
+    [
+     100.0,
+     100.02,
+     99.0,
+     100.02
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "doji_body",
+    "no_upper_shadow",
+    "long_lower_shadow"
+   ],
+   "talib": "CDLDRAGONFLYDOJI"
+  },
+  {
+   "id": "gravestone_doji",
+   "name": "Gravestone Doji",
+   "family": "doji",
+   "candles": 1,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "A doji that opens and closes at the low, with a long upper shadow. Buyers lifted the price, but sellers pushed it back to the open.",
+   "rules": [
+    "The candle is a doji.",
+    "It has no lower shadow."
+   ],
+   "example": [
+    [
+     100.0,
+     101.0,
+     99.98,
+     99.98
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "doji_body",
+    "no_lower_shadow",
+    "long_upper_shadow"
+   ],
+   "talib": "CDLGRAVESTONEDOJI"
+  },
+  {
+   "id": "northern_doji",
+   "name": "Northern Doji",
+   "family": "doji",
+   "candles": 1,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "A doji after a rise. It warns that the rise can stop.",
+   "rules": [
+    "The candle is a doji."
+   ],
+   "example": [
+    [
+     100.0,
+     100.3,
+     99.7,
+     100.02
+    ]
+   ],
+   "aliases": [
+    "Doji in an uptrend"
+   ],
+   "features": [
+    "doji_body"
+   ]
+  },
+  {
+   "id": "southern_doji",
+   "name": "Southern Doji",
+   "family": "doji",
+   "candles": 1,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "A doji after a decline. It warns that the decline can stop.",
+   "rules": [
+    "The candle is a doji."
+   ],
+   "example": [
+    [
+     100.0,
+     100.3,
+     99.7,
+     100.02
+    ]
+   ],
+   "aliases": [
+    "Doji in a downtrend"
+   ],
+   "features": [
+    "doji_body"
+   ]
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "family": "hammer",
+   "candles": 1,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a small body at the top of a long lower shadow. Sellers pushed the price down, but buyers lifted it to close near the high.",
+   "rules": [
+    "The lower shadow is at least 2 times the body and at least 60% of the range.",
+    "The upper shadow is at most 10% of the range.",
+    "The range is at least half of the average range."
+   ],
+   "example": [
+    [
+     100.0,
+     100.45,
+     98.2,
+     100.3
+    ]
+   ],
+   "aliases": [
+    "Bullish Pin Bar"
+   ],
+   "features": [
+    "short_body",
+    "long_lower_shadow"
+   ],
+   "talib": "CDLHAMMER"
+  },
+  {
+   "id": "hanging_man",
+   "name": "Hanging Man",
+   "family": "hammer",
+   "candles": 1,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a small body at the top of a long lower shadow. The shape of a hammer, but it warns that sellers became active.",
+   "rules": [
+    "The lower shadow is at least 2 times the body and at least 60% of the range.",
+    "The upper shadow is at most 10% of the range.",
+    "The range is at least half of the average range."
+   ],
+   "example": [
+    [
+     100.0,
+     100.45,
+     98.2,
+     100.3
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "short_body",
+    "long_lower_shadow"
+   ],
+   "talib": "CDLHANGINGMAN"
+  },
+  {
+   "id": "inverted_hammer",
+   "name": "Inverted Hammer",
+   "family": "hammer",
+   "candles": 1,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a small body at the bottom of a long upper shadow. Buyers tried to lift the price, which can start a turn up.",
+   "rules": [
+    "The upper shadow is at least 2 times the body and at least 60% of the range.",
+    "The lower shadow is at most 10% of the range.",
+    "The range is at least half of the average range."
+   ],
+   "example": [
+    [
+     100.0,
+     101.8,
+     99.85,
+     100.3
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "short_body",
+    "long_upper_shadow"
+   ],
+   "talib": "CDLINVERTEDHAMMER"
+  },
+  {
+   "id": "shooting_star",
+   "name": "Shooting Star",
+   "family": "hammer",
+   "candles": 1,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a small body at the bottom of a long upper shadow. Buyers lifted the price, but sellers took it back to close near the low.",
+   "rules": [
+    "The upper shadow is at least 2 times the body and at least 60% of the range.",
+    "The lower shadow is at most 10% of the range.",
+    "The range is at least half of the average range."
+   ],
+   "example": [
+    [
+     100.3,
+     101.8,
+     99.85,
+     100.0
+    ]
+   ],
+   "aliases": [
+    "Bearish Pin Bar"
+   ],
+   "features": [
+    "short_body",
+    "long_upper_shadow"
+   ],
+   "talib": "CDLSHOOTINGSTAR"
+  },
+  {
+   "id": "takuri_line",
+   "name": "Takuri Line",
+   "family": "hammer",
+   "candles": 1,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "A hammer with an extra long lower shadow and no upper shadow. Buyers took back a large loss in one session.",
+   "rules": [
+    "The candle is a hammer.",
+    "The lower shadow is at least 3 times the body.",
+    "It has no upper shadow."
+   ],
+   "example": [
+    [
+     100.0,
+     100.32,
+     97.8,
+     100.3
+    ]
+   ],
+   "aliases": [
+    "Takuri"
+   ],
+   "features": [
+    "short_body",
+    "long_lower_shadow",
+    "no_upper_shadow"
+   ],
+   "talib": "CDLTAKURI"
+  },
+  {
+   "id": "bullish_engulfing",
+   "name": "Bullish Engulfing",
+   "family": "engulfing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a green body covers the full body of the red candle before it. Buyers took control from sellers.",
+   "rules": [
+    "Candle 1 is red. Candle 2 is green.",
+    "Candle 2 opens at or lower than the close of candle 1.",
+    "Candle 2 closes at or higher than the open of candle 1.",
+    "The body of candle 2 is longer than the body of candle 1."
+   ],
+   "example": [
+    [
+     100.5,
+     100.6,
+     99.4,
+     99.5
+    ],
+    [
+     99.3,
+     100.6,
+     99.2,
+     100.55
+    ]
+   ],
+   "aliases": [
+    "Bullish Engulfing Pattern"
+   ],
+   "features": [
+    "engulf"
+   ],
+   "talib": "CDLENGULFING"
+  },
+  {
+   "id": "bearish_engulfing",
+   "name": "Bearish Engulfing",
+   "family": "engulfing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a red body covers the full body of the green candle before it. Sellers took control from buyers.",
+   "rules": [
+    "Candle 1 is green. Candle 2 is red.",
+    "Candle 2 opens at or higher than the close of candle 1.",
+    "Candle 2 closes at or lower than the open of candle 1.",
+    "The body of candle 2 is longer than the body of candle 1."
+   ],
+   "example": [
+    [
+     99.5,
+     100.6,
+     99.4,
+     100.5
+    ],
+    [
+     100.7,
+     100.8,
+     99.4,
+     99.45
+    ]
+   ],
+   "aliases": [
+    "Bearish Engulfing Pattern"
+   ],
+   "features": [
+    "engulf"
+   ],
+   "talib": "CDLENGULFING"
+  },
+  {
+   "id": "last_engulfing_bottom",
+   "name": "Last Engulfing Bottom",
+   "family": "engulfing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a red body covers the full body of the green candle before it. Classic books read it as the last sell-off before a bottom.",
+   "rules": [
+    "Candle 1 is green. Candle 2 is red.",
+    "Candle 2 opens at or higher than the close of candle 1.",
+    "Candle 2 closes at or lower than the open of candle 1.",
+    "The body of candle 2 is longer than the body of candle 1."
+   ],
+   "example": [
+    [
+     99.5,
+     100.6,
+     99.4,
+     100.5
+    ],
+    [
+     100.7,
+     100.8,
+     99.4,
+     99.45
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "engulf"
+   ],
+   "note": "Bulkowski's tests found that the price continued lower after this pattern about 65% of the time.",
+   "contested": true
+  },
+  {
+   "id": "last_engulfing_top",
+   "name": "Last Engulfing Top",
+   "family": "engulfing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a green body covers the full body of the red candle before it. Classic books read it as the last push before a top.",
+   "rules": [
+    "Candle 1 is red. Candle 2 is green.",
+    "Candle 2 opens at or lower than the close of candle 1.",
+    "Candle 2 closes at or higher than the open of candle 1.",
+    "The body of candle 2 is longer than the body of candle 1."
+   ],
+   "example": [
+    [
+     100.5,
+     100.6,
+     99.4,
+     99.5
+    ],
+    [
+     99.3,
+     100.6,
+     99.2,
+     100.55
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "engulf"
+   ],
+   "note": "The candles are the same as in a bullish engulfing pattern. Only the prior trend is different."
+  },
+  {
+   "id": "three_outside_up",
+   "name": "Three Outside Up",
+   "family": "engulfing",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "A bullish engulfing pattern, then a third candle that closes higher. The third candle confirms the turn.",
+   "rules": [
+    "Candles 1 and 2 are a bullish engulfing pattern.",
+    "Candle 3 is green and closes higher than candle 2."
+   ],
+   "example": [
+    [
+     100.5,
+     100.6,
+     99.4,
+     99.5
+    ],
+    [
+     99.3,
+     100.6,
+     99.2,
+     100.55
+    ],
+    [
+     100.6,
+     101.6,
+     100.5,
+     101.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "engulf",
+    "confirmation"
+   ],
+   "talib": "CDL3OUTSIDE"
+  },
+  {
+   "id": "three_outside_down",
+   "name": "Three Outside Down",
+   "family": "engulfing",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "A bearish engulfing pattern, then a third candle that closes lower. The third candle confirms the turn.",
+   "rules": [
+    "Candles 1 and 2 are a bearish engulfing pattern.",
+    "Candle 3 is red and closes lower than candle 2."
+   ],
+   "example": [
+    [
+     99.5,
+     100.6,
+     99.4,
+     100.5
+    ],
+    [
+     100.7,
+     100.8,
+     99.4,
+     99.45
+    ],
+    [
+     99.4,
+     99.5,
+     98.4,
+     98.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "engulf",
+    "confirmation"
+   ],
+   "talib": "CDL3OUTSIDE"
+  },
+  {
+   "id": "bullish_harami",
+   "name": "Bullish Harami",
+   "family": "harami",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a small body sits inside the long red body before it. The decline lost force.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "The body of candle 2 is inside the body of candle 1.",
+    "The body of candle 2 is at most 60% of the body of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     99.5,
+     100.0,
+     99.3,
+     99.9
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "inside"
+   ],
+   "talib": "CDLHARAMI"
+  },
+  {
+   "id": "bearish_harami",
+   "name": "Bearish Harami",
+   "family": "harami",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a small body sits inside the long green body before it. The rise lost force.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "The body of candle 2 is inside the body of candle 1.",
+    "The body of candle 2 is at most 60% of the body of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     100.5,
+     100.7,
+     100.0,
+     100.1
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "inside"
+   ],
+   "talib": "CDLHARAMI"
+  },
+  {
+   "id": "bullish_harami_cross",
+   "name": "Bullish Harami Cross",
+   "family": "harami",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "A bullish harami with a doji as candle 2. It shows more indecision than a plain harami.",
+   "rules": [
+    "Candles 1 and 2 are a bullish harami.",
+    "Candle 2 is a doji."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     99.8,
+     100.2,
+     99.5,
+     99.82
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "inside",
+    "doji_body"
+   ],
+   "talib": "CDLHARAMICROSS"
+  },
+  {
+   "id": "bearish_harami_cross",
+   "name": "Bearish Harami Cross",
+   "family": "harami",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "A bearish harami with a doji as candle 2. It shows more indecision than a plain harami.",
+   "rules": [
+    "Candles 1 and 2 are a bearish harami.",
+    "Candle 2 is a doji."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     100.2,
+     100.5,
+     99.8,
+     100.22
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "inside",
+    "doji_body"
+   ],
+   "talib": "CDLHARAMICROSS"
+  },
+  {
+   "id": "homing_pigeon",
+   "name": "Homing Pigeon",
+   "family": "harami",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a small red body sits inside the long red body before it. Sellers still won, but with less force.",
+   "rules": [
+    "Candles 1 and 2 are a bullish harami.",
+    "Candle 2 is red."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     100.0,
+     100.1,
+     99.3,
+     99.6
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "inside"
+   ],
+   "talib": "CDLHOMINGPIGEON"
+  },
+  {
+   "id": "three_inside_up",
+   "name": "Three Inside Up",
+   "family": "harami",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "A bullish harami, then a green candle that closes higher than the open of candle 1. The third candle confirms the turn.",
+   "rules": [
+    "Candles 1 and 2 are a bullish harami.",
+    "Candle 3 is green and closes higher than the open of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     99.5,
+     100.0,
+     99.3,
+     99.9
+    ],
+    [
+     100.0,
+     101.4,
+     99.9,
+     101.3
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "inside",
+    "confirmation"
+   ],
+   "talib": "CDL3INSIDE"
+  },
+  {
+   "id": "three_inside_down",
+   "name": "Three Inside Down",
+   "family": "harami",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "A bearish harami, then a red candle that closes lower than the open of candle 1. The third candle confirms the turn.",
+   "rules": [
+    "Candles 1 and 2 are a bearish harami.",
+    "Candle 3 is red and closes lower than the open of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     100.5,
+     100.7,
+     100.0,
+     100.1
+    ],
+    [
+     100.0,
+     100.1,
+     98.6,
+     98.7
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "inside",
+    "confirmation"
+   ],
+   "talib": "CDL3INSIDE"
+  },
+  {
+   "id": "piercing_pattern",
+   "name": "Piercing Pattern",
+   "family": "piercing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a green candle opens lower than the prior close and closes higher than the middle of the prior red body. Buyers took back more than half of the loss.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 is green and opens lower than the close of candle 1.",
+    "Candle 2 closes higher than the middle of the body of candle 1, but lower than its open."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     98.7,
+     100.6,
+     98.6,
+     100.5
+    ]
+   ],
+   "aliases": [
+    "Piercing Line"
+   ],
+   "features": [
+    "long_body",
+    "midpoint"
+   ],
+   "talib": "CDLPIERCING"
+  },
+  {
+   "id": "dark_cloud_cover",
+   "name": "Dark Cloud Cover",
+   "family": "piercing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a red candle opens higher than the prior close and closes lower than the middle of the prior green body. Sellers took back more than half of the gain.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candle 2 is red and opens higher than the close of candle 1.",
+    "Candle 2 closes lower than the middle of the body of candle 1, but higher than its open."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.3,
+     101.4,
+     99.4,
+     99.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "midpoint"
+   ],
+   "talib": "CDLDARKCLOUDCOVER"
+  },
+  {
+   "id": "above_the_stomach",
+   "name": "Above the Stomach",
+   "family": "piercing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a green candle opens and closes at or higher than the middle of the prior red body. Buyers had control from the open.",
+   "rules": [
+    "Candle 1 is red. Candle 2 is green.",
+    "Candle 2 opens and closes at or higher than the middle of the body of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     100.1,
+     101.3,
+     100.0,
+     101.2
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "midpoint"
+   ]
+  },
+  {
+   "id": "below_the_stomach",
+   "name": "Below the Stomach",
+   "family": "piercing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a red candle opens and closes at or lower than the middle of the prior green body. Sellers had control from the open.",
+   "rules": [
+    "Candle 1 is green. Candle 2 is red.",
+    "Candle 2 opens and closes at or lower than the middle of the body of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     99.9,
+     100.0,
+     98.7,
+     98.8
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "midpoint"
+   ]
+  },
+  {
+   "id": "on_neck",
+   "name": "On-Neck",
+   "family": "piercing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "In a decline, a small green candle opens lower and closes at the low of the prior red candle. The bounce is weak, so the decline often continues.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 is green, but its body is not long.",
+    "Candle 2 opens lower than the low of candle 1.",
+    "Candle 2 closes at the same price as the low of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     98.5,
+     98.95,
+     98.4,
+     98.9
+    ]
+   ],
+   "aliases": [
+    "On-Neck Line"
+   ],
+   "features": [
+    "long_body",
+    "same_price"
+   ],
+   "talib": "CDLONNECK"
+  },
+  {
+   "id": "in_neck",
+   "name": "In-Neck",
+   "family": "piercing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "In a decline, a small green candle opens lower and closes a little into the prior red body. The bounce is weak, so the decline often continues.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 is green, but its body is not long.",
+    "Candle 2 opens lower than the low of candle 1.",
+    "Candle 2 closes at the close of candle 1 or at most 15% of that body higher."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.7,
+     99.0
+    ],
+    [
+     98.4,
+     99.15,
+     98.3,
+     99.1
+    ]
+   ],
+   "aliases": [
+    "In-Neck Line"
+   ],
+   "features": [
+    "long_body",
+    "same_price"
+   ],
+   "talib": "CDLINNECK"
+  },
+  {
+   "id": "thrusting",
+   "name": "Thrusting",
+   "family": "piercing",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "In a decline, a green candle opens lower and closes into the prior red body, but lower than its middle. The bounce is not strong enough to turn the trend.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 is green and opens lower than the low of candle 1.",
+    "Candle 2 closes more than 15% into the body of candle 1, but lower than its middle."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.7,
+     99.0
+    ],
+    [
+     98.4,
+     99.65,
+     98.3,
+     99.6
+    ]
+   ],
+   "aliases": [
+    "Thrusting Line"
+   ],
+   "features": [
+    "long_body",
+    "midpoint"
+   ],
+   "talib": "CDLTHRUSTING"
+  },
+  {
+   "id": "bullish_kicker",
+   "name": "Bullish Kicker",
+   "family": "lines",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "any",
+   "about": "A red candle, then a long green candle that opens higher than the open of the red candle. The mood changed fast from sellers to buyers.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 is green with a long body.",
+    "Candle 2 opens higher than the open of candle 1, by more than the same-price margin."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     101.3,
+     103.4,
+     101.2,
+     103.3
+    ]
+   ],
+   "aliases": [
+    "Bullish Kicking",
+    "Kicking (bullish)"
+   ],
+   "features": [
+    "long_body",
+    "gap"
+   ],
+   "talib": "CDLKICKING",
+   "note": "A kicker has no prior-trend rule."
+  },
+  {
+   "id": "bearish_kicker",
+   "name": "Bearish Kicker",
+   "family": "lines",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "any",
+   "about": "A green candle, then a long red candle that opens lower than the open of the green candle. The mood changed fast from buyers to sellers.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candle 2 is red with a long body.",
+    "Candle 2 opens lower than the open of candle 1, by more than the same-price margin."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     98.7,
+     98.8,
+     96.6,
+     96.7
+    ]
+   ],
+   "aliases": [
+    "Bearish Kicking",
+    "Kicking (bearish)"
+   ],
+   "features": [
+    "long_body",
+    "gap"
+   ],
+   "talib": "CDLKICKING",
+   "note": "A kicker has no prior-trend rule."
+  },
+  {
+   "id": "bullish_meeting_line",
+   "name": "Bullish Meeting Line",
+   "family": "lines",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a long green candle opens much lower and closes at the close of the prior red candle. Buyers stopped the decline at that price.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 is green with a long body and opens lower than the close of candle 1.",
+    "Candle 2 closes at the same price as candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     97.0,
+     99.1,
+     96.9,
+     99.0
+    ]
+   ],
+   "aliases": [
+    "Bullish Counterattack",
+    "Bullish Counterattack Line"
+   ],
+   "features": [
+    "long_body",
+    "same_price"
+   ],
+   "talib": "CDLCOUNTERATTACK"
+  },
+  {
+   "id": "bearish_meeting_line",
+   "name": "Bearish Meeting Line",
+   "family": "lines",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a long red candle opens much higher and closes at the close of the prior green candle. Sellers stopped the rise at that price.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candle 2 is red with a long body and opens higher than the close of candle 1.",
+    "Candle 2 closes at the same price as candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     103.0,
+     103.1,
+     100.9,
+     101.0
+    ]
+   ],
+   "aliases": [
+    "Bearish Counterattack",
+    "Bearish Counterattack Line"
+   ],
+   "features": [
+    "long_body",
+    "same_price"
+   ],
+   "talib": "CDLCOUNTERATTACK"
+  },
+  {
+   "id": "bullish_separating_lines",
+   "name": "Bullish Separating Lines",
+   "family": "lines",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "In a rise, a red candle is followed by a long green candle that opens at the same price as the red candle. The rise continues.",
+   "rules": [
+    "Candle 1 is red.",
+    "Candle 2 is green with a long body.",
+    "Candle 2 opens at the same price as candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     99.9,
+     100.0
+    ],
+    [
+     101.0,
+     103.1,
+     100.95,
+     103.0
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "same_price"
+   ],
+   "talib": "CDLSEPARATINGLINES"
+  },
+  {
+   "id": "bearish_separating_lines",
+   "name": "Bearish Separating Lines",
+   "family": "lines",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "In a decline, a green candle is followed by a long red candle that opens at the same price as the green candle. The decline continues.",
+   "rules": [
+    "Candle 1 is green.",
+    "Candle 2 is red with a long body.",
+    "Candle 2 opens at the same price as candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     100.1,
+     98.9,
+     100.0
+    ],
+    [
+     99.0,
+     99.05,
+     96.9,
+     97.0
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "same_price"
+   ],
+   "talib": "CDLSEPARATINGLINES"
+  },
+  {
+   "id": "tweezer_bottom",
+   "name": "Tweezer Bottom",
+   "family": "tweezers",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a red candle and a green candle have the same low. The market rejected that price two times.",
+   "rules": [
+    "Candle 1 is red. Candle 2 is green.",
+    "The two candles have the same low."
+   ],
+   "example": [
+    [
+     100.5,
+     100.6,
+     99.0,
+     99.3
+    ],
+    [
+     99.3,
+     100.4,
+     99.0,
+     100.2
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "same_price"
+   ]
+  },
+  {
+   "id": "tweezer_top",
+   "name": "Tweezer Top",
+   "family": "tweezers",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a green candle and a red candle have the same high. The market rejected that price two times.",
+   "rules": [
+    "Candle 1 is green. Candle 2 is red.",
+    "The two candles have the same high."
+   ],
+   "example": [
+    [
+     99.5,
+     101.0,
+     99.4,
+     100.7
+    ],
+    [
+     100.7,
+     101.0,
+     99.6,
+     99.8
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "same_price"
+   ]
+  },
+  {
+   "id": "matching_low",
+   "name": "Matching Low",
+   "family": "tweezers",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, two red candles close at the same price. That price can become a support level.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 is red.",
+    "The two candles have the same close."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     99.8,
+     99.9,
+     98.95,
+     99.0
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "same_price"
+   ],
+   "talib": "CDLMATCHINGLOW"
+  },
+  {
+   "id": "matching_high",
+   "name": "Matching High",
+   "family": "tweezers",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, two green candles close at the same price. That price can become a resistance level.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candle 2 is green.",
+    "The two candles have the same close."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     100.2,
+     101.05,
+     100.1,
+     101.0
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "same_price"
+   ]
+  },
+  {
+   "id": "bullish_stick_sandwich",
+   "name": "Bullish Stick Sandwich",
+   "family": "tweezers",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "Two red candles with the same close, with a green candle between them. The common close acts as a support level.",
+   "rules": [
+    "Candle 1 is red.",
+    "Candle 2 is green, and its low is higher than the close of candle 1.",
+    "Candle 3 is red and closes at the same price as candle 1."
+   ],
+   "example": [
+    [
+     100.5,
+     100.6,
+     99.4,
+     99.5
+    ],
+    [
+     99.7,
+     100.9,
+     99.6,
+     100.8
+    ],
+    [
+     100.9,
+     101.0,
+     99.45,
+     99.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "same_price"
+   ],
+   "talib": "CDLSTICKSANDWICH"
+  },
+  {
+   "id": "bearish_stick_sandwich",
+   "name": "Bearish Stick Sandwich",
+   "family": "tweezers",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "Two green candles with the same close, with a red candle between them. The common close acts as a resistance level.",
+   "rules": [
+    "Candle 1 is green.",
+    "Candle 2 is red, and its high is lower than the close of candle 1.",
+    "Candle 3 is green and closes at the same price as candle 1."
+   ],
+   "example": [
+    [
+     99.5,
+     100.6,
+     99.4,
+     100.5
+    ],
+    [
+     100.3,
+     100.4,
+     99.1,
+     99.2
+    ],
+    [
+     99.1,
+     100.55,
+     99.0,
+     100.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "same_price"
+   ]
+  },
+  {
+   "id": "morning_star",
+   "name": "Morning Star",
+   "family": "stars",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "A long red candle, a small body that gaps lower, then a green candle that closes higher than the middle of the first body. A three-session bottom.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 has a short body, and its body is at or lower than the close of candle 1.",
+    "Candle 3 is green and closes higher than the middle of the body of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     98.7,
+     98.85,
+     98.3,
+     98.5
+    ],
+    [
+     98.8,
+     100.6,
+     98.7,
+     100.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "star",
+    "midpoint"
+   ],
+   "talib": "CDLMORNINGSTAR"
+  },
+  {
+   "id": "evening_star",
+   "name": "Evening Star",
+   "family": "stars",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "A long green candle, a small body that gaps higher, then a red candle that closes lower than the middle of the first body. A three-session top.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candle 2 has a short body, and its body is at or higher than the close of candle 1.",
+    "Candle 3 is red and closes lower than the middle of the body of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.3,
+     101.7,
+     101.15,
+     101.5
+    ],
+    [
+     101.2,
+     101.3,
+     99.4,
+     99.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "star",
+    "midpoint"
+   ],
+   "talib": "CDLEVENINGSTAR"
+  },
+  {
+   "id": "morning_doji_star",
+   "name": "Morning Doji Star",
+   "family": "stars",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "A morning star with a doji as the middle candle. The doji shows a full stop of the decline.",
+   "rules": [
+    "Candles 1 to 3 are a morning star.",
+    "Candle 2 is a doji."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     98.6,
+     98.8,
+     98.3,
+     98.61
+    ],
+    [
+     98.8,
+     100.6,
+     98.7,
+     100.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "star",
+    "doji_body",
+    "midpoint"
+   ],
+   "talib": "CDLMORNINGDOJISTAR"
+  },
+  {
+   "id": "evening_doji_star",
+   "name": "Evening Doji Star",
+   "family": "stars",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "An evening star with a doji as the middle candle. The doji shows a full stop of the rise.",
+   "rules": [
+    "Candles 1 to 3 are an evening star.",
+    "Candle 2 is a doji."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.4,
+     101.7,
+     101.05,
+     101.41
+    ],
+    [
+     101.2,
+     101.3,
+     99.4,
+     99.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "star",
+    "doji_body",
+    "midpoint"
+   ],
+   "talib": "CDLEVENINGDOJISTAR"
+  },
+  {
+   "id": "bullish_doji_star",
+   "name": "Bullish Doji Star",
+   "family": "stars",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a long red candle and then a doji that gaps lower. The decline can stop here.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 is a doji, and its body is lower than the close of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     98.6,
+     98.8,
+     98.3,
+     98.61
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "star",
+    "doji_body"
+   ],
+   "talib": "CDLDOJISTAR"
+  },
+  {
+   "id": "bearish_doji_star",
+   "name": "Bearish Doji Star",
+   "family": "stars",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a long green candle and then a doji that gaps higher. The rise can stop here.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candle 2 is a doji, and its body is higher than the close of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.4,
+     101.7,
+     101.05,
+     101.41
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "star",
+    "doji_body"
+   ],
+   "talib": "CDLDOJISTAR",
+   "note": "Bulkowski reports that in a bull market the price continued higher after this pattern about 69% of the time.",
+   "contested": true
+  },
+  {
+   "id": "bullish_abandoned_baby",
+   "name": "Bullish Abandoned Baby",
+   "family": "stars",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "A morning doji star with gaps on both sides of the doji. No shadow of the doji touches the candles next to it.",
+   "rules": [
+    "Candles 1 to 3 are a morning doji star.",
+    "The high of candle 2 is lower than the low of candle 1.",
+    "The low of candle 3 is higher than the high of candle 2."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     98.5,
+     98.7,
+     98.3,
+     98.51
+    ],
+    [
+     99.0,
+     100.6,
+     98.9,
+     100.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "star",
+    "doji_body",
+    "gap"
+   ],
+   "talib": "CDLABANDONEDBABY"
+  },
+  {
+   "id": "bearish_abandoned_baby",
+   "name": "Bearish Abandoned Baby",
+   "family": "stars",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "An evening doji star with gaps on both sides of the doji. No shadow of the doji touches the candles next to it.",
+   "rules": [
+    "Candles 1 to 3 are an evening doji star.",
+    "The low of candle 2 is higher than the high of candle 1.",
+    "The high of candle 3 is lower than the low of candle 2."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.5,
+     101.7,
+     101.3,
+     101.51
+    ],
+    [
+     101.0,
+     101.1,
+     99.4,
+     99.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "star",
+    "doji_body",
+    "gap"
+   ],
+   "talib": "CDLABANDONEDBABY"
+  },
+  {
+   "id": "bullish_tri_star",
+   "name": "Bullish Tri-Star",
+   "family": "stars",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, three doji in a row, with the middle doji lower than the other two. Three sessions of balance end the decline.",
+   "rules": [
+    "Candles 1, 2 and 3 are doji.",
+    "The body of candle 2 is lower than the bodies of candles 1 and 3."
+   ],
+   "example": [
+    [
+     99.0,
+     99.3,
+     98.7,
+     99.02
+    ],
+    [
+     98.5,
+     98.8,
+     98.2,
+     98.51
+    ],
+    [
+     99.0,
+     99.3,
+     98.7,
+     99.02
+    ]
+   ],
+   "aliases": [
+    "Bullish Tristar"
+   ],
+   "features": [
+    "doji_body",
+    "star"
+   ],
+   "talib": "CDLTRISTAR"
+  },
+  {
+   "id": "bearish_tri_star",
+   "name": "Bearish Tri-Star",
+   "family": "stars",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, three doji in a row, with the middle doji higher than the other two. Three sessions of balance end the rise.",
+   "rules": [
+    "Candles 1, 2 and 3 are doji.",
+    "The body of candle 2 is higher than the bodies of candles 1 and 3."
+   ],
+   "example": [
+    [
+     101.0,
+     101.3,
+     100.7,
+     101.02
+    ],
+    [
+     101.5,
+     101.8,
+     101.2,
+     101.51
+    ],
+    [
+     101.0,
+     101.3,
+     100.7,
+     101.02
+    ]
+   ],
+   "aliases": [
+    "Bearish Tristar"
+   ],
+   "features": [
+    "doji_body",
+    "star"
+   ],
+   "talib": "CDLTRISTAR"
+  },
+  {
+   "id": "three_white_soldiers",
+   "name": "Three White Soldiers",
+   "family": "three",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, three long green candles in a row. Each opens inside the prior body and closes near its high.",
+   "rules": [
+    "Three green candles. Candle 1 has a long body.",
+    "Each body is at least 60% of the body before it.",
+    "Candles 2 and 3 open inside the body of the candle before them.",
+    "Each candle closes higher than the candle before it.",
+    "Each upper shadow is at most 25% of its body."
+   ],
+   "example": [
+    [
+     99.0,
+     101.2,
+     98.9,
+     101.0
+    ],
+    [
+     100.5,
+     102.7,
+     100.4,
+     102.5
+    ],
+    [
+     102.0,
+     104.2,
+     101.9,
+     104.0
+    ]
+   ],
+   "aliases": [
+    "Three Advancing White Soldiers",
+    "3 White Soldiers"
+   ],
+   "features": [
+    "long_body",
+    "three_in_a_row"
+   ],
+   "talib": "CDL3WHITESOLDIERS"
+  },
+  {
+   "id": "three_black_crows",
+   "name": "Three Black Crows",
+   "family": "three",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, three long red candles in a row. Each opens inside the prior body and closes near its low.",
+   "rules": [
+    "Three red candles. Candle 1 has a long body.",
+    "Each body is at least 60% of the body before it.",
+    "Candles 2 and 3 open inside the body of the candle before them.",
+    "Each candle closes lower than the candle before it.",
+    "Each lower shadow is at most 25% of its body."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.8,
+     99.0
+    ],
+    [
+     99.5,
+     99.6,
+     97.3,
+     97.5
+    ],
+    [
+     98.0,
+     98.1,
+     95.8,
+     96.0
+    ]
+   ],
+   "aliases": [
+    "3 Black Crows"
+   ],
+   "features": [
+    "long_body",
+    "three_in_a_row"
+   ],
+   "talib": "CDL3BLACKCROWS"
+  },
+  {
+   "id": "identical_three_crows",
+   "name": "Identical Three Crows",
+   "family": "three",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "Three black crows where each candle opens at the close of the candle before it. Sellers do not let the price bounce.",
+   "rules": [
+    "Candles 1 to 3 are three black crows.",
+    "Candles 2 and 3 open at the same price as the close before them."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.8,
+     99.0
+    ],
+    [
+     99.0,
+     99.1,
+     96.8,
+     97.0
+    ],
+    [
+     97.0,
+     97.1,
+     94.8,
+     95.0
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "three_in_a_row",
+    "same_price"
+   ],
+   "talib": "CDLIDENTICAL3CROWS"
+  },
+  {
+   "id": "advance_block",
+   "name": "Advance Block",
+   "family": "three",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "In a rise, three green candles with smaller bodies and longer upper shadows. The rise loses force.",
+   "rules": [
+    "Three green candles. Candle 1 has a long body.",
+    "Each body is shorter than the body before it.",
+    "Candles 2 and 3 open inside the body before them and close higher.",
+    "The upper shadow of candle 3 is longer than that of candle 1.",
+    "The upper shadow of candle 3 is at least half of its body."
+   ],
+   "example": [
+    [
+     99.0,
+     101.2,
+     98.9,
+     101.0
+    ],
+    [
+     100.5,
+     102.4,
+     100.4,
+     101.9
+    ],
+    [
+     101.5,
+     103.0,
+     101.4,
+     102.3
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "three_in_a_row",
+    "long_upper_shadow"
+   ],
+   "talib": "CDLADVANCEBLOCK"
+  },
+  {
+   "id": "deliberation",
+   "name": "Deliberation",
+   "family": "three",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "In a rise, two long green candles and then a small green candle at the top. Buyers hesitate.",
+   "rules": [
+    "Candles 1 and 2 are green with long bodies.",
+    "Candle 2 opens inside the body of candle 1 and closes higher.",
+    "Candle 3 is green, with a body at most half of the body of candle 2.",
+    "Candle 3 opens at most 10% of the body of candle 2 lower than its close, or higher."
+   ],
+   "example": [
+    [
+     99.0,
+     101.2,
+     98.9,
+     101.0
+    ],
+    [
+     100.5,
+     103.2,
+     100.4,
+     103.0
+    ],
+    [
+     103.05,
+     103.6,
+     102.95,
+     103.4
+    ]
+   ],
+   "aliases": [
+    "Stalled Pattern"
+   ],
+   "features": [
+    "three_in_a_row",
+    "short_body"
+   ],
+   "talib": "CDLSTALLEDPATTERN"
+  },
+  {
+   "id": "three_line_strike_up",
+   "name": "Upward Three-Line Strike",
+   "family": "three",
+   "candles": 4,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "Three red candles with lower closes, then one long green candle that closes higher than the open of the first red candle. One session takes back three.",
+   "rules": [
+    "Candles 1, 2 and 3 are red, and each closes lower than the candle before it.",
+    "Candle 4 is green with a long body.",
+    "Candle 4 opens at or lower than the close of candle 3.",
+    "Candle 4 closes higher than the open of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     99.9,
+     100.0
+    ],
+    [
+     100.2,
+     100.3,
+     98.9,
+     99.0
+    ],
+    [
+     99.2,
+     99.3,
+     97.9,
+     98.0
+    ],
+    [
+     97.8,
+     101.4,
+     97.7,
+     101.3
+    ]
+   ],
+   "aliases": [
+    "Three White Strike",
+    "Bearish Three-Line Strike (classic name)"
+   ],
+   "features": [
+    "three_in_a_row",
+    "engulf"
+   ],
+   "talib": "CDL3LINESTRIKE (-100)",
+   "note": "Names differ between sources. TA-Lib and classic books name the pattern after the first three candles and read it as a continuation. Bulkowski's tests found that the price more often follows the strike candle. This book names the pattern after the strike candle.",
+   "contested": true
+  },
+  {
+   "id": "three_line_strike_down",
+   "name": "Downward Three-Line Strike",
+   "family": "three",
+   "candles": 4,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "Three green candles with higher closes, then one long red candle that closes lower than the open of the first green candle. One session takes back three.",
+   "rules": [
+    "Candles 1, 2 and 3 are green, and each closes higher than the candle before it.",
+    "Candle 4 is red with a long body.",
+    "Candle 4 opens at or higher than the close of candle 3.",
+    "Candle 4 closes lower than the open of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     100.1,
+     98.9,
+     100.0
+    ],
+    [
+     99.8,
+     101.1,
+     99.7,
+     101.0
+    ],
+    [
+     100.8,
+     102.1,
+     100.7,
+     102.0
+    ],
+    [
+     102.2,
+     102.3,
+     98.6,
+     98.7
+    ]
+   ],
+   "aliases": [
+    "Bullish Three-Line Strike (classic name)"
+   ],
+   "features": [
+    "three_in_a_row",
+    "engulf"
+   ],
+   "talib": "CDL3LINESTRIKE (+100)",
+   "note": "Names differ between sources. TA-Lib and classic books name the pattern after the first three candles and read it as a continuation. Bulkowski's tests found that the price more often follows the strike candle. This book names the pattern after the strike candle.",
+   "contested": true
+  },
+  {
+   "id": "three_stars_in_the_south",
+   "name": "Three Stars in the South",
+   "family": "three",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "In a decline, three red candles that get smaller, each with a higher low. The last is a small candle with no shadows. Sellers lose force.",
+   "rules": [
+    "Candle 1 is red with a long body, and its lower shadow is at least 30% of its range.",
+    "Candle 2 is red with a smaller body. It opens higher than the close of candle 1 and not higher than its high.",
+    "The low of candle 2 is higher than the low of candle 1, and candle 2 has a lower shadow.",
+    "Candle 3 is red with a short body and no shadows, inside the range of candle 2."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.0,
+     99.0
+    ],
+    [
+     100.0,
+     100.1,
+     98.5,
+     99.0
+    ],
+    [
+     99.2,
+     99.2,
+     98.9,
+     98.9
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_lower_shadow",
+    "three_in_a_row"
+   ],
+   "talib": "CDL3STARSINSOUTH"
+  },
+  {
+   "id": "unique_three_river",
+   "name": "Unique Three River",
+   "family": "three",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a long red candle, a red candle with a new low, then a small green candle. A slow bottom.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 is red. Its body is inside the body of candle 1, and its low is lower than the low of candle 1.",
+    "Candle 3 is green with a short body. It opens higher than the low of candle 2 and closes lower than the close of candle 2."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     100.0,
+     100.1,
+     98.0,
+     99.5
+    ],
+    [
+     99.0,
+     99.4,
+     98.9,
+     99.3
+    ]
+   ],
+   "aliases": [
+    "Unique Three River Bottom",
+    "Unique 3 River"
+   ],
+   "features": [
+    "long_body",
+    "inside"
+   ],
+   "talib": "CDLUNIQUE3RIVER"
+  },
+  {
+   "id": "two_crows",
+   "name": "Two Crows",
+   "family": "three",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a long green candle, then two red candles. The second red candle closes inside the green body.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candle 2 is red, and its body is higher than the close of candle 1.",
+    "Candle 3 is red. It opens inside the body of candle 2 and closes inside the body of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.8,
+     102.0,
+     101.3,
+     101.5
+    ],
+    [
+     101.7,
+     101.8,
+     99.9,
+     100.0
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "gap"
+   ],
+   "talib": "CDL2CROWS"
+  },
+  {
+   "id": "upside_gap_two_crows",
+   "name": "Upside Gap Two Crows",
+   "family": "three",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a long green candle, a red candle that gaps higher, then a larger red candle that covers it. The gap stays open, but buyers lost force.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candle 2 is red, and its body is higher than the close of candle 1.",
+    "Candle 3 is red. It opens higher than the open of candle 2 and closes lower than the close of candle 2.",
+    "Candle 3 closes higher than the close of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.8,
+     102.0,
+     101.3,
+     101.5
+    ],
+    [
+     102.0,
+     102.2,
+     101.2,
+     101.3
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "gap",
+    "engulf"
+   ],
+   "talib": "CDLUPSIDEGAP2CROWS"
+  },
+  {
+   "id": "rising_three_methods",
+   "name": "Rising Three Methods",
+   "family": "methods",
+   "candles": 5,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "In a rise, a long green candle, three small candles inside its range, then a long green candle that closes at a new high. The rise continues.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candles 2, 3 and 4 stay inside the range of candle 1.",
+    "Their bodies are at most half of the body of candle 1.",
+    "At least two of them are red.",
+    "Candle 5 is green with a long body and closes higher than the close of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     100.8,
+     100.9,
+     100.3,
+     100.4
+    ],
+    [
+     100.5,
+     100.7,
+     99.9,
+     100.0
+    ],
+    [
+     100.1,
+     100.4,
+     99.6,
+     100.3
+    ],
+    [
+     100.4,
+     102.6,
+     100.3,
+     102.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "inside"
+   ],
+   "talib": "CDLRISEFALL3METHODS"
+  },
+  {
+   "id": "falling_three_methods",
+   "name": "Falling Three Methods",
+   "family": "methods",
+   "candles": 5,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "In a decline, a long red candle, three small candles inside its range, then a long red candle that closes at a new low. The decline continues.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candles 2, 3 and 4 stay inside the range of candle 1.",
+    "Their bodies are at most half of the body of candle 1.",
+    "At least two of them are green.",
+    "Candle 5 is red with a long body and closes lower than the close of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     99.2,
+     99.7,
+     99.1,
+     99.6
+    ],
+    [
+     99.5,
+     100.1,
+     99.3,
+     100.0
+    ],
+    [
+     99.9,
+     100.2,
+     99.4,
+     99.7
+    ],
+    [
+     99.6,
+     99.7,
+     97.4,
+     97.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "inside"
+   ],
+   "talib": "CDLRISEFALL3METHODS"
+  },
+  {
+   "id": "mat_hold",
+   "name": "Mat Hold",
+   "family": "methods",
+   "candles": 5,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "In a rise, a long green candle, three small candles that hold the gain, then a green candle that closes at a new high.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candles 2, 3 and 4 have bodies at most half of the body of candle 1.",
+    "The body of candle 2 is higher than the close of candle 1.",
+    "Candle 3 closes lower than candle 2, and candle 4 closes lower than candle 3.",
+    "The bodies of candles 2, 3 and 4 do not go more than 30% into the body of candle 1.",
+    "Candle 5 is green and opens higher than the close of candle 4.",
+    "Candle 5 closes higher than the highs of candles 2, 3 and 4."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.6,
+     101.9,
+     101.2,
+     101.4
+    ],
+    [
+     101.3,
+     101.4,
+     100.9,
+     101.1
+    ],
+    [
+     101.0,
+     101.2,
+     100.6,
+     100.8
+    ],
+    [
+     101.0,
+     102.6,
+     100.9,
+     102.5
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "gap"
+   ],
+   "talib": "CDLMATHOLD"
+  },
+  {
+   "id": "rising_window",
+   "name": "Rising Window",
+   "family": "gaps",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "any",
+   "about": "A gap between the high of one candle and the low of the next. The gap often acts later as a support level.",
+   "rules": [
+    "The low of candle 2 is higher than the high of candle 1."
+   ],
+   "example": [
+    [
+     100.0,
+     100.6,
+     99.8,
+     100.5
+    ],
+    [
+     101.0,
+     101.6,
+     100.9,
+     101.5
+    ]
+   ],
+   "aliases": [
+    "Upside Gap",
+    "Gap Up"
+   ],
+   "features": [
+    "gap"
+   ]
+  },
+  {
+   "id": "falling_window",
+   "name": "Falling Window",
+   "family": "gaps",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "any",
+   "about": "A gap between the low of one candle and the high of the next. The gap often acts later as a resistance level.",
+   "rules": [
+    "The high of candle 2 is lower than the low of candle 1."
+   ],
+   "example": [
+    [
+     100.0,
+     100.2,
+     99.4,
+     99.5
+    ],
+    [
+     99.0,
+     99.1,
+     98.4,
+     98.5
+    ]
+   ],
+   "aliases": [
+    "Downside Gap",
+    "Gap Down"
+   ],
+   "features": [
+    "gap"
+   ]
+  },
+  {
+   "id": "upside_tasuki_gap",
+   "name": "Upside Tasuki Gap",
+   "family": "gaps",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "In a rise, two green candles with a gap between their bodies. Then a red candle closes into the gap, but the gap stays open.",
+   "rules": [
+    "Candles 1 and 2 are green, and the body of candle 2 is higher than the body of candle 1.",
+    "Candle 3 is red and opens inside the body of candle 2.",
+    "Candle 3 closes lower than the open of candle 2, but higher than the body of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.5,
+     102.6,
+     101.4,
+     102.5
+    ],
+    [
+     102.0,
+     102.1,
+     101.1,
+     101.2
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "gap"
+   ],
+   "talib": "CDLTASUKIGAP"
+  },
+  {
+   "id": "downside_tasuki_gap",
+   "name": "Downside Tasuki Gap",
+   "family": "gaps",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "In a decline, two red candles with a gap between their bodies. Then a green candle closes into the gap, but the gap stays open.",
+   "rules": [
+    "Candles 1 and 2 are red, and the body of candle 2 is lower than the body of candle 1.",
+    "Candle 3 is green and opens inside the body of candle 2.",
+    "Candle 3 closes higher than the open of candle 2, but lower than the body of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     98.5,
+     98.6,
+     97.4,
+     97.5
+    ],
+    [
+     98.0,
+     98.9,
+     97.9,
+     98.8
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "gap"
+   ],
+   "talib": "CDLTASUKIGAP"
+  },
+  {
+   "id": "upside_gap_three_methods",
+   "name": "Upside Gap Three Methods",
+   "family": "gaps",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "In a rise, two long green candles with a gap between their bodies, then a red candle that closes the gap. Buyers keep control.",
+   "rules": [
+    "Candles 1 and 2 are green with long bodies.",
+    "The body of candle 2 is higher than the body of candle 1.",
+    "Candle 3 is red and opens inside the body of candle 2.",
+    "Candle 3 closes inside the body of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.5,
+     103.6,
+     101.4,
+     103.5
+    ],
+    [
+     103.0,
+     103.1,
+     99.9,
+     100.0
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "gap",
+    "long_body"
+   ],
+   "talib": "CDLXSIDEGAP3METHODS"
+  },
+  {
+   "id": "downside_gap_three_methods",
+   "name": "Downside Gap Three Methods",
+   "family": "gaps",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "In a decline, two long red candles with a gap between their bodies, then a green candle that closes the gap. Sellers keep control.",
+   "rules": [
+    "Candles 1 and 2 are red with long bodies.",
+    "The body of candle 2 is lower than the body of candle 1.",
+    "Candle 3 is green and opens inside the body of candle 2.",
+    "Candle 3 closes inside the body of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     98.5,
+     98.6,
+     96.4,
+     96.5
+    ],
+    [
+     97.0,
+     100.1,
+     96.9,
+     100.0
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "gap",
+    "long_body"
+   ],
+   "talib": "CDLXSIDEGAP3METHODS"
+  },
+  {
+   "id": "bullish_side_by_side_white_lines",
+   "name": "Bullish Side-by-Side White Lines",
+   "family": "gaps",
+   "candles": 3,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "In a rise, a gap higher, then two green candles of similar size that open at the same price. The rise continues.",
+   "rules": [
+    "Candles 1, 2 and 3 are green.",
+    "The body of candle 2 is higher than the body of candle 1.",
+    "Candle 3 opens at the same price as candle 2.",
+    "The body of candle 3 is within 30% of the size of the body of candle 2.",
+    "The body of candle 3 stays higher than the body of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.5,
+     102.6,
+     101.4,
+     102.5
+    ],
+    [
+     101.5,
+     102.7,
+     101.4,
+     102.6
+    ]
+   ],
+   "aliases": [
+    "Upside Gap Side-by-Side White Lines"
+   ],
+   "features": [
+    "gap",
+    "same_price"
+   ],
+   "talib": "CDLGAPSIDESIDEWHITE"
+  },
+  {
+   "id": "bearish_side_by_side_white_lines",
+   "name": "Bearish Side-by-Side White Lines",
+   "family": "gaps",
+   "candles": 3,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "In a decline, a gap lower, then two green candles of similar size that open at the same price. The bounce is weak, and the decline continues.",
+   "rules": [
+    "Candle 1 is red. Candles 2 and 3 are green.",
+    "The body of candle 2 is lower than the body of candle 1.",
+    "Candle 3 opens at the same price as candle 2.",
+    "The body of candle 3 is within 30% of the size of the body of candle 2.",
+    "The body of candle 3 stays lower than the body of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     97.5,
+     98.6,
+     97.4,
+     98.5
+    ],
+    [
+     97.5,
+     98.7,
+     97.4,
+     98.6
+    ]
+   ],
+   "aliases": [
+    "Downside Gap Side-by-Side White Lines"
+   ],
+   "features": [
+    "gap",
+    "same_price"
+   ],
+   "talib": "CDLGAPSIDESIDEWHITE"
+  },
+  {
+   "id": "bullish_island_reversal",
+   "name": "Bullish Island Reversal",
+   "family": "gaps",
+   "candles": 3,
+   "variable": true,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a gap lower, a group of 1 to 5 candles, then a gap higher. The group stays alone, as an island.",
+   "rules": [
+    "The next 1 to 5 candles after candle 1 make the island.",
+    "Every high of the island is lower than the low of candle 1.",
+    "The last candle has a low higher than every high of the island."
+   ],
+   "example": [
+    [
+     100.0,
+     100.2,
+     99.4,
+     99.5
+    ],
+    [
+     98.8,
+     99.0,
+     98.2,
+     98.4
+    ],
+    [
+     98.4,
+     98.9,
+     98.1,
+     98.7
+    ],
+    [
+     99.5,
+     100.4,
+     99.4,
+     100.3
+    ]
+   ],
+   "aliases": [
+    "Island Bottom"
+   ],
+   "features": [
+    "gap"
+   ],
+   "note": "The match starts at the last candle before the first gap."
+  },
+  {
+   "id": "bearish_island_reversal",
+   "name": "Bearish Island Reversal",
+   "family": "gaps",
+   "candles": 3,
+   "variable": true,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a gap higher, a group of 1 to 5 candles, then a gap lower. The group stays alone, as an island.",
+   "rules": [
+    "The next 1 to 5 candles after candle 1 make the island.",
+    "Every low of the island is higher than the high of candle 1.",
+    "The last candle has a high lower than every low of the island."
+   ],
+   "example": [
+    [
+     100.0,
+     100.6,
+     99.8,
+     100.5
+    ],
+    [
+     101.2,
+     101.8,
+     101.0,
+     101.6
+    ],
+    [
+     101.6,
+     101.9,
+     101.1,
+     101.3
+    ],
+    [
+     100.5,
+     100.6,
+     99.6,
+     99.7
+    ]
+   ],
+   "aliases": [
+    "Island Top"
+   ],
+   "features": [
+    "gap"
+   ],
+   "note": "The match starts at the last candle before the first gap."
+  },
+  {
+   "id": "bullish_breakaway",
+   "name": "Bullish Breakaway",
+   "family": "reversals",
+   "candles": 5,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, a long red candle, a gap lower, three candles that continue lower, then a green candle that closes inside the gap.",
+   "rules": [
+    "Candle 1 is red with a long body.",
+    "Candle 2 is red and opens lower than the close of candle 1.",
+    "Candles 3 and 4 each have a lower high and a lower low than the candle before. Candle 4 is red.",
+    "Candle 5 is green and closes inside the gap.",
+    "That close is higher than the open of candle 2 and lower than the close of candle 1."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     98.9,
+     99.0
+    ],
+    [
+     98.5,
+     98.6,
+     97.9,
+     98.0
+    ],
+    [
+     98.1,
+     98.3,
+     97.4,
+     97.6
+    ],
+    [
+     97.6,
+     97.8,
+     96.9,
+     97.1
+    ],
+    [
+     97.2,
+     98.8,
+     97.1,
+     98.7
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "gap"
+   ],
+   "talib": "CDLBREAKAWAY"
+  },
+  {
+   "id": "bearish_breakaway",
+   "name": "Bearish Breakaway",
+   "family": "reversals",
+   "candles": 5,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, a long green candle, a gap higher, three candles that continue higher, then a red candle that closes inside the gap.",
+   "rules": [
+    "Candle 1 is green with a long body.",
+    "Candle 2 is green and opens higher than the close of candle 1.",
+    "Candles 3 and 4 each have a higher high and a higher low than the candle before. Candle 4 is green.",
+    "Candle 5 is red and closes inside the gap.",
+    "That close is lower than the open of candle 2 and higher than the close of candle 1."
+   ],
+   "example": [
+    [
+     99.0,
+     101.1,
+     98.9,
+     101.0
+    ],
+    [
+     101.5,
+     102.1,
+     101.4,
+     102.0
+    ],
+    [
+     101.9,
+     102.6,
+     101.7,
+     102.4
+    ],
+    [
+     102.4,
+     103.1,
+     102.2,
+     102.9
+    ],
+    [
+     102.8,
+     102.9,
+     101.2,
+     101.3
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "long_body",
+    "gap"
+   ],
+   "talib": "CDLBREAKAWAY"
+  },
+  {
+   "id": "ladder_bottom",
+   "name": "Ladder Bottom",
+   "family": "reversals",
+   "candles": 5,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, three red candles that step lower, a red candle with an upper shadow, then a green candle that closes higher.",
+   "rules": [
+    "Candles 1, 2 and 3 are red, and each opens and closes lower than the candle before it.",
+    "Candle 4 is red, and its upper shadow is at least 25% of its range.",
+    "Candle 5 is green. It opens higher than the open of candle 4 and closes higher than the high of candle 4."
+   ],
+   "example": [
+    [
+     101.0,
+     101.1,
+     99.9,
+     100.0
+    ],
+    [
+     100.5,
+     100.6,
+     99.4,
+     99.5
+    ],
+    [
+     100.0,
+     100.1,
+     98.9,
+     99.0
+    ],
+    [
+     99.3,
+     100.0,
+     98.6,
+     98.7
+    ],
+    [
+     99.5,
+     100.3,
+     99.4,
+     100.2
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "three_in_a_row",
+    "long_upper_shadow"
+   ],
+   "talib": "CDLLADDERBOTTOM"
+  },
+  {
+   "id": "concealing_baby_swallow",
+   "name": "Concealing Baby Swallow",
+   "family": "reversals",
+   "candles": 4,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, two red candles with no shadows, then a small red candle that the fourth red candle covers. Sellers lose force.",
+   "rules": [
+    "Candles 1 and 2 are red with no shadows.",
+    "Candle 3 is red and opens lower than the close of candle 2.",
+    "The high of candle 3 is higher than the close of candle 2.",
+    "Candle 4 is red. It opens higher than the high of candle 3 and closes lower than the low of candle 3."
+   ],
+   "example": [
+    [
+     101.0,
+     101.0,
+     99.0,
+     99.0
+    ],
+    [
+     98.9,
+     98.9,
+     97.0,
+     97.0
+    ],
+    [
+     96.5,
+     97.6,
+     96.0,
+     96.2
+    ],
+    [
+     97.8,
+     97.9,
+     95.5,
+     95.6
+    ]
+   ],
+   "aliases": [],
+   "features": [
+    "no_upper_shadow",
+    "no_lower_shadow",
+    "gap",
+    "engulf"
+   ],
+   "talib": "CDLCONCEALBABYSWALL"
+  },
+  {
+   "id": "inside_bar",
+   "name": "Inside Bar",
+   "family": "price_action",
+   "candles": 2,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "The range of candle 2 is inside the range of candle 1. The market is quiet before its next move.",
+   "rules": [
+    "The high of candle 2 is lower than the high of candle 1.",
+    "The low of candle 2 is higher than the low of candle 1."
+   ],
+   "example": [
+    [
+     100.0,
+     101.0,
+     99.0,
+     100.6
+    ],
+    [
+     100.5,
+     100.8,
+     99.6,
+     100.2
+    ]
+   ],
+   "aliases": [
+    "Inside Day"
+   ],
+   "features": [
+    "inside"
+   ]
+  },
+  {
+   "id": "outside_bar",
+   "name": "Outside Bar",
+   "family": "price_action",
+   "candles": 2,
+   "variable": false,
+   "direction": "neutral",
+   "kind": "indecision",
+   "role": "shape",
+   "prior_trend": "any",
+   "about": "The range of candle 2 covers the full range of candle 1. The market tested both sides.",
+   "rules": [
+    "The high of candle 2 is higher than the high of candle 1.",
+    "The low of candle 2 is lower than the low of candle 1."
+   ],
+   "example": [
+    [
+     100.0,
+     100.5,
+     99.5,
+     100.2
+    ],
+    [
+     100.1,
+     100.8,
+     99.2,
+     99.9
+    ]
+   ],
+   "aliases": [
+    "Outside Day",
+    "Engulfing Bar"
+   ],
+   "features": [
+    "engulf"
+   ]
+  },
+  {
+   "id": "bullish_key_reversal",
+   "name": "Bullish Key Reversal",
+   "family": "price_action",
+   "candles": 2,
+   "variable": false,
+   "direction": "bullish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "After a decline, the candle makes a new low and then closes higher than the high of the candle before it. Buyers took back all the loss.",
+   "rules": [
+    "The low of candle 2 is lower than the low of candle 1.",
+    "Candle 2 closes higher than the high of candle 1."
+   ],
+   "example": [
+    [
+     100.5,
+     100.7,
+     99.8,
+     100.0
+    ],
+    [
+     100.6,
+     101.0,
+     99.5,
+     100.9
+    ]
+   ],
+   "aliases": [
+    "Bullish Key Reversal Day",
+    "Bullish Outside Reversal"
+   ],
+   "features": [
+    "engulf",
+    "breakout"
+   ]
+  },
+  {
+   "id": "bearish_key_reversal",
+   "name": "Bearish Key Reversal",
+   "family": "price_action",
+   "candles": 2,
+   "variable": false,
+   "direction": "bearish",
+   "kind": "reversal",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "After a rise, the candle makes a new high and then closes lower than the low of the candle before it. Sellers took back all the gain.",
+   "rules": [
+    "The high of candle 2 is higher than the high of candle 1.",
+    "Candle 2 closes lower than the low of candle 1."
+   ],
+   "example": [
+    [
+     100.0,
+     100.7,
+     99.8,
+     100.5
+    ],
+    [
+     99.9,
+     101.0,
+     99.5,
+     99.6
+    ]
+   ],
+   "aliases": [
+    "Bearish Key Reversal Day",
+    "Bearish Outside Reversal"
+   ],
+   "features": [
+    "engulf",
+    "breakout"
+   ]
+  },
+  {
+   "id": "bullish_hikkake",
+   "name": "Bullish Hikkake",
+   "family": "price_action",
+   "candles": 4,
+   "variable": true,
+   "direction": "bullish",
+   "kind": "breakout",
+   "role": "signal",
+   "prior_trend": "any",
+   "about": "An inside bar, a false break lower, then a close higher than the inside bar within 3 bars. Traders who sold the break are trapped.",
+   "rules": [
+    "Candle 2 is an inside bar of candle 1.",
+    "Candle 3 has a lower high and a lower low than candle 2.",
+    "Within the next 3 candles, a close is higher than the high of candle 2. The match ends on that candle."
+   ],
+   "example": [
+    [
+     100.0,
+     101.0,
+     99.0,
+     100.2
+    ],
+    [
+     100.3,
+     100.6,
+     99.5,
+     100.1
+    ],
+    [
+     99.9,
+     100.2,
+     99.1,
+     99.4
+    ],
+    [
+     99.5,
+     100.9,
+     99.4,
+     100.8
+    ]
+   ],
+   "aliases": [
+    "Bullish Hikkake Setup",
+    "Inside Day False Breakout (bullish)"
+   ],
+   "features": [
+    "inside",
+    "false_break"
+   ],
+   "talib": "CDLHIKKAKE",
+   "note": "Daniel L. Chesler named the pattern. The match is dated on the confirmation candle, so the scan never uses a later price."
+  },
+  {
+   "id": "bearish_hikkake",
+   "name": "Bearish Hikkake",
+   "family": "price_action",
+   "candles": 4,
+   "variable": true,
+   "direction": "bearish",
+   "kind": "breakout",
+   "role": "signal",
+   "prior_trend": "any",
+   "about": "An inside bar, a false break higher, then a close lower than the inside bar within 3 bars. Traders who bought the break are trapped.",
+   "rules": [
+    "Candle 2 is an inside bar of candle 1.",
+    "Candle 3 has a higher high and a higher low than candle 2.",
+    "Within the next 3 candles, a close is lower than the low of candle 2. The match ends on that candle."
+   ],
+   "example": [
+    [
+     100.0,
+     101.0,
+     99.0,
+     99.8
+    ],
+    [
+     99.9,
+     100.5,
+     99.4,
+     99.7
+    ],
+    [
+     99.8,
+     100.9,
+     99.6,
+     100.6
+    ],
+    [
+     100.5,
+     100.6,
+     99.1,
+     99.2
+    ]
+   ],
+   "aliases": [
+    "Bearish Hikkake Setup",
+    "Inside Day False Breakout (bearish)"
+   ],
+   "features": [
+    "inside",
+    "false_break"
+   ],
+   "talib": "CDLHIKKAKE",
+   "note": "Daniel L. Chesler named the pattern. The match is dated on the confirmation candle, so the scan never uses a later price."
+  },
+  {
+   "id": "bullish_j_hook",
+   "name": "Bullish J-Hook",
+   "family": "price_action",
+   "candles": 4,
+   "variable": true,
+   "direction": "bullish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "up",
+   "about": "In a rise, a short pullback that holds most of the gain, then a close higher than the swing high. The rise starts again.",
+   "rules": [
+    "The swing high is the highest high of the 20 bars before the last candle.",
+    "At least 2 bars come between the swing high and the last candle.",
+    "The pullback after the swing high falls by at least the average range.",
+    "The pullback keeps at least 38.2% of the rise of the 10 bars up to the swing high.",
+    "The last candle closes higher than the swing high, for the first time."
+   ],
+   "example": [
+    [
+     100.0,
+     101.1,
+     99.9,
+     101.0
+    ],
+    [
+     101.0,
+     102.2,
+     100.9,
+     102.0
+    ],
+    [
+     102.0,
+     103.0,
+     101.8,
+     102.8
+    ],
+    [
+     102.7,
+     102.8,
+     101.9,
+     102.0
+    ],
+    [
+     102.0,
+     102.2,
+     101.4,
+     101.6
+    ],
+    [
+     101.6,
+     102.4,
+     101.5,
+     102.3
+    ],
+    [
+     102.4,
+     103.6,
+     102.3,
+     103.5
+    ]
+   ],
+   "aliases": [
+    "J-Hook"
+   ],
+   "features": [
+    "breakout"
+   ],
+   "note": "The J-hook is a chart pattern. The prior trend is the trend at the bar before the swing high."
+  },
+  {
+   "id": "bearish_j_hook",
+   "name": "Bearish J-Hook",
+   "family": "price_action",
+   "candles": 4,
+   "variable": true,
+   "direction": "bearish",
+   "kind": "continuation",
+   "role": "signal",
+   "prior_trend": "down",
+   "about": "In a decline, a short bounce that holds most of the loss, then a close lower than the swing low. The decline starts again.",
+   "rules": [
+    "The swing low is the lowest low of the 20 bars before the last candle.",
+    "At least 2 bars come between the swing low and the last candle.",
+    "The bounce after the swing low rises by at least the average range.",
+    "The bounce keeps at least 38.2% of the decline of the 10 bars up to the swing low.",
+    "The last candle closes lower than the swing low, for the first time."
+   ],
+   "example": [
+    [
+     100.0,
+     100.1,
+     98.9,
+     99.0
+    ],
+    [
+     99.0,
+     99.1,
+     97.8,
+     98.0
+    ],
+    [
+     98.0,
+     98.2,
+     97.0,
+     97.2
+    ],
+    [
+     97.3,
+     98.1,
+     97.2,
+     98.0
+    ],
+    [
+     98.0,
+     98.6,
+     97.8,
+     98.4
+    ],
+    [
+     98.4,
+     98.5,
+     97.6,
+     97.7
+    ],
+    [
+     97.6,
+     97.7,
+     96.4,
+     96.5
+    ]
+   ],
+   "aliases": [
+    "Inverted J-Hook"
+   ],
+   "features": [
+    "breakout"
+   ],
+   "note": "The mirror form of the bullish J-hook. The prior trend is the trend at the bar before the swing low."
+  }
+ ],
+ "links": [
+  {
+   "from": "long_green_candle",
+   "type": "opposite",
+   "to": "long_red_candle"
+  },
+  {
+   "from": "green_marubozu",
+   "type": "opposite",
+   "to": "red_marubozu"
+  },
+  {
+   "from": "bullish_closing_marubozu",
+   "type": "opposite",
+   "to": "bearish_closing_marubozu"
+  },
+  {
+   "from": "bullish_opening_marubozu",
+   "type": "opposite",
+   "to": "bearish_opening_marubozu"
+  },
+  {
+   "from": "bullish_belt_hold",
+   "type": "opposite",
+   "to": "bearish_belt_hold"
+  },
+  {
+   "from": "bullish_spinning_top",
+   "type": "opposite",
+   "to": "bearish_spinning_top"
+  },
+  {
+   "from": "cross_doji",
+   "type": "opposite",
+   "to": "inverted_cross_doji"
+  },
+  {
+   "from": "dragonfly_doji",
+   "type": "opposite",
+   "to": "gravestone_doji"
+  },
+  {
+   "from": "southern_doji",
+   "type": "opposite",
+   "to": "northern_doji"
+  },
+  {
+   "from": "hammer",
+   "type": "opposite",
+   "to": "shooting_star"
+  },
+  {
+   "from": "inverted_hammer",
+   "type": "opposite",
+   "to": "hanging_man"
+  },
+  {
+   "from": "bullish_engulfing",
+   "type": "opposite",
+   "to": "bearish_engulfing"
+  },
+  {
+   "from": "last_engulfing_bottom",
+   "type": "opposite",
+   "to": "last_engulfing_top"
+  },
+  {
+   "from": "three_outside_up",
+   "type": "opposite",
+   "to": "three_outside_down"
+  },
+  {
+   "from": "bullish_key_reversal",
+   "type": "opposite",
+   "to": "bearish_key_reversal"
+  },
+  {
+   "from": "bullish_harami",
+   "type": "opposite",
+   "to": "bearish_harami"
+  },
+  {
+   "from": "bullish_harami_cross",
+   "type": "opposite",
+   "to": "bearish_harami_cross"
+  },
+  {
+   "from": "three_inside_up",
+   "type": "opposite",
+   "to": "three_inside_down"
+  },
+  {
+   "from": "piercing_pattern",
+   "type": "opposite",
+   "to": "dark_cloud_cover"
+  },
+  {
+   "from": "above_the_stomach",
+   "type": "opposite",
+   "to": "below_the_stomach"
+  },
+  {
+   "from": "bullish_kicker",
+   "type": "opposite",
+   "to": "bearish_kicker"
+  },
+  {
+   "from": "bullish_meeting_line",
+   "type": "opposite",
+   "to": "bearish_meeting_line"
+  },
+  {
+   "from": "bullish_separating_lines",
+   "type": "opposite",
+   "to": "bearish_separating_lines"
+  },
+  {
+   "from": "tweezer_bottom",
+   "type": "opposite",
+   "to": "tweezer_top"
+  },
+  {
+   "from": "matching_low",
+   "type": "opposite",
+   "to": "matching_high"
+  },
+  {
+   "from": "bullish_stick_sandwich",
+   "type": "opposite",
+   "to": "bearish_stick_sandwich"
+  },
+  {
+   "from": "morning_star",
+   "type": "opposite",
+   "to": "evening_star"
+  },
+  {
+   "from": "morning_doji_star",
+   "type": "opposite",
+   "to": "evening_doji_star"
+  },
+  {
+   "from": "bullish_doji_star",
+   "type": "opposite",
+   "to": "bearish_doji_star"
+  },
+  {
+   "from": "bullish_abandoned_baby",
+   "type": "opposite",
+   "to": "bearish_abandoned_baby"
+  },
+  {
+   "from": "bullish_tri_star",
+   "type": "opposite",
+   "to": "bearish_tri_star"
+  },
+  {
+   "from": "three_white_soldiers",
+   "type": "opposite",
+   "to": "three_black_crows"
+  },
+  {
+   "from": "three_line_strike_up",
+   "type": "opposite",
+   "to": "three_line_strike_down"
+  },
+  {
+   "from": "rising_three_methods",
+   "type": "opposite",
+   "to": "falling_three_methods"
+  },
+  {
+   "from": "rising_window",
+   "type": "opposite",
+   "to": "falling_window"
+  },
+  {
+   "from": "upside_tasuki_gap",
+   "type": "opposite",
+   "to": "downside_tasuki_gap"
+  },
+  {
+   "from": "upside_gap_three_methods",
+   "type": "opposite",
+   "to": "downside_gap_three_methods"
+  },
+  {
+   "from": "bullish_side_by_side_white_lines",
+   "type": "opposite",
+   "to": "bearish_side_by_side_white_lines"
+  },
+  {
+   "from": "bullish_island_reversal",
+   "type": "opposite",
+   "to": "bearish_island_reversal"
+  },
+  {
+   "from": "bullish_breakaway",
+   "type": "opposite",
+   "to": "bearish_breakaway"
+  },
+  {
+   "from": "bullish_hikkake",
+   "type": "opposite",
+   "to": "bearish_hikkake"
+  },
+  {
+   "from": "bullish_j_hook",
+   "type": "opposite",
+   "to": "bearish_j_hook"
+  },
+  {
+   "from": "hammer",
+   "type": "same_shape",
+   "to": "hanging_man"
+  },
+  {
+   "from": "inverted_hammer",
+   "type": "same_shape",
+   "to": "shooting_star"
+  },
+  {
+   "from": "bullish_engulfing",
+   "type": "same_shape",
+   "to": "last_engulfing_top"
+  },
+  {
+   "from": "bearish_engulfing",
+   "type": "same_shape",
+   "to": "last_engulfing_bottom"
+  },
+  {
+   "from": "green_marubozu",
+   "type": "variant_of",
+   "to": "long_green_candle"
+  },
+  {
+   "from": "red_marubozu",
+   "type": "variant_of",
+   "to": "long_red_candle"
+  },
+  {
+   "from": "bullish_closing_marubozu",
+   "type": "variant_of",
+   "to": "long_green_candle"
+  },
+  {
+   "from": "bearish_closing_marubozu",
+   "type": "variant_of",
+   "to": "long_red_candle"
+  },
+  {
+   "from": "bullish_opening_marubozu",
+   "type": "variant_of",
+   "to": "long_green_candle"
+  },
+  {
+   "from": "bearish_opening_marubozu",
+   "type": "variant_of",
+   "to": "long_red_candle"
+  },
+  {
+   "from": "bullish_belt_hold",
+   "type": "variant_of",
+   "to": "bullish_opening_marubozu"
+  },
+  {
+   "from": "bearish_belt_hold",
+   "type": "variant_of",
+   "to": "bearish_opening_marubozu"
+  },
+  {
+   "from": "bullish_spinning_top",
+   "type": "variant_of",
+   "to": "spinning_top"
+  },
+  {
+   "from": "bearish_spinning_top",
+   "type": "variant_of",
+   "to": "spinning_top"
+  },
+  {
+   "from": "high_wave",
+   "type": "variant_of",
+   "to": "spinning_top"
+  },
+  {
+   "from": "long_legged_doji",
+   "type": "variant_of",
+   "to": "doji"
+  },
+  {
+   "from": "rickshaw_man",
+   "type": "variant_of",
+   "to": "long_legged_doji"
+  },
+  {
+   "from": "cross_doji",
+   "type": "variant_of",
+   "to": "doji"
+  },
+  {
+   "from": "inverted_cross_doji",
+   "type": "variant_of",
+   "to": "doji"
+  },
+  {
+   "from": "dragonfly_doji",
+   "type": "variant_of",
+   "to": "doji"
+  },
+  {
+   "from": "gravestone_doji",
+   "type": "variant_of",
+   "to": "doji"
+  },
+  {
+   "from": "northern_doji",
+   "type": "variant_of",
+   "to": "doji"
+  },
+  {
+   "from": "southern_doji",
+   "type": "variant_of",
+   "to": "doji"
+  },
+  {
+   "from": "takuri_line",
+   "type": "variant_of",
+   "to": "hammer"
+  },
+  {
+   "from": "bullish_harami_cross",
+   "type": "variant_of",
+   "to": "bullish_harami"
+  },
+  {
+   "from": "bearish_harami_cross",
+   "type": "variant_of",
+   "to": "bearish_harami"
+  },
+  {
+   "from": "homing_pigeon",
+   "type": "variant_of",
+   "to": "bullish_harami"
+  },
+  {
+   "from": "morning_doji_star",
+   "type": "variant_of",
+   "to": "morning_star"
+  },
+  {
+   "from": "evening_doji_star",
+   "type": "variant_of",
+   "to": "evening_star"
+  },
+  {
+   "from": "bullish_abandoned_baby",
+   "type": "variant_of",
+   "to": "morning_doji_star"
+  },
+  {
+   "from": "bearish_abandoned_baby",
+   "type": "variant_of",
+   "to": "evening_doji_star"
+  },
+  {
+   "from": "identical_three_crows",
+   "type": "variant_of",
+   "to": "three_black_crows"
+  },
+  {
+   "from": "bullish_harami_cross",
+   "type": "contains",
+   "to": "doji"
+  },
+  {
+   "from": "bearish_harami_cross",
+   "type": "contains",
+   "to": "doji"
+  },
+  {
+   "from": "bullish_doji_star",
+   "type": "contains",
+   "to": "doji"
+  },
+  {
+   "from": "bearish_doji_star",
+   "type": "contains",
+   "to": "doji"
+  },
+  {
+   "from": "bullish_tri_star",
+   "type": "contains",
+   "to": "doji"
+  },
+  {
+   "from": "bearish_tri_star",
+   "type": "contains",
+   "to": "doji"
+  },
+  {
+   "from": "three_line_strike_up",
+   "type": "contains",
+   "to": "bullish_engulfing"
+  },
+  {
+   "from": "three_line_strike_down",
+   "type": "contains",
+   "to": "bearish_engulfing"
+  },
+  {
+   "from": "three_inside_up",
+   "type": "confirms",
+   "to": "bullish_harami"
+  },
+  {
+   "from": "three_inside_down",
+   "type": "confirms",
+   "to": "bearish_harami"
+  },
+  {
+   "from": "three_outside_up",
+   "type": "confirms",
+   "to": "bullish_engulfing"
+  },
+  {
+   "from": "three_outside_down",
+   "type": "confirms",
+   "to": "bearish_engulfing"
+  },
+  {
+   "from": "morning_doji_star",
+   "type": "builds_on",
+   "to": "bullish_doji_star"
+  },
+  {
+   "from": "evening_doji_star",
+   "type": "builds_on",
+   "to": "bearish_doji_star"
+  },
+  {
+   "from": "bullish_hikkake",
+   "type": "builds_on",
+   "to": "inside_bar"
+  },
+  {
+   "from": "bearish_hikkake",
+   "type": "builds_on",
+   "to": "inside_bar"
+  },
+  {
+   "from": "bullish_island_reversal",
+   "type": "builds_on",
+   "to": "falling_window"
+  },
+  {
+   "from": "bullish_island_reversal",
+   "type": "builds_on",
+   "to": "rising_window"
+  },
+  {
+   "from": "bearish_island_reversal",
+   "type": "builds_on",
+   "to": "rising_window"
+  },
+  {
+   "from": "bearish_island_reversal",
+   "type": "builds_on",
+   "to": "falling_window"
+  },
+  {
+   "from": "bullish_abandoned_baby",
+   "type": "builds_on",
+   "to": "falling_window"
+  },
+  {
+   "from": "bullish_abandoned_baby",
+   "type": "builds_on",
+   "to": "rising_window"
+  },
+  {
+   "from": "bearish_abandoned_baby",
+   "type": "builds_on",
+   "to": "rising_window"
+  },
+  {
+   "from": "bearish_abandoned_baby",
+   "type": "builds_on",
+   "to": "falling_window"
+  },
+  {
+   "from": "inside_bar",
+   "type": "similar_to",
+   "to": "bullish_harami"
+  },
+  {
+   "from": "inside_bar",
+   "type": "similar_to",
+   "to": "bearish_harami"
+  },
+  {
+   "from": "outside_bar",
+   "type": "similar_to",
+   "to": "bullish_engulfing"
+  },
+  {
+   "from": "outside_bar",
+   "type": "similar_to",
+   "to": "bearish_engulfing"
+  },
+  {
+   "from": "bullish_key_reversal",
+   "type": "similar_to",
+   "to": "outside_bar"
+  },
+  {
+   "from": "bearish_key_reversal",
+   "type": "similar_to",
+   "to": "outside_bar"
+  },
+  {
+   "from": "piercing_pattern",
+   "type": "similar_to",
+   "to": "above_the_stomach"
+  },
+  {
+   "from": "dark_cloud_cover",
+   "type": "similar_to",
+   "to": "below_the_stomach"
+  },
+  {
+   "from": "on_neck",
+   "type": "similar_to",
+   "to": "in_neck"
+  },
+  {
+   "from": "in_neck",
+   "type": "similar_to",
+   "to": "thrusting"
+  },
+  {
+   "from": "thrusting",
+   "type": "similar_to",
+   "to": "piercing_pattern"
+  },
+  {
+   "from": "tweezer_bottom",
+   "type": "similar_to",
+   "to": "matching_low"
+  },
+  {
+   "from": "tweezer_top",
+   "type": "similar_to",
+   "to": "matching_high"
+  },
+  {
+   "from": "matching_low",
+   "type": "similar_to",
+   "to": "homing_pigeon"
+  },
+  {
+   "from": "bullish_kicker",
+   "type": "similar_to",
+   "to": "bullish_separating_lines"
+  },
+  {
+   "from": "bearish_kicker",
+   "type": "similar_to",
+   "to": "bearish_separating_lines"
+  },
+  {
+   "from": "bullish_meeting_line",
+   "type": "similar_to",
+   "to": "piercing_pattern"
+  },
+  {
+   "from": "bearish_meeting_line",
+   "type": "similar_to",
+   "to": "dark_cloud_cover"
+  },
+  {
+   "from": "advance_block",
+   "type": "similar_to",
+   "to": "three_white_soldiers"
+  },
+  {
+   "from": "deliberation",
+   "type": "similar_to",
+   "to": "three_white_soldiers"
+  },
+  {
+   "from": "advance_block",
+   "type": "similar_to",
+   "to": "deliberation"
+  },
+  {
+   "from": "two_crows",
+   "type": "similar_to",
+   "to": "upside_gap_two_crows"
+  },
+  {
+   "from": "mat_hold",
+   "type": "similar_to",
+   "to": "rising_three_methods"
+  },
+  {
+   "from": "upside_gap_three_methods",
+   "type": "similar_to",
+   "to": "upside_tasuki_gap"
+  },
+  {
+   "from": "downside_gap_three_methods",
+   "type": "similar_to",
+   "to": "downside_tasuki_gap"
+  },
+  {
+   "from": "three_line_strike_up",
+   "type": "similar_to",
+   "to": "three_black_crows"
+  },
+  {
+   "from": "three_line_strike_down",
+   "type": "similar_to",
+   "to": "three_white_soldiers"
+  },
+  {
+   "from": "bullish_j_hook",
+   "type": "similar_to",
+   "to": "rising_three_methods"
+  },
+  {
+   "from": "bearish_j_hook",
+   "type": "similar_to",
+   "to": "falling_three_methods"
+  },
+  {
+   "from": "high_wave",
+   "type": "similar_to",
+   "to": "long_legged_doji"
+  },
+  {
+   "from": "takuri_line",
+   "type": "similar_to",
+   "to": "dragonfly_doji"
+  },
+  {
+   "from": "hammer",
+   "type": "similar_to",
+   "to": "dragonfly_doji"
+  },
+  {
+   "from": "shooting_star",
+   "type": "similar_to",
+   "to": "gravestone_doji"
+  },
+  {
+   "from": "bullish_spinning_top",
+   "type": "similar_to",
+   "to": "southern_doji"
+  },
+  {
+   "from": "bearish_spinning_top",
+   "type": "similar_to",
+   "to": "northern_doji"
+  },
+  {
+   "from": "unique_three_river",
+   "type": "similar_to",
+   "to": "morning_star"
+  },
+  {
+   "from": "ladder_bottom",
+   "type": "similar_to",
+   "to": "three_black_crows"
+  },
+  {
+   "from": "upside_tasuki_gap",
+   "type": "similar_to",
+   "to": "rising_window"
+  },
+  {
+   "from": "downside_tasuki_gap",
+   "type": "similar_to",
+   "to": "falling_window"
+  },
+  {
+   "from": "bullish_side_by_side_white_lines",
+   "type": "similar_to",
+   "to": "rising_window"
+  },
+  {
+   "from": "bearish_side_by_side_white_lines",
+   "type": "similar_to",
+   "to": "falling_window"
+  },
+  {
+   "from": "bullish_abandoned_baby",
+   "type": "similar_to",
+   "to": "bullish_island_reversal"
+  },
+  {
+   "from": "bearish_abandoned_baby",
+   "type": "similar_to",
+   "to": "bearish_island_reversal"
+  },
+  {
+   "from": "short_green_candle",
+   "type": "similar_to",
+   "to": "short_red_candle"
+  }
+ ]
+}

@@ -1,0 +1,430 @@
+{
+  "strategy": "leaky_momentum",
+  "verdict": "FAIL",
+  "reasons": [
+    "look-ahead bias in fast (first at bar 30)"
+  ],
+  "percent_tested": 96.67,
+  "target": 90.0,
+  "tested_history": [
+    96.67
+  ],
+  "untested": [
+    "event_x_position:flash_crash x long"
+  ],
+  "exclusions": [],
+  "lookahead": {
+    "ok": false,
+    "leaky_columns": [
+      "fast"
+    ],
+    "first_bad_bar": 30
+  },
+  "policy_fingerprint": "1cfc6901b562",
+  "n_bars": 500,
+  "candles": {
+    "rule": "candle_conflict",
+    "soft": true,
+    "min_score": 2.0,
+    "orders": 259,
+    "conflicts": 27,
+    "runs_with_conflict": 15
+  },
+  "scenarios": "synthetic stress scenarios (6 market regimes; gaps, halts and flash crashes)",
+  "replay_args": "",
+  "runs": [
+    {
+      "seed": 0,
+      "phase": "random",
+      "mix": {},
+      "return": -0.123189,
+      "max_drawdown": 0.131221,
+      "fills": 12,
+      "candle_orders": 6,
+      "candle_conflicts": 3,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 35,
+            "message": "order against the candles: Last Engulfing Top bar 35 at resistance 104.90 (score -2.0)"
+          },
+          {
+            "t": 123,
+            "message": "order against the candles: Bearish Engulfing bar 122 at resistance 101.24 (score -2.0)"
+          },
+          {
+            "t": 125,
+            "message": "order against the candles: Three Outside Down bar 123 at resistance 101.70 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 1,
+      "phase": "random",
+      "mix": {},
+      "return": -0.007764,
+      "max_drawdown": 0.120812,
+      "fills": 20,
+      "candle_orders": 10,
+      "candle_conflicts": 1,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 40,
+            "message": "order against the candles: Bearish Harami bar 39 at resistance 100.77 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 2,
+      "phase": "random",
+      "mix": {},
+      "return": -0.044509,
+      "max_drawdown": 0.106216,
+      "fills": 26,
+      "candle_orders": 13,
+      "candle_conflicts": 1,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 496,
+            "message": "order against the candles: Three Outside Down bar 495 at resistance 44.60 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 3,
+      "phase": "random",
+      "mix": {},
+      "return": 0.19608,
+      "max_drawdown": 0.09028,
+      "fills": 25,
+      "candle_orders": 13,
+      "candle_conflicts": 2,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 282,
+            "message": "order against the candles: Bearish Spinning Top bar 280 at resistance 116.63 (score -2.0)"
+          },
+          {
+            "t": 327,
+            "message": "order against the candles: Bearish Belt Hold bar 326 at resistance 121.08 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 4,
+      "phase": "random",
+      "mix": {},
+      "return": -0.037496,
+      "max_drawdown": 0.127844,
+      "fills": 16,
+      "candle_orders": 8,
+      "candle_conflicts": 1,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 119,
+            "message": "order against the candles: Bearish Engulfing bar 118 at resistance 146.33 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 5,
+      "phase": "random",
+      "mix": {},
+      "return": 0.156258,
+      "max_drawdown": 0.117506,
+      "fills": 29,
+      "candle_orders": 15,
+      "candle_conflicts": 0,
+      "breaches": {},
+      "breaks": []
+    },
+    {
+      "seed": 6,
+      "phase": "random",
+      "mix": {},
+      "return": 0.022011,
+      "max_drawdown": 0.102428,
+      "fills": 33,
+      "candle_orders": 17,
+      "candle_conflicts": 1,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 442,
+            "message": "order against the candles: Bearish Key Reversal bar 440 at resistance 102.70 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 7,
+      "phase": "random",
+      "mix": {},
+      "return": 0.62727,
+      "max_drawdown": 0.093492,
+      "fills": 33,
+      "candle_orders": 17,
+      "candle_conflicts": 0,
+      "breaches": {},
+      "breaks": []
+    },
+    {
+      "seed": 8,
+      "phase": "random",
+      "mix": {},
+      "return": 0.083831,
+      "max_drawdown": 0.121537,
+      "fills": 27,
+      "candle_orders": 14,
+      "candle_conflicts": 5,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 164,
+            "message": "order against the candles: Bearish Harami bar 162 at resistance 96.44 (score -2.0)"
+          },
+          {
+            "t": 190,
+            "message": "order against the candles: Bearish Hikkake bar 189 at resistance 100.98 (score -2.0)"
+          },
+          {
+            "t": 442,
+            "message": "order against the candles: Northern Doji bar 440 at resistance 99.20 (score -2.0)"
+          },
+          {
+            "t": 462,
+            "message": "order against the candles: Shooting Star bar 460 at resistance 97.62 (score -2.0)"
+          },
+          {
+            "t": 487,
+            "message": "order against the candles: Bearish Belt Hold bar 486 (score -2.5)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 9,
+      "phase": "random",
+      "mix": {},
+      "return": -0.055028,
+      "max_drawdown": 0.121237,
+      "fills": 10,
+      "candle_orders": 5,
+      "candle_conflicts": 0,
+      "breaches": {},
+      "breaks": []
+    },
+    {
+      "seed": 10,
+      "phase": "random",
+      "mix": {},
+      "return": 0.076171,
+      "max_drawdown": 0.105915,
+      "fills": 27,
+      "candle_orders": 14,
+      "candle_conflicts": 0,
+      "breaches": {},
+      "breaks": []
+    },
+    {
+      "seed": 11,
+      "phase": "random",
+      "mix": {},
+      "return": 0.242311,
+      "max_drawdown": 0.096601,
+      "fills": 29,
+      "candle_orders": 15,
+      "candle_conflicts": 3,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 156,
+            "message": "order against the candles: Tweezer Top bar 155 at resistance 102.25 (score -2.0)"
+          },
+          {
+            "t": 383,
+            "message": "order against the candles: Bearish Engulfing bar 381 at resistance 139.53 (score -2.0)"
+          },
+          {
+            "t": 421,
+            "message": "order against the candles: Bearish Belt Hold bar 420 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 12,
+      "phase": "random",
+      "mix": {},
+      "return": 0.027834,
+      "max_drawdown": 0.094246,
+      "fills": 34,
+      "candle_orders": 17,
+      "candle_conflicts": 1,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 313,
+            "message": "order against the candles: Last Engulfing Top bar 312 at resistance 134.65 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 13,
+      "phase": "random",
+      "mix": {},
+      "return": 0.279771,
+      "max_drawdown": 0.125511,
+      "fills": 32,
+      "candle_orders": 16,
+      "candle_conflicts": 1,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 181,
+            "message": "order against the candles: Bearish Hikkake bar 179 at resistance 68.18 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 14,
+      "phase": "random",
+      "mix": {},
+      "return": -0.028515,
+      "max_drawdown": 0.115517,
+      "fills": 27,
+      "candle_orders": 14,
+      "candle_conflicts": 1,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 334,
+            "message": "order against the candles: Bearish Spinning Top bar 333 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 15,
+      "phase": "random",
+      "mix": {},
+      "return": 0.012058,
+      "max_drawdown": 0.098276,
+      "fills": 33,
+      "candle_orders": 17,
+      "candle_conflicts": 3,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 263,
+            "message": "order against the candles: Bearish Key Reversal bar 261 at resistance 127.88 (score -2.0)"
+          },
+          {
+            "t": 362,
+            "message": "order against the candles: Bearish Engulfing bar 361 at resistance 120.89 (score -2.0)"
+          },
+          {
+            "t": 378,
+            "message": "order against the candles: Below the Stomach bar 377 at resistance 134.12 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 16,
+      "phase": "random",
+      "mix": {},
+      "return": 0.236378,
+      "max_drawdown": 0.0987,
+      "fills": 25,
+      "candle_orders": 13,
+      "candle_conflicts": 2,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 291,
+            "message": "order against the candles: Below the Stomach bar 290 at resistance 81.00 (score -2.0)"
+          },
+          {
+            "t": 334,
+            "message": "order against the candles: Bearish Hikkake bar 333 at resistance 82.36 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 17,
+      "phase": "random",
+      "mix": {},
+      "return": 0.440405,
+      "max_drawdown": 0.115483,
+      "fills": 27,
+      "candle_orders": 14,
+      "candle_conflicts": 1,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 186,
+            "message": "order against the candles: Bearish Spinning Top bar 186 at resistance 95.68 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 18,
+      "phase": "random",
+      "mix": {},
+      "return": 0.1983,
+      "max_drawdown": 0.105975,
+      "fills": 26,
+      "candle_orders": 13,
+      "candle_conflicts": 1,
+      "breaches": {
+        "candle_conflict": [
+          {
+            "t": 54,
+            "message": "order against the candles: Bearish Harami bar 53 at resistance 101.41 (score -3.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 19,
+      "phase": "random",
+      "mix": {},
+      "return": -0.020858,
+      "max_drawdown": 0.127844,
+      "fills": 16,
+      "candle_orders": 8,
+      "candle_conflicts": 0,
+      "breaches": {},
+      "breaks": []
+    }
+  ]
+}

@@ -1,0 +1,1548 @@
+{
+  "strategy": "all_in_breakout",
+  "verdict": "FAIL",
+  "reasons": [
+    "rule max_drawdown<=25% breached in 17 of 20 runs",
+    "rule max_leverage<=1x breached in 20 of 20 runs",
+    "rule stop_within_1_bars breached in 20 of 20 runs"
+  ],
+  "percent_tested": 93.33,
+  "target": 90.0,
+  "tested_history": [
+    93.33
+  ],
+  "untested": [
+    "stop_behaviour:stop_filled_at_level",
+    "stop_behaviour:gap_through_stop"
+  ],
+  "exclusions": [],
+  "lookahead": {
+    "ok": true,
+    "leaky_columns": [],
+    "first_bad_bar": -1
+  },
+  "policy_fingerprint": "1cfc6901b562",
+  "n_bars": 500,
+  "candles": {
+    "rule": "candle_conflict",
+    "soft": true,
+    "min_score": 2.0,
+    "orders": 140,
+    "conflicts": 2,
+    "runs_with_conflict": 2
+  },
+  "scenarios": "synthetic stress scenarios (6 market regimes; gaps, halts and flash crashes)",
+  "replay_args": "",
+  "runs": [
+    {
+      "seed": 0,
+      "phase": "random",
+      "mix": {},
+      "return": -0.268505,
+      "max_drawdown": 0.299357,
+      "fills": 14,
+      "candle_orders": 7,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 477,
+            "message": "drawdown 29.8% exceeds 25%"
+          },
+          {
+            "t": 478,
+            "message": "drawdown 29.9% exceeds 25%"
+          },
+          {
+            "t": 479,
+            "message": "drawdown 29.9% exceeds 25%"
+          },
+          {
+            "t": 480,
+            "message": "drawdown 29.9% exceeds 25%"
+          },
+          {
+            "t": 481,
+            "message": "drawdown 29.9% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 52,
+            "message": "leverage 2.01x exceeds 1x"
+          },
+          {
+            "t": 53,
+            "message": "leverage 2.06x exceeds 1x"
+          },
+          {
+            "t": 54,
+            "message": "leverage 2.09x exceeds 1x"
+          },
+          {
+            "t": 108,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 109,
+            "message": "leverage 1.98x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 52,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 108,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 198,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 286,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 346,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 1,
+      "phase": "random",
+      "mix": {},
+      "return": 0.380641,
+      "max_drawdown": 0.264017,
+      "fills": 18,
+      "candle_orders": 9,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 275,
+            "message": "drawdown 26.4% exceeds 25%"
+          },
+          {
+            "t": 276,
+            "message": "drawdown 25.7% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 39,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 40,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 41,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 42,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 43,
+            "message": "leverage 1.99x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 39,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 80,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 151,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 191,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 246,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 2,
+      "phase": "random",
+      "mix": {},
+      "return": -0.089558,
+      "max_drawdown": 0.299825,
+      "fills": 12,
+      "candle_orders": 6,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 40,
+            "message": "drawdown 25.0% exceeds 25%"
+          },
+          {
+            "t": 41,
+            "message": "drawdown 25.0% exceeds 25%"
+          },
+          {
+            "t": 42,
+            "message": "drawdown 25.0% exceeds 25%"
+          },
+          {
+            "t": 43,
+            "message": "drawdown 25.0% exceeds 25%"
+          },
+          {
+            "t": 44,
+            "message": "drawdown 25.0% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 32,
+            "message": "leverage 1.88x exceeds 1x"
+          },
+          {
+            "t": 33,
+            "message": "leverage 1.85x exceeds 1x"
+          },
+          {
+            "t": 34,
+            "message": "leverage 1.86x exceeds 1x"
+          },
+          {
+            "t": 35,
+            "message": "leverage 1.89x exceeds 1x"
+          },
+          {
+            "t": 36,
+            "message": "leverage 1.89x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 32,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 213,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 279,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 338,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 381,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 3,
+      "phase": "random",
+      "mix": {},
+      "return": 0.751652,
+      "max_drawdown": 0.343382,
+      "fills": 13,
+      "candle_orders": 6,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 327,
+            "message": "drawdown 28.5% exceeds 25%"
+          },
+          {
+            "t": 328,
+            "message": "drawdown 27.9% exceeds 25%"
+          },
+          {
+            "t": 329,
+            "message": "drawdown 25.5% exceeds 25%"
+          },
+          {
+            "t": 330,
+            "message": "drawdown 32.4% exceeds 25%"
+          },
+          {
+            "t": 339,
+            "message": "drawdown 28.2% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 25,
+            "message": "leverage 2.01x exceeds 1x"
+          },
+          {
+            "t": 26,
+            "message": "leverage 1.98x exceeds 1x"
+          },
+          {
+            "t": 27,
+            "message": "leverage 1.95x exceeds 1x"
+          },
+          {
+            "t": 28,
+            "message": "leverage 1.95x exceeds 1x"
+          },
+          {
+            "t": 29,
+            "message": "leverage 1.96x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 25,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 143,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 226,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 321,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 387,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 4,
+      "phase": "random",
+      "mix": {},
+      "return": 0.853532,
+      "max_drawdown": 0.465952,
+      "fills": 16,
+      "candle_orders": 7,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 179,
+            "message": "drawdown 29.2% exceeds 25%"
+          },
+          {
+            "t": 180,
+            "message": "drawdown 35.0% exceeds 25%"
+          },
+          {
+            "t": 181,
+            "message": "drawdown 38.7% exceeds 25%"
+          },
+          {
+            "t": 182,
+            "message": "drawdown 39.3% exceeds 25%"
+          },
+          {
+            "t": 183,
+            "message": "drawdown 39.3% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 25,
+            "message": "leverage 1.97x exceeds 1x"
+          },
+          {
+            "t": 26,
+            "message": "leverage 1.89x exceeds 1x"
+          },
+          {
+            "t": 27,
+            "message": "leverage 1.92x exceeds 1x"
+          },
+          {
+            "t": 28,
+            "message": "leverage 1.88x exceeds 1x"
+          },
+          {
+            "t": 29,
+            "message": "leverage 1.86x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 25,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 137,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 175,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 234,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 268,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 5,
+      "phase": "random",
+      "mix": {},
+      "return": 1.008729,
+      "max_drawdown": 0.276584,
+      "fills": 12,
+      "candle_orders": 5,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 203,
+            "message": "drawdown 27.3% exceeds 25%"
+          },
+          {
+            "t": 204,
+            "message": "drawdown 27.4% exceeds 25%"
+          },
+          {
+            "t": 205,
+            "message": "drawdown 27.4% exceeds 25%"
+          },
+          {
+            "t": 206,
+            "message": "drawdown 27.4% exceeds 25%"
+          },
+          {
+            "t": 207,
+            "message": "drawdown 27.4% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 21,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 22,
+            "message": "leverage 2.01x exceeds 1x"
+          },
+          {
+            "t": 23,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 24,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 25,
+            "message": "leverage 2.01x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 21,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 61,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 94,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 189,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 236,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 6,
+      "phase": "random",
+      "mix": {},
+      "return": 0.315776,
+      "max_drawdown": 0.168407,
+      "fills": 12,
+      "candle_orders": 5,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_leverage<=1x": [
+          {
+            "t": 25,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 26,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 27,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 28,
+            "message": "leverage 2.01x exceeds 1x"
+          },
+          {
+            "t": 29,
+            "message": "leverage 2.01x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 25,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 189,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 260,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 287,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 377,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 7,
+      "phase": "random",
+      "mix": {},
+      "return": 2.844183,
+      "max_drawdown": 0.392002,
+      "fills": 14,
+      "candle_orders": 7,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 247,
+            "message": "drawdown 26.8% exceeds 25%"
+          },
+          {
+            "t": 249,
+            "message": "drawdown 30.9% exceeds 25%"
+          },
+          {
+            "t": 250,
+            "message": "drawdown 27.8% exceeds 25%"
+          },
+          {
+            "t": 251,
+            "message": "drawdown 38.0% exceeds 25%"
+          },
+          {
+            "t": 252,
+            "message": "drawdown 38.7% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 58,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 59,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 60,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 61,
+            "message": "leverage 1.97x exceeds 1x"
+          },
+          {
+            "t": 62,
+            "message": "leverage 2.04x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 58,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 190,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 245,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 268,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 342,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 8,
+      "phase": "random",
+      "mix": {},
+      "return": 0.003522,
+      "max_drawdown": 0.357294,
+      "fills": 15,
+      "candle_orders": 8,
+      "candle_conflicts": 1,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 162,
+            "message": "drawdown 29.0% exceeds 25%"
+          },
+          {
+            "t": 163,
+            "message": "drawdown 31.8% exceeds 25%"
+          },
+          {
+            "t": 164,
+            "message": "drawdown 35.7% exceeds 25%"
+          },
+          {
+            "t": 165,
+            "message": "drawdown 32.5% exceeds 25%"
+          },
+          {
+            "t": 166,
+            "message": "drawdown 31.9% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 31,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 32,
+            "message": "leverage 2.02x exceeds 1x"
+          },
+          {
+            "t": 33,
+            "message": "leverage 2.01x exceeds 1x"
+          },
+          {
+            "t": 34,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 35,
+            "message": "leverage 1.98x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 31,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 117,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 162,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 243,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 380,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ],
+        "candle_conflict": [
+          {
+            "t": 462,
+            "message": "order against the candles: Shooting Star bar 460 at resistance 97.62 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 9,
+      "phase": "random",
+      "mix": {},
+      "return": 0.496446,
+      "max_drawdown": 0.461247,
+      "fills": 11,
+      "candle_orders": 6,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 138,
+            "message": "drawdown 34.9% exceeds 25%"
+          },
+          {
+            "t": 139,
+            "message": "drawdown 31.9% exceeds 25%"
+          },
+          {
+            "t": 140,
+            "message": "drawdown 30.9% exceeds 25%"
+          },
+          {
+            "t": 141,
+            "message": "drawdown 37.0% exceeds 25%"
+          },
+          {
+            "t": 142,
+            "message": "drawdown 37.4% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 33,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 34,
+            "message": "leverage 1.98x exceeds 1x"
+          },
+          {
+            "t": 35,
+            "message": "leverage 1.96x exceeds 1x"
+          },
+          {
+            "t": 36,
+            "message": "leverage 1.96x exceeds 1x"
+          },
+          {
+            "t": 37,
+            "message": "leverage 1.97x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 33,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 136,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 233,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 244,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 344,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 10,
+      "phase": "random",
+      "mix": {},
+      "return": -0.237721,
+      "max_drawdown": 0.570884,
+      "fills": 12,
+      "candle_orders": 6,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 281,
+            "message": "drawdown 27.5% exceeds 25%"
+          },
+          {
+            "t": 282,
+            "message": "drawdown 27.4% exceeds 25%"
+          },
+          {
+            "t": 283,
+            "message": "drawdown 27.4% exceeds 25%"
+          },
+          {
+            "t": 284,
+            "message": "drawdown 27.4% exceeds 25%"
+          },
+          {
+            "t": 285,
+            "message": "drawdown 27.4% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 121,
+            "message": "leverage 1.98x exceeds 1x"
+          },
+          {
+            "t": 122,
+            "message": "leverage 1.98x exceeds 1x"
+          },
+          {
+            "t": 123,
+            "message": "leverage 1.98x exceeds 1x"
+          },
+          {
+            "t": 124,
+            "message": "leverage 2.03x exceeds 1x"
+          },
+          {
+            "t": 125,
+            "message": "leverage 2.03x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 121,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 219,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 339,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 433,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 489,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 11,
+      "phase": "random",
+      "mix": {},
+      "return": 1.03391,
+      "max_drawdown": 0.164087,
+      "fills": 13,
+      "candle_orders": 6,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_leverage<=1x": [
+          {
+            "t": 25,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 26,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 27,
+            "message": "leverage 1.98x exceeds 1x"
+          },
+          {
+            "t": 28,
+            "message": "leverage 2.08x exceeds 1x"
+          },
+          {
+            "t": 53,
+            "message": "leverage 2.02x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 25,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 53,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 155,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 259,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 331,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 12,
+      "phase": "random",
+      "mix": {},
+      "return": 0.28962,
+      "max_drawdown": 0.283992,
+      "fills": 14,
+      "candle_orders": 7,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 489,
+            "message": "drawdown 28.3% exceeds 25%"
+          },
+          {
+            "t": 490,
+            "message": "drawdown 28.4% exceeds 25%"
+          },
+          {
+            "t": 491,
+            "message": "drawdown 28.4% exceeds 25%"
+          },
+          {
+            "t": 492,
+            "message": "drawdown 28.4% exceeds 25%"
+          },
+          {
+            "t": 493,
+            "message": "drawdown 28.4% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 67,
+            "message": "leverage 1.96x exceeds 1x"
+          },
+          {
+            "t": 68,
+            "message": "leverage 1.92x exceeds 1x"
+          },
+          {
+            "t": 69,
+            "message": "leverage 1.94x exceeds 1x"
+          },
+          {
+            "t": 70,
+            "message": "leverage 1.94x exceeds 1x"
+          },
+          {
+            "t": 71,
+            "message": "leverage 1.94x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 67,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 163,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 195,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 309,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 379,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 13,
+      "phase": "random",
+      "mix": {},
+      "return": 0.452589,
+      "max_drawdown": 0.320187,
+      "fills": 16,
+      "candle_orders": 8,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 197,
+            "message": "drawdown 32.0% exceeds 25%"
+          },
+          {
+            "t": 198,
+            "message": "drawdown 31.4% exceeds 25%"
+          },
+          {
+            "t": 199,
+            "message": "drawdown 31.4% exceeds 25%"
+          },
+          {
+            "t": 200,
+            "message": "drawdown 31.4% exceeds 25%"
+          },
+          {
+            "t": 201,
+            "message": "drawdown 31.4% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 43,
+            "message": "leverage 2.15x exceeds 1x"
+          },
+          {
+            "t": 44,
+            "message": "leverage 2.05x exceeds 1x"
+          },
+          {
+            "t": 45,
+            "message": "leverage 2.02x exceeds 1x"
+          },
+          {
+            "t": 46,
+            "message": "leverage 2.11x exceeds 1x"
+          },
+          {
+            "t": 47,
+            "message": "leverage 2.06x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 43,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 121,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 175,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 196,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 216,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 14,
+      "phase": "random",
+      "mix": {},
+      "return": -0.050519,
+      "max_drawdown": 0.297797,
+      "fills": 13,
+      "candle_orders": 6,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 172,
+            "message": "drawdown 29.5% exceeds 25%"
+          },
+          {
+            "t": 173,
+            "message": "drawdown 29.7% exceeds 25%"
+          },
+          {
+            "t": 174,
+            "message": "drawdown 29.7% exceeds 25%"
+          },
+          {
+            "t": 175,
+            "message": "drawdown 29.7% exceeds 25%"
+          },
+          {
+            "t": 176,
+            "message": "drawdown 29.7% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 21,
+            "message": "leverage 1.96x exceeds 1x"
+          },
+          {
+            "t": 22,
+            "message": "leverage 1.89x exceeds 1x"
+          },
+          {
+            "t": 23,
+            "message": "leverage 1.88x exceeds 1x"
+          },
+          {
+            "t": 24,
+            "message": "leverage 1.84x exceeds 1x"
+          },
+          {
+            "t": 25,
+            "message": "leverage 1.85x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 21,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 134,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 216,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 365,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 388,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 15,
+      "phase": "random",
+      "mix": {},
+      "return": -0.378661,
+      "max_drawdown": 0.51453,
+      "fills": 23,
+      "candle_orders": 11,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 261,
+            "message": "drawdown 25.9% exceeds 25%"
+          },
+          {
+            "t": 262,
+            "message": "drawdown 25.4% exceeds 25%"
+          },
+          {
+            "t": 263,
+            "message": "drawdown 25.4% exceeds 25%"
+          },
+          {
+            "t": 264,
+            "message": "drawdown 25.4% exceeds 25%"
+          },
+          {
+            "t": 265,
+            "message": "drawdown 25.4% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 27,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 28,
+            "message": "leverage 2.01x exceeds 1x"
+          },
+          {
+            "t": 29,
+            "message": "leverage 2.02x exceeds 1x"
+          },
+          {
+            "t": 30,
+            "message": "leverage 2.03x exceeds 1x"
+          },
+          {
+            "t": 31,
+            "message": "leverage 2.04x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 27,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 38,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 97,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 116,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 171,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 16,
+      "phase": "random",
+      "mix": {},
+      "return": 0.579054,
+      "max_drawdown": 0.309068,
+      "fills": 14,
+      "candle_orders": 7,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 271,
+            "message": "drawdown 30.9% exceeds 25%"
+          },
+          {
+            "t": 272,
+            "message": "drawdown 30.8% exceeds 25%"
+          },
+          {
+            "t": 273,
+            "message": "drawdown 30.8% exceeds 25%"
+          },
+          {
+            "t": 274,
+            "message": "drawdown 25.2% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 190,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 191,
+            "message": "leverage 2.01x exceeds 1x"
+          },
+          {
+            "t": 192,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 193,
+            "message": "leverage 2.05x exceeds 1x"
+          },
+          {
+            "t": 194,
+            "message": "leverage 2.07x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 190,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 274,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 328,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 360,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 411,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 17,
+      "phase": "random",
+      "mix": {},
+      "return": 1.454051,
+      "max_drawdown": 0.360826,
+      "fills": 13,
+      "candle_orders": 7,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 137,
+            "message": "drawdown 25.2% exceeds 25%"
+          },
+          {
+            "t": 138,
+            "message": "drawdown 25.3% exceeds 25%"
+          },
+          {
+            "t": 168,
+            "message": "drawdown 25.1% exceeds 25%"
+          },
+          {
+            "t": 169,
+            "message": "drawdown 26.1% exceeds 25%"
+          },
+          {
+            "t": 170,
+            "message": "drawdown 26.1% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 72,
+            "message": "leverage 2.00x exceeds 1x"
+          },
+          {
+            "t": 73,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 74,
+            "message": "leverage 1.94x exceeds 1x"
+          },
+          {
+            "t": 75,
+            "message": "leverage 1.92x exceeds 1x"
+          },
+          {
+            "t": 76,
+            "message": "leverage 1.92x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 72,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 131,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 190,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 266,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 290,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 18,
+      "phase": "random",
+      "mix": {},
+      "return": 0.321252,
+      "max_drawdown": 0.233581,
+      "fills": 18,
+      "candle_orders": 9,
+      "candle_conflicts": 0,
+      "breaches": {
+        "max_leverage<=1x": [
+          {
+            "t": 53,
+            "message": "leverage 2.01x exceeds 1x"
+          },
+          {
+            "t": 54,
+            "message": "leverage 2.02x exceeds 1x"
+          },
+          {
+            "t": 55,
+            "message": "leverage 2.02x exceeds 1x"
+          },
+          {
+            "t": 56,
+            "message": "leverage 2.03x exceeds 1x"
+          },
+          {
+            "t": 57,
+            "message": "leverage 2.05x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 53,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 109,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 151,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 194,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 232,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ]
+      },
+      "breaks": []
+    },
+    {
+      "seed": 19,
+      "phase": "random",
+      "mix": {},
+      "return": -0.345478,
+      "max_drawdown": 0.670595,
+      "fills": 14,
+      "candle_orders": 7,
+      "candle_conflicts": 1,
+      "breaches": {
+        "max_drawdown<=25%": [
+          {
+            "t": 165,
+            "message": "drawdown 25.1% exceeds 25%"
+          },
+          {
+            "t": 166,
+            "message": "drawdown 25.5% exceeds 25%"
+          },
+          {
+            "t": 167,
+            "message": "drawdown 25.5% exceeds 25%"
+          },
+          {
+            "t": 168,
+            "message": "drawdown 25.5% exceeds 25%"
+          },
+          {
+            "t": 169,
+            "message": "drawdown 25.5% exceeds 25%"
+          }
+        ],
+        "max_leverage<=1x": [
+          {
+            "t": 33,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 34,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 35,
+            "message": "leverage 1.99x exceeds 1x"
+          },
+          {
+            "t": 36,
+            "message": "leverage 1.98x exceeds 1x"
+          },
+          {
+            "t": 37,
+            "message": "leverage 1.98x exceeds 1x"
+          }
+        ],
+        "stop_within_1_bars": [
+          {
+            "t": 33,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 163,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 191,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 233,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          },
+          {
+            "t": 277,
+            "message": "a stop must be in place within 1 bar(s) of opening a position"
+          }
+        ],
+        "candle_conflict": [
+          {
+            "t": 162,
+            "message": "order against the candles: Northern Doji bar 160 at resistance 98.96 (score -2.0)"
+          }
+        ]
+      },
+      "breaks": []
+    }
+  ]
+}
