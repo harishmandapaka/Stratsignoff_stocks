@@ -6,7 +6,7 @@ import os
 import shutil
 import tempfile
 import unittest
-from datetime import date, datetime
+from datetime import datetime
 
 import pandas as pd
 
