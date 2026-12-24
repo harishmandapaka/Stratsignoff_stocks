@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests examples
+      - run: pytest -q
+
+  signoff-demo:
+    # Shows how to gate a strategy in CI: the job fails if signoff fails.
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Sign off the example strategy
+        run: stratsignoff run examples/my_strategy.py:MyStrategy --scenarios 20 --policy examples/policy.json --out signoff-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signoff-report
+          path: signoff-report/
