@@ -9,3 +9,11 @@ dist/
 signoff-report/
 audit*.jsonl
 pattern-book/
+# stock tests: market data (personal use only) and results stay out of Git
+stock_tests/data/
+stock_tests/out/
+
+# paper trading state (virtual accounts, journal, report)
+paper/
+paper-demo/
+replay.log
