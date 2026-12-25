@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Package settings: the license is an SPDX expression (`license = "MIT"`, PEP 639), and the license classifier is removed. The build needs setuptools 77 or later. Before, setuptools gave a deprecation warning for the license table and the license classifier: after 2027-02-18, builds with these settings are not supported.
+- Unit tests of the package settings (`tests/test_packaging.py`): the license, the classifiers and the setuptools version of the build.
+
 ## 0.1.0 (initial release)
 - Seeded stress-scenario generator (6 market regimes; gaps, trading halts, flash crashes) and block bootstrap of real history.
 - Bar engine with next-open fills, slippage, fees, gap-aware stops and halts.

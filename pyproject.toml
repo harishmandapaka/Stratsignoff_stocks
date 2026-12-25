@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,14 +8,13 @@ version = "0.1.0"
 description = "Go-live sign-off for trading strategies and AI trading agents: stress scenarios, bar-by-bar risk rules, a market-condition checklist, P&L reconciliation, a look-ahead bias test, an MCP pre-trade risk guard, a covered-call planner and a candlestick pattern book (knowledge graph) with a pattern scanner."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "stratsignoff contributors" }]
 keywords = ["trading", "backtesting", "stress-testing", "risk-management", "reconciliation", "look-ahead-bias", "pre-trade-risk", "mcp", "ai-agents", "options", "covered-call", "support-resistance", "candlestick-patterns", "technical-analysis", "knowledge-graph"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
   "Intended Audience :: Financial and Insurance Industry",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Topic :: Office/Business :: Financial :: Investment",
   "Topic :: Software Development :: Testing",
