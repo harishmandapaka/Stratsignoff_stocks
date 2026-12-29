@@ -173,8 +173,9 @@ class CommandAndMcpTest(unittest.TestCase):
             p = os.path.join(d, "TEST.csv")
             prices().to_csv(p, index=False)
             env = {**os.environ, "PYTHONPATH": SRC}
-            run = lambda *a: subprocess.run([sys.executable, "-m", "stratsignoff", "call-check", "--prices", p, *a],
-                                            capture_output=True, text=True, env=env)
+            def run(*a):
+                return subprocess.run([sys.executable, "-m", "stratsignoff", "call-check", "--prices", p, *a],
+                                      capture_output=True, text=True, env=env)
             r = run("--strike", "90", "--expiration", "2026-12-31", "--order-out", os.path.join(d, "o.json"),
                     "--json", os.path.join(d, "c.json"))
             self.assertEqual(r.returncode, 2, r.stderr)
