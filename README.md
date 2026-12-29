@@ -2514,7 +2514,7 @@ The CI of this repository cannot run the private stock tests. To make sure that 
 The unit test `tests/test_stock_test_contract.py` checks the package against this list. When a pull request removes or renames an item of the list, the test fails, and the message names the item. Then `CI passed` is red, and the pull request cannot merge. To change such an item:
 
 1. Change the stock tests in the private repository.
-2. In the folder `stock_tests/`, run `python stock_tests/make_contract.py`. It writes `tests/stock_test_contract.json` again.
+2. In the root folder of this repository, run `python stock_tests/make_contract.py`. It writes `tests/stock_test_contract.json` again.
 3. Commit the new contract with your change, in one pull request.
 
 The contract holds names only, never market data.
