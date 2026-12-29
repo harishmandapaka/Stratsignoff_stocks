@@ -9,7 +9,7 @@
 
 A backtest shows the profit of a strategy on one price history. It does not show which market conditions you tested. It does not show if the strategy obeyed your risk rules on each bar, or if the accounting is correct.
 
-stratsignoff tests a trading strategy before you use it with actual money. It runs the strategy on many stress scenarios and examines your risk rules on each bar. Then it gives one verdict, PASS or FAIL, and an HTML report that shows the reasons. It also gives AI trading agents a pre-trade guard that uses the same risk policy. A covered-call planner chooses the call to sell for 7, 14 or 21 days. A pattern book of 108 candlestick patterns finds patterns in your prices and measures them. Paper trading runs your theories each trading day in virtual accounts without money, and a scorecard shows if they were correct.
+stratsignoff tests a trading strategy before you use it with actual money. It runs the strategy on many stress scenarios and examines your risk rules on each bar. Then it gives one verdict, PASS or FAIL, and an HTML report that shows the reasons. It also gives AI trading agents a pre-trade guard that uses the same risk policy. A covered-call planner chooses the call to sell for 7, 14 or 21 days. A pattern book of 108 candlestick patterns finds patterns in your prices and measures them. Paper trading runs your theories each trading day in virtual accounts without money, and a scorecard shows if they were correct. The call check tells you to hold or close a covered call that you sold. The SPY guide tells you when to buy and when to sell SPY and SPYX, with the evidence of their history.
 
 ```text
 $ stratsignoff demo
@@ -62,6 +62,7 @@ all_in_breakout          FAIL  conditions tested  93.3%  runs 20
    - [7.21 Test every feature on the prices of your stocks](#721-test-every-feature-on-the-prices-of-your-stocks)
    - [7.22 Test your theories with paper trading](#722-test-your-theories-with-paper-trading)
    - [7.23 Check a covered call that you sold: hold or close](#723-check-a-covered-call-that-you-sold-hold-or-close)
+   - [7.24 Know when to buy and when to sell SPY and SPYX](#724-know-when-to-buy-and-when-to-sell-spy-and-spyx)
 8. [Worked example: from FAIL to PASS](#8-worked-example-from-fail-to-pass)
 9. [Reference](#9-reference)
 10. [Troubleshooting](#10-troubleshooting)
@@ -97,6 +98,8 @@ Before a bank uses a trading model, a model risk team examines it. The team test
 | Candle check | Uses the pattern book in each stock decision: the guard, the MCP server, backtests, strategies and the covered-call planner | An order against the candles of the last 3 bars | [7.20](#720-use-the-candle-check-in-each-decision) |
 | Sign-off on stock history | Makes the stress scenarios from the daily history of your stock, with regime labels and stress events | A strategy that passes on synthetic prices, but not on the prices of your stock | [7.17](#717-use-actual-price-history) |
 | Paper trading | Virtual accounts without money. Your theories put orders each trading day, and a journal records their assessments and results | A theory that looks good in a backtest, but is not correct forward in time | [7.22](#722-test-your-theories-with-paper-trading) |
+| Call check | The chance to keep the shares of a covered call that you sold, from the option price, the history of the stock and a bounded view. Hold or close | A sold call that you hold too long, or close too soon | [7.23](#723-check-a-covered-call-that-you-sold-hold-or-close) |
+| SPY guide | Only for SPY and SPYX: when to buy and when to sell, from a trend rule, the regime and the timing, with the evidence of the history of the fund | A buy at the top of a move, or a long fall that you hold through | [7.24](#724-know-when-to-buy-and-when-to-sell-spy-and-spyx) |
 | Stock tests | Runs every feature on the prices and option quotes of real stocks, and checks each result. The tests are in a separate private repository | A defect that only real market data shows, for example an expiration on a market holiday | [7.21](#721-test-every-feature-on-the-prices-of-your-stocks) |
 
 **One policy, two uses.** You write your risk limits one time, in one policy file. stratsignoff uses this policy in two places:
@@ -104,7 +107,7 @@ Before a bank uses a trading model, a model risk team examines it. The team test
 - In a backtest, the policy becomes a set of risk rules. Refer to [7.12](#712-write-a-risk-policy).
 - In paper trading or live trading, the policy is the rule set of a pre-trade guard. Refer to [7.13](#713-examine-one-order-before-you-send-it), [7.14](#714-connect-the-guard-to-your-broker) and [7.15](#715-connect-an-ai-agent-with-mcp).
 
-stratsignoff does not connect to a broker. It reads only the files and data that you give it. Only the optional `--ticker` options of the covered-call planner and of the `candles` command connect to the internet, to get data from Yahoo Finance.
+stratsignoff does not connect to a broker. It reads only the files and data that you give it. Only the optional `--ticker` options of the `covered-call`, `call-check`, `spy-guide` and `candles` commands, and the Yahoo Finance feed of paper trading, connect to the internet, to get data from Yahoo Finance.
 
 ## 3. Terms
 
@@ -1279,7 +1282,7 @@ REJECT ['symbol_not_allowed']
 
 The `mcp` command starts a Model Context Protocol (MCP) server. The server uses JSON-RPC 2.0 on standard input and standard output (stdio). It uses only the Python standard library.
 
-The server has seven tools:
+The server has eight tools:
 
 | Tool | Input | Output |
 |---|---|---|
@@ -1290,6 +1293,7 @@ The server has seven tools:
 | `pattern_info` | `name` | One pattern of the pattern book, with its rules and links. |
 | `list_patterns` | Optional `family`, `direction`, `kind` and `feature` | The patterns of the pattern book. |
 | `covered_call_check` | `bars`, `strike` and `expiration`, and optional `symbol`, `as_of`, `bid`, `ask`, `premium`, `contracts`, `assignment_ok`, `headlines`, `earnings`, `ex_dividend`, `dividend` and `iv` | The chance to keep the shares, the edge of holding, the verdict and the buy-to-close order. Refer to [7.23](#723-check-a-covered-call-that-you-sold-hold-or-close). |
+| `spy_guide` | `bars` and `symbol` (`SPY` or `SPYX`), and optional `as_of`, `reference_bars` (the SPY bars for SPYX), `shares`, `entry_price`, `entry_date`, `stop`, `account`, `risk`, `horizon` and `headlines` | The trend rule, the regime, the timing, the entry and exit actions with their prices, what happened next on similar days, the chances, the test of the trend rule and the order. Refer to [7.24](#724-know-when-to-buy-and-when-to-sell-spy-and-spyx). |
 
 All tools are read-only. The pattern tools read no files: the agent sends the bars in the request. No tool can change the policy. The server reads the policy one time, when it starts. Because of this, an agent cannot change a limit through the server.
 
@@ -2476,7 +2480,7 @@ The stock tests are an acceptance test of stratsignoff. They run every command, 
 - A replay gives the same failures as the sign-off.
 - The `--ticker` options give the same result as the same data in files.
 
-The tests are in seven groups:
+The tests are in eight groups:
 
 | Group | Features |
 |---|---|
@@ -2487,6 +2491,7 @@ The tests are in seven groups:
 | `g5` | The pattern book |
 | `g6` | Paper trading: replays of the theories with result checks, and the `paper` commands |
 | `g7` | The call check of a sold covered call with all its options, its events and the test of its chances on past dates |
+| `g8` | The SPY guide on the whole history of SPY and SPYX: the rule table on many past dates, all options, the command, the order, the MCP tool, an independent test of the trend rule and the test of its chances on past dates |
 
 The stock tests are not in this repository. They are in a separate private repository. If you have access to it, clone it into the folder `stock_tests/` of this repository:
 
@@ -2954,6 +2959,204 @@ The chances agree with the results within approximately 5 points, except below 1
 
 > **CAUTION:** The chances are estimates, not promises. The tone of headlines comes from words in titles; it is a weak signal. The model uses European options; an early assignment before an ex-dividend date is possible. This is not investment advice.
 
+### 7.24 Know when to buy and when to sell SPY and SPYX
+
+The SPY guide is only for two funds that follow the S&P 500:
+
+| Symbol | Fund | Prices since |
+|---|---|---|
+| `SPY` | SPDR S&P 500 ETF Trust | 1993 |
+| `SPYX` | SPDR S&P 500 Fossil Fuel Reserves Free ETF: the S&P 500 without the companies that own fossil fuel reserves | 2015 |
+
+For one date, the guide answers three questions:
+
+1. You have no position. Do you buy now, buy on a pullback, buy half, or wait? At which price?
+2. You hold the fund. Do you hold, hold and watch, sell a part (trim), or sell? Which prices change the answer?
+3. What happened next in the history of the fund, on the days that were like this day?
+
+```bash
+stratsignoff spy-guide --ticker SPY
+stratsignoff spy-guide --ticker SPYX
+```
+
+`--ticker` reads the whole daily history of the fund and recent market headlines from Yahoo Finance. The history has the adjusted close, so the returns include the dividends. For SPYX, the guide also reads SPY. `--ticker` needs the package `yfinance` (`pip install yfinance`). You can also give your own files: refer to [Use your own data](#use-your-own-data-2).
+
+The guide does not accept other symbols. A different symbol gives an error.
+
+#### The rules
+
+The guide uses three rules that are well known for the S&P 500. It tests them on the history of the fund.
+
+| Rule | Definition |
+|---|---|
+| Trend rule | The rule goes IN after a close more than 1% above the 200-day average (`--band`). It goes OUT after a close more than 1% below the 200-day average. Between the two lines, the state does not change. Thus a price near the 200-day average does not cause many trades. |
+| Regime | `uptrend`: the rule is IN, and the 50-day average is at or above the 200-day average. `turning up`: IN, and the 50-day average is below. `turning down`: OUT, and the 50-day average is at or above. `downtrend`: OUT, and the 50-day average is below. |
+| Timing | `dip`: an RSI(2) of 10 or less. `extended`: an RSI(14) of 70 or more, or a close 3 ATR or more above the 50-day average. `normal`: all other days. |
+
+The entry action, if you have no position:
+
+| Action | When | What to do |
+|---|---|---|
+| `BUY` | Uptrend, timing `dip` or `normal`, and the close is at or above the 200-day average. | Buy. Pay at most the close + 0.25 ATR. |
+| `BUY ON PULLBACK` | Uptrend, timing `extended`. | Buy in the zone near the 20-day average. The guide gives the share of similar past days on which the price came down to the zone within 10 trading days. |
+| `BUY HALF` | The rule is IN, but the 50-day average is below the 200-day average, or the close is below the 200-day average. | Buy half now, and the other half later. |
+| `WAIT` | The rule is OUT. | Do not buy. Buy after a close above the 200-day average + 1%. |
+
+The exit action, if you hold the fund:
+
+| Action | When |
+|---|---|
+| `SELL` | A close is at or below your stop (`--stop`). Or the rule is OUT, and the close is below the 200-day average. |
+| `TRIM` | An RSI(14) of 75 or more, and a close 3.5 ATR or more above the 50-day average. Sell about 25%, and keep the rest. |
+| `HOLD, WATCH` | The rule is OUT, but the close is again above the 200-day average (inside the band). Or the rule is IN, and the close is below the 50-day average, or at or below the protective stop. The protective stop is 3 ATR below the highest close (`--trail-atr`), and not lower than the trend exit. |
+| `HOLD` | All other days. |
+
+#### The evidence
+
+Each guide gives the evidence of the history of the fund. It uses only the prices up to the date of the guide:
+
+- **What happened next**: the share of days with a higher close, and the median return, 5, 20 and 60 trading days later. The guide shows all days and the days with the same regime and timing. If fewer than 30 past days have the same regime and timing, it uses the days with the same regime, or all days.
+- **Chance of a higher close** in 20 trading days (`--horizon`): the share of the similar past days. A bounded view moves this chance by at most 0.10 standard deviations. The view has four parts, each from -1 to +1: the 3-month momentum (30%), the candle check of the pattern book (25%), a strong support or resistance level within 1 ATR (20%), and the tone of the headlines (25%).
+- **Chances to touch a level**: a close below the trend exit, a close above the re-entry line, a low at the protective stop, and a low in the buy zone. The guide measures the distance in ATR, and counts the similar past days on which the price went that far.
+- **Test of the trend rule**: the yearly return, the maximum drawdown, the time in the market and the trades of the trend rule, against buy and hold. Each trade costs 0.05% (`--cost`). Cash earns nothing (`--cash-rate`).
+
+For SPYX, the history is short. Thus the guide also uses the SPY history before the first SPYX price (2015-12-01). The chances pool the SPYX days and the SPY days by their number of days. The guide also shows the trend rule of SPY on the same date, and the correlation and the beta of SPYX against SPY. If SPY and SPYX are in a different state, the guide gives a warning.
+
+#### Example: SPY on 2026-12-28
+
+```bash
+stratsignoff spy-guide --ticker SPY --account 100000
+```
+
+Result (on 2026-12-28; the headlines are not shown):
+
+```text
+SPY guide on 2026-12-28: close 738.58
+SPDR S&P 500 ETF Trust | 8,532 days of prices from 1993-01-29 | returns with dividends (adjusted close)
+
+SPY on 2026-12-28: entry WAIT, exit HOLD, WATCH; 65% chance of a higher close in 20 trading days
+
+Trend and timing:
+  trend rule  OUT since 2026-11-19: the close is 0.2% above the 200-day average 737.40
+  regime      turning down (50-day average 737.95 at or above the 200-day average)
+  timing      normal: RSI(2) 72, RSI(14) 56, close +0.1 ATR from the 50-day average (ATR 11.42)
+  high        -5.2% from the highest close of 52 weeks 779.09
+
+If you have no position: WAIT
+  - the trend rule is OUT since 2026-11-19: buy again after a close above 744.77 (the 200-day average + 1%)
+  - the 50-day average is still at or above the 200-day average: the break can be short
+  - a close above 744.77 within 20 trading days: 88% of the similar past days
+
+If you hold it: HOLD, WATCH
+  - the trend rule is OUT since 2026-11-19, but the close is back above the 200-day average 737.40, inside the band: if you still hold, sell after a close below 737.40; the rule is IN again after a close above 744.77
+
+What happened next (SPY history from 1993-01-29; share of days up, median return; days of the 20-day results):
+                                              5 days         20 days         60 days
+  all days (8,313)                      59% up +0.4%    65% up +1.4%    71% up +3.6%
+  same regime and timing (351)          60% up +0.7%    65% up +1.9%    75% up +6.1%
+  worst 10% of the 20-day results: all days -4.5%, same -5.6%
+
+Chance of a higher close in 20 trading days:
+  history (regime and timing, 351 days)   65.2%
+  with the view (tilt +0.06)              65.5%
+
+View (each part from -1 to +1; + favours a higher price):
+  momentum  -0.16 x 0.30  3-month return -3.5% (-0.3 standard deviations)
+  candles   +0.00 x 0.25  candles neutral
+  levels    +0.00 x 0.20  strong support and strong resistance within 1 ATR
+  news      +0.42 x 0.25  12 headlines in 7 days: 5 positive, 0 negative
+
+Test of the trend rule on SPY (1993-11-11 to 2026-12-28, cost 0.05% a trade, cash earns 0.0% a year):
+                 yearly return  max drawdown  in market  trades  winning
+  trend rule              8.4%        -22.5%        74%      49      45%
+  buy and hold           10.7%        -55.2%       100%       1        -
+
+Notes:
+  - The results of the days overlap (each day starts a new window), so the days are not independent results.
+  - The trend rule protects against long falls (refer to the test of the trend rule); it is not a forecast of the next days.
+  - No size: the entry action is WAIT.
+
+Settings: band 1.0%, protective stop 3 ATR, horizon 20 days. A research tool, not investment advice. The chances are estimates, not promises.
+```
+
+How to read the result:
+
+- On 2026-11-19, a close went more than 1% below the 200-day average. Since then, the trend rule is OUT. Thus the entry action is `WAIT`: buy after a close above 744.77.
+- The close (738.58) is again above the 200-day average (737.40). Thus, if you still hold SPY, the exit action is `HOLD, WATCH`, not `SELL`. Sell after a close below 737.40.
+- On 88% of the similar past days, a close above the re-entry line came within 20 trading days.
+- Days like this day had a higher close 20 trading days later in 65% of cases. That is the same as all days. The trend rule does not forecast the next weeks. It protects against long falls: since 1993, its maximum drawdown was -22.5%, against -55.2% for buy and hold. Its yearly return was lower: 8.4% against 10.7%.
+
+For SPYX on the same date, the guide gives the same actions (`WAIT`, `HOLD, WATCH`), a chance of 67% from 343 past days (100 SPYX days and 243 SPY days before 2015-12-01), and the correlation 0.997 against SPY. SPYX trades about 110,000 shares a day. Thus the guide tells you to use limit orders.
+
+With `--account`, the guide gives the size of a new position for `BUY`, `BUY HALF` and `BUY ON PULLBACK`. The size loses at most 1% of the account (`--risk`) at the stop. The stop is 3 ATR below the buy price, but not lower than the trend exit. `--order-out` writes the order (the buy, or the sell of your shares for `SELL` and `TRIM`) for the pre-trade guard:
+
+```bash
+stratsignoff spy-guide --ticker SPY --account 100000 --order-out buy.json
+stratsignoff check-order --order buy.json --portfolio examples/portfolio.json
+```
+
+#### Use your own data
+
+```bash
+stratsignoff spy-guide --prices spy.csv
+stratsignoff spy-guide --prices spyx.csv --reference spy.csv --news news.json
+stratsignoff spy-guide --prices spy.csv --shares 100 --entry-price 650 --entry-date 2026-06-01 --stop 700
+```
+
+- `--prices`: daily prices with the columns `date`, `open`, `high`, `low`, `close`, and optional `adj_close` and `volume`. Without `adj_close`, the returns do not include the dividends. The guide needs at least 260 days. The longer the history, the better the evidence.
+- The symbol comes from `--symbol`, or from the file name (`spy.csv` or `spyx.csv`).
+- `--reference`: the SPY prices, for SPYX.
+- `--news`: headlines, as for the call check. A headline counts when its title has a market word, for example "S&P", "stocks" or "Wall Street" (`--names`).
+- `--shares`, `--entry-price`, `--entry-date` and `--stop` describe your position. The protective stop uses the highest close since `--entry-date` (default: the last 63 days).
+
+#### Use the SPY guide in Python
+
+```python
+from stratsignoff import spy_guide, fetch_spy_data
+
+prices, reference, headlines = fetch_spy_data("SPYX")     # needs yfinance; reference: the SPY prices
+g = spy_guide(prices, symbol="SPYX", reference=reference, headlines=headlines, account=100_000)
+print(g.entry_action, g.exit_action, round(g.prob_up, 3))
+print(g.buy_zone, g.exit_below, g.enter_above, g.protective_stop)
+print(g.report())
+order = g.order()            # the buy, or the sell of your shares, for check-order
+data = g.to_dict()           # all values, for JSON
+```
+
+AI agents can use the same guide with the MCP tool `spy_guide` ([7.15](#715-connect-an-ai-agent-with-mcp)).
+
+#### Options of the spy-guide command
+
+| Option | Default | Description |
+|---|---|---|
+| `--ticker` | none | `SPY` or `SPYX`: read the whole history and the headlines from Yahoo Finance. For SPYX, also SPY. |
+| `--prices`, `--symbol`, `--reference` | none | Your own data, the symbol (`SPY` or `SPYX`) and the SPY prices for SPYX. |
+| `--as-of` | last date of the prices | The date of the guide. Later prices are not used. |
+| `--shares`, `--entry-price`, `--entry-date`, `--stop` | none | Your position. A close at or below `--stop` gives `SELL`. |
+| `--account`, `--risk` | none, 0.01 | The size of a new position: at most this share of the account lost at the stop. |
+| `--horizon` | 20 | The trading days of the chances. |
+| `--band` | 0.01 | The band around the 200-day average. |
+| `--trail-atr` | 3.0 | The protective stop: ATRs below the highest close. |
+| `--cost`, `--cash-rate` | 0.0005, 0.0 | The cost of each trade, and the yearly interest on cash, in the test of the trend rule. |
+| `--news`, `--no-news`, `--names`, `--news-days` | headlines of Yahoo Finance, market words, 7 days | The headlines for the tone. |
+| `--no-candles` | off | Do not use the candle check in the view. |
+| `--json`, `--order-out` | none | Write the full guide, or the order, to a JSON file. |
+
+Exit code: 2 when the exit action is `SELL`, 0 for the other actions, and 1 for an error.
+
+#### How good is the guide?
+
+A walk-forward test used only the prices up to each date:
+
+| Fund | Dates | Average chance of a higher close in 20 days | Share of higher closes | Brier score (base rate) |
+|---|---|---|---|---|
+| SPY | 752 dates, 1997-01-17 to 2026-11-25 | 64.2% | 65.0% | 0.232 (0.227) |
+| SPYX | 433 dates, 2018-04-20 to 2026-11-25 | 72.3% | 67.9% | 0.235 (0.218) |
+
+The chance agrees with the results within 1 point for SPY and 4 points for SPYX. But it does not forecast the next 20 days better than the base rate (the share of all higher closes). The days with `WAIT` had a higher close less often (SPY: 60%, against 67% for `BUY`), and their worst results were worse. Thus the value of the guide is the trend rule: it keeps you out of most long falls. It costs some return in strong markets.
+
+> **CAUTION:** The guide gives estimates from the past. Past prices do not promise future prices. The trend rule sells after a fall, not before it, and it can sell and buy again near the line. A gap can go past a stop. The tone of headlines is a weak signal. This is not investment advice.
+
 ## 8. Worked example: from FAIL to PASS
 
 This example shows the full workflow with a new strategy. The strategy buys a dip in an up-trend. The first version has a defect. The sign-off finds the defect, the replay shows the bars, and a change of one line corrects the defect.
@@ -3109,6 +3312,7 @@ The verdict is PASS. The `stop_behaviour` conditions now have bars, and the test
 | `stratsignoff check-order --order FILE --portfolio FILE` | Examine one order. | `--policy`, `--prices`, `--as-of` |
 | `stratsignoff covered-call --prices FILE` | Choose a covered call for 7, 14 or 21 days. | Refer to [7.18](#options-of-the-covered-call-command). |
 | `stratsignoff call-check --strike K --expiration DATE` | Check a covered call that you sold: chance to keep the shares, hold or close. | Refer to [7.23](#options-of-the-call-check-command). |
+| `stratsignoff spy-guide --ticker SPY` | Only for SPY and SPYX: when to buy and when to sell, with the evidence of the history. | Refer to [7.24](#options-of-the-spy-guide-command). |
 | `stratsignoff candles COMMAND` | Use the pattern book. The commands are `check`, `scan`, `stats`, `info`, `list` and `export`. | Refer to [7.19](#options-of-the-candles-command) and [7.20](#720-use-the-candle-check-in-each-decision). |
 | `stratsignoff paper COMMAND` | Paper trading. The commands are `run`, `status`, `order`, `sell-call`, `close` and `cancel`. | Refer to [7.22](#722-test-your-theories-with-paper-trading). |
 | `stratsignoff mcp` | Start the MCP server. | `--policy` |
@@ -3125,6 +3329,7 @@ To show the options of a command, add `--help`, for example `stratsignoff run --
 | `check-order` | ALLOW | An error occurred. | REJECT, HALT or an incorrect command line |
 | `covered-call` | The plan has a best call. | An error occurred. | No call passes the filters, or an incorrect command line |
 | `call-check` | HOLD, HOLD, WATCH or HOLD, ASSIGNMENT OK | An error occurred. | CLOSE or TAKE PROFIT. Also an incorrect command line. |
+| `spy-guide` | The exit action is HOLD, HOLD, WATCH or TRIM. | An error occurred, or the symbol is not SPY or SPYX. | The exit action is SELL. Also an incorrect command line. |
 | `candles` | The command completed. For `candles check --action`: AGREE or NEUTRAL. | An error occurred, or no pattern has the name. | `candles check --action`: CONFLICT. Also an incorrect command line. |
 | `paper` | The command completed. For an order: FILLED, OPEN or PENDING. | An error occurred, or the account check found a problem. | For an order: REJECTED or CANCELED. Also an incorrect command line. |
 | `mcp` | The input stream closed. | An error occurred. | Incorrect command line |
@@ -3230,6 +3435,7 @@ The package `stratsignoff` exports these names:
 | `CandleRule`, `no_trade_against_candles`, `config_for_rules` | The candle rule of backtests, and the engine configuration for a list of rules. | [7.20](#use-the-candle-check-in-a-strategy-and-in-a-sign-off) |
 | `prices_until`, `fetch_yahoo_prices` | Daily prices up to a date, and daily prices from Yahoo Finance. | [7.19](#find-patterns-in-your-prices) |
 | `check_covered_call`, `CallCheck`, `RollIdea`, `headline_tone`, `fetch_yahoo_news` | Check a covered call that you sold: chance to keep the shares, hold or close, roll ideas, headline tone. | [7.23](#723-check-a-covered-call-that-you-sold-hold-or-close) |
+| `spy_guide`, `SpyGuide`, `fetch_spy_data` | Only for SPY and SPYX: the entry and exit guide with its evidence, and the data from Yahoo Finance. | [7.24](#724-know-when-to-buy-and-when-to-sell-spy-and-spyx) |
 | `PaperAccount`, `PaperConfig`, `Journal`, `CsvFeed`, `YahooFeed`, `run_cycle`, `replay`, `run_forever`, `parse_occ`, `occ_symbol` | Paper trading: virtual accounts, the configuration, the journal of assessments, the price feeds and the runs. | [7.22](#722-test-your-theories-with-paper-trading) |
 
 The module `stratsignoff.report` contains `write_all`, `write_html`, `write_junit` and `write_json`. The module `stratsignoff.examples` contains the built-in strategies `SmaCrossWithStop`, `LeakyMomentum` and `AllInBreakout`.
@@ -3288,6 +3494,7 @@ Read these limits before you use the results:
 - The covered-call planner uses the Black-Scholes model for European options. Stock options in the United States are American options. The values are approximate, mostly before an ex-dividend date.
 - The `Keep` chance comes from option prices. It is not a forecast. Support levels and resistance levels show where the price stopped before. They do not show where the price will stop.
 - The call check gives estimates. Below 10%, its chance of assignment was too low in the past test. The tone of headlines is a weak signal.
+- The SPY guide is only for SPY and SPYX. Its chances come from the history of the fund. In a walk-forward test they agreed with the results, but they did not forecast the next 20 days better than the base rate. The trend rule had smaller drawdowns than buy and hold in the past, with a lower yearly return. It sells after a fall, not before it.
 - The weights of the covered-call score are only a first estimate. Change them for your own risk preference.
 - Candlestick patterns do not predict prices. Many tests show a small edge or no edge. Books and tests often disagree about the signal of a pattern.
 - The rules of the pattern book are one version of each pattern. Other tools use different thresholds, so they can find different matches.
@@ -3321,6 +3528,7 @@ Stratsignoff_stocks/
 │   ├── mcp_server.py                 MCP server for AI agents (stdio)
 │   ├── covered_call.py               covered-call planner: trend, levels, option scores
 │   ├── call_check.py                 call check: chance to keep the shares, hold or close a sold call
+│   ├── spy_guide.py                  SPY guide: when to buy and when to sell SPY and SPYX, with evidence
 │   ├── market_calendar.py            US market holidays and trading days
 │   ├── candles.py                    pattern rules, pattern scan, pattern statistics
 │   ├── candle_book.py                pattern book (knowledge graph): queries, images, export
@@ -3369,6 +3577,7 @@ Stratsignoff_stocks/
 │   ├── test_guard.py                 pre-trade guard, GuardedBroker and MCP
 │   ├── test_covered_call.py          covered-call planner
 │   ├── test_call_check.py            call check: chances, verdicts, roll ideas, headlines, command, MCP
+│   ├── test_spy_guide.py             SPY guide: rules, actions, chances, SPYX with SPY, command, MCP
 │   ├── test_stock_test_contract.py   the package keeps what the private stock tests use
 │   ├── stock_test_contract.json      what the private stock tests use (names only)
 │   ├── test_candles.py               pattern book, pattern scan and pattern statistics
@@ -3403,6 +3612,7 @@ Stratsignoff_stocks/
 | MCP server for AI agents | `mcp_server.py` | `mcp` | [7.15](#715-connect-an-ai-agent-with-mcp) |
 | Covered-call planner | `covered_call.py`, `market_calendar.py` | `covered-call` | [7.18](#718-choose-a-covered-call-for-7-14-or-21-days) |
 | Call check of a sold call | `call_check.py` | `call-check` | [7.23](#723-check-a-covered-call-that-you-sold-hold-or-close) |
+| SPY guide (SPY and SPYX only) | `spy_guide.py` | `spy-guide` | [7.24](#724-know-when-to-buy-and-when-to-sell-spy-and-spyx) |
 | Candlestick pattern book | `candles.py`, `candle_book.py`, `data/candle_patterns.json` | `candles scan`, `stats`, `info`, `list`, `export` | [7.19](#719-find-candlestick-patterns) |
 | Candle check | `candle_check.py` | `candles check`, `check-order --prices` | [7.20](#720-use-the-candle-check-in-each-decision) |
 | Paper trading | `paper.py` | `paper run`, `status`, `order`, `sell-call`, `close`, `cancel` | [7.22](#722-test-your-theories-with-paper-trading) |
