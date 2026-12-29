@@ -23,6 +23,7 @@ This is a research tool, not investment advice.
 """
 from __future__ import annotations
 
+import html
 import json
 import math
 import re
@@ -85,14 +86,14 @@ def _headline_items(headlines) -> List[dict]:
     out = []
     for h in headlines:
         if isinstance(h, str):
-            out.append({"title": h, "time": None})
+            out.append({"title": html.unescape(h), "time": None})
         elif isinstance(h, dict):
             c = h.get("content") if isinstance(h.get("content"), dict) else h  # new yfinance news layout
             title = c.get("title") or h.get("title") or ""
             t = (c.get("pubDate") or c.get("time") or h.get("time") or h.get("providerPublishTime")
                  or h.get("published"))
             if title:
-                out.append({"title": str(title), "time": t})
+                out.append({"title": html.unescape(str(title)), "time": t})  # "S&amp;P" of a web page is "S&P"
     return out
 
 
