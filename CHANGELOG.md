@@ -3,6 +3,14 @@
 ## Unreleased
 - Package settings: the license is an SPDX expression (`license = "MIT"`, PEP 639), and the license classifier is removed. The build needs setuptools 77 or later. Before, setuptools gave a deprecation warning for the license table and the license classifier: after 2027-02-18, builds with these settings are not supported.
 - Unit tests of the package settings (`tests/test_packaging.py`): the license, the classifiers and the setuptools version of the build.
+- Call check (`stratsignoff call-check`, `check_covered_call`, MCP tool `covered_call_check`): for a covered call that you sold, on any stock, with your strike and expiration. It gives the chance that the price ends at or below the strike (keep the shares and the whole premium) from three sources: the implied volatility of the call, the past moves of the stock over the same number of trading days, and a bounded view (trend, momentum, candle check, a strong level between the price and the strike, tone of recent headlines; at most 0.25 standard deviations). It compares the cost to close now with the expected value of the call at expiration, and gives the verdict HOLD, HOLD, WATCH, TAKE PROFIT, CLOSE or HOLD, ASSIGNMENT OK, the close trigger price, roll ideas before the next earnings date, warnings for earnings and early assignment before an ex-dividend date, and the buy-to-close order for `check-order`. `--ticker` reads the prices, the quotes up to 35 days after your expiration, the events, the headlines and the company name from Yahoo Finance.
+- Unit tests of the call check (`tests/test_call_check.py`). A test on 756 past cases of six stocks: the chances agree with the results within approximately 5 points, except below 10%.
+
+### Corrections found by the stock tests of the call check
+- The close trigger is now shown as already passed when the price is at or above it. Before, the report gave it as a price to wait for.
+- Roll ideas now leave out expirations on or after the next earnings date. Before, the MSFT 460 call of 2026-12-31 got roll ideas of 2027-01-29, after the earnings of 2027-01-27.
+- A wide quote (more than 20% of its mid), for example of a call deep in the money, no longer sets the volatility: the check uses the at-the-money call of the same expiration. Before, the GOOGL 277.5 call of 2026-12-30 (10.90 bid, 14.50 ask) gave a volatility of 74% and a chance of assignment of 78%; now 29% and 98%.
+- The company name of a headline: "Arm Holdings plc American Depositary Shares" now gives "Arm". Before, it gave "Arm American", and no headline matched.
 
 ## 0.1.0 (initial release)
 - Seeded stress-scenario generator (6 market regimes; gaps, trading halts, flash crashes) and block bootstrap of real history.
