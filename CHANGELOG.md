@@ -8,11 +8,24 @@
 
 - Contract of the private stock tests (`tests/stock_test_contract.json`, `tests/test_stock_test_contract.py`): the CI fails when a change removes or renames a name, a keyword argument, a command option, an attribute of a result class, a JSON field or an output text that the private stock tests use. The private repository writes the contract with `stock_tests/make_contract.py`. Tests show that each check finds a break: a renamed option (`call-check --premium`), a renamed attribute (`CallCheck.prob_above`), a changed output text and a renamed argument (`pick_covered_call(tenors=...)`).
 
+- SPY guide (`stratsignoff spy-guide`, `spy_guide`, `SpyGuide`, `fetch_spy_data`, MCP tool `spy_guide`): only for SPY and SPYX. The trend rule (the 200-day average with a band of 1%), the regime (the 50-day against the 200-day average) and the timing (a dip is RSI(2) of 10 or less; extended is RSI(14) of 70 or more, or 3 ATR above the 50-day average) give the entry action (BUY, BUY ON PULLBACK, BUY HALF, WAIT) and the exit action (HOLD, HOLD, WATCH, TRIM, SELL), with their prices: the buy limit, the buy zone, the trend exit, the re-entry line, the protective stop and the trim line. The evidence uses only the prices up to the date: what happened 5, 20 and 60 trading days later on all days and on the days with the same regime and timing; the chance of a higher close with a bounded view (momentum, candle check, levels, headline tone; at most 0.10 standard deviations); the chances to touch each level; and a test of the trend rule against buy and hold (SPY since 1993: maximum drawdown -22.5% against -55.2%, yearly return 8.4% against 10.7%). For SPYX, the guide adds the SPY history before 2015-12-01, the state of SPY on the same date and the tracking. Optional: your position and stop, the size of a new position, and the order for `check-order`. `--ticker` reads the whole history with the adjusted close, and the headlines, from Yahoo Finance.
+- Unit tests of the SPY guide (`tests/test_spy_guide.py`). The private stock tests (group `g8`) run the guide on the whole history of SPY and SPYX (8,510 checks), with a walk-forward test of its chances: SPY 64.2% on average against 65.0% higher closes on 752 dates.
+- Headlines: HTML entities in a title ("S&amp;P") are read as text ("S&P"), for the call check and the SPY guide.
+
 ### Corrections found by the stock tests of the call check
 - The close trigger is now shown as already passed when the price is at or above it. Before, the report gave it as a price to wait for.
 - Roll ideas now leave out expirations on or after the next earnings date. Before, the MSFT 460 call of 2026-12-31 got roll ideas of 2027-01-29, after the earnings of 2027-01-27.
 - A wide quote (more than 20% of its mid), for example of a call deep in the money, no longer sets the volatility: the check uses the at-the-money call of the same expiration. Before, the GOOGL 277.5 call of 2026-12-30 (10.90 bid, 14.50 ask) gave a volatility of 74% and a chance of assignment of 78%; now 29% and 98%.
 - The company name of a headline: "Arm Holdings plc American Depositary Shares" now gives "Arm". Before, it gave "Arm American", and no headline matched.
+
+### Corrections found by the stock tests of the SPY guide
+- A holder of SPY on 2026-12-28 got SELL: the trend rule was OUT since 2026-11-19, but the close was again above the 200-day average, inside the band. Such days behaved like IN days (about 70% higher closes 20 days later). Now the exit action is HOLD, WATCH, and SELL comes after a close below the 200-day average.
+- On 2019-06-03 the guide said BUY, with the close below the 200-day average and near the trend exit (a close below it came within 20 days on 77% of similar days). Now it says BUY HALF.
+- Early in the SPYX history (for example 2016-12-12 and 2018-10-12), the chances to touch the trend exit and the re-entry line were empty: no SPYX day had the same regime and timing. Now they also use the SPY days before 2015-12-01.
+- The report showed the number of days of the 5-day results beside the 20-day chance (362 against 351 for SPY on 2026-12-28).
+- Your stop comes first: before, a close below your stop gave HOLD, WATCH when the trend rule was OUT and the close was above the 200-day average.
+- Orders had a decimal quantity (100.0); now an integer for whole shares.
+- Headlines with "S&amp;P" did not match the word "S&P".
 
 ## 0.1.0 (initial release)
 - Seeded stress-scenario generator (6 market regimes; gaps, trading halts, flash crashes) and block bootstrap of real history.

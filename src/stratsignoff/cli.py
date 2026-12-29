@@ -1,4 +1,5 @@
-"""Command line: stratsignoff demo | run | replay | check-order | covered-call | call-check | candles | paper | mcp"""
+"""Command line: stratsignoff demo | run | replay | check-order | covered-call | call-check | spy-guide | candles |
+paper | mcp"""
 from __future__ import annotations
 
 import argparse
@@ -155,6 +156,58 @@ def _call_check(a) -> int:
             json.dump(chk.order(), f, indent=2)
         print(f"buy-to-close order: {a.order_out}")
     return 2 if chk.verdict in ("CLOSE", "TAKE PROFIT") else 0
+
+
+def _spy_guide(a) -> int:
+    from .spy_guide import check_symbol, fetch_spy_data, spy_guide
+    try:
+        prices = reference = headlines = None
+        symbol = a.symbol
+        if a.ticker:
+            tick = check_symbol(a.ticker)
+            if symbol and check_symbol(symbol) != tick:
+                raise ValueError("--symbol and --ticker name different funds")
+            symbol = tick
+            prices, reference, headlines = fetch_spy_data(tick, news=not (a.no_news or a.news))
+        if a.prices:
+            prices = a.prices
+            if not symbol:
+                name = os.path.splitext(os.path.basename(a.prices))[0]
+                if name.upper() not in ("SPY", "SPYX"):
+                    raise ValueError(f"give --symbol SPY or --symbol SPYX (the file name {name!r} is not SPY or SPYX)")
+                symbol = name
+        if prices is None:
+            raise ValueError("give --prices FILE or --ticker SPY|SPYX")
+        symbol = check_symbol(symbol)
+        if a.reference:
+            reference = a.reference
+        if a.news and not a.no_news:
+            headlines = a.news
+        if a.no_news:
+            headlines = None
+        g = spy_guide(prices, symbol=symbol, as_of=a.as_of, reference=reference, shares=a.shares,
+                      entry_price=a.entry_price, entry_date=a.entry_date, stop=a.stop, account=a.account, risk=a.risk,
+                      horizon=a.horizon, band=a.band, trail_atr=a.trail_atr, cost=a.cost, cash_rate=a.cash_rate,
+                      headlines=headlines, names=a.names, news_days=a.news_days, candles=not a.no_candles)
+    except (ValueError, RuntimeError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(g.report())
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as f:
+            json.dump(g.to_dict(), f, indent=2)
+        print(f"guide: {a.json}")
+    if a.order_out:
+        order = g.order()
+        if order is None:
+            why = (f"the entry action is {g.entry_action}" if g.entry_action == "WAIT" or a.account
+                   else "give --account for the size of a buy")
+            print(f"order: none (no SELL or TRIM of your shares, and no buy: {why})")
+        else:
+            with open(a.order_out, "w", encoding="utf-8") as f:
+                json.dump(order, f, indent=2)
+            print(f"order: {a.order_out}")
+    return 2 if g.exit_action == "SELL" else 0
 
 
 def _paper(a) -> int:
@@ -425,6 +478,33 @@ def main(argv=None) -> int:
     p.add_argument("--json", help="write the full check to this JSON file")
     p.add_argument("--order-out", help="write the buy-to-close order as a JSON file for check-order")
     p.add_argument("--no-candles", action="store_true", help="do not use candlestick signals in the view")
+    p = sub.add_parser("spy-guide", help="when to buy and when to sell SPY or SPYX, with the evidence of their history")
+    p.add_argument("--ticker", help="SPY or SPYX: read the whole price history and the headlines from Yahoo Finance "
+                                    "(needs: pip install yfinance); SPYX also reads SPY as its reference")
+    p.add_argument("--prices", help="CSV of daily prices: date, open, high, low, close[, adj_close, volume]")
+    p.add_argument("--symbol", help="SPY or SPYX (default: --ticker, or the name of the price file)")
+    p.add_argument("--reference", help="CSV of the SPY prices: the reference of SPYX")
+    p.add_argument("--as-of", help="analysis date YYYY-MM-DD (default: the last date in the prices)")
+    p.add_argument("--shares", type=float, default=0, help="shares that you hold")
+    p.add_argument("--entry-price", type=float, help="the price that you paid for each share")
+    p.add_argument("--entry-date", help="the date of your buy YYYY-MM-DD: the protective stop uses the highest close "
+                                        "since then (default: the last 63 days)")
+    p.add_argument("--stop", type=float, help="your stop price: a close at or below it says SELL")
+    p.add_argument("--account", type=float, help="the value of your account, for the size of a new position")
+    p.add_argument("--risk", type=float, default=0.01, help="share of the account to lose at the stop (0.01 is 1%%)")
+    p.add_argument("--horizon", type=int, default=20, help="trading days for the chances")
+    p.add_argument("--band", type=float, default=0.01, help="band around the 200-day average (0.01 is 1%%)")
+    p.add_argument("--trail-atr", type=float, default=3.0, help="protective stop: ATRs below the highest close")
+    p.add_argument("--cost", type=float, default=0.0005, help="cost of each trade in the test of the trend rule, "
+                                                               "as a share of the price")
+    p.add_argument("--cash-rate", type=float, default=0.0, help="yearly interest on cash in the test, as a decimal")
+    p.add_argument("--news", help="headlines: a JSON file (list of title and time) or a text file (one per line)")
+    p.add_argument("--no-news", action="store_true", help="do not use headlines")
+    p.add_argument("--names", nargs="+", help="words that make a headline count (default: market words)")
+    p.add_argument("--news-days", type=int, default=7, help="days of headlines to use")
+    p.add_argument("--no-candles", action="store_true", help="do not use the candle check in the view")
+    p.add_argument("--json", help="write the full guide to this JSON file")
+    p.add_argument("--order-out", help="write the order of the guide (sell, trim or buy) as a JSON file for check-order")
     p = sub.add_parser("candles", help="find candlestick patterns and read the pattern book")
     csub = p.add_subparsers(dest="candles_cmd", required=True)
 
@@ -564,6 +644,8 @@ def main(argv=None) -> int:
         return _covered_call(a)
     if a.cmd == "call-check":
         return _call_check(a)
+    if a.cmd == "spy-guide":
+        return _spy_guide(a)
     if a.cmd == "candles":
         return _candles(a)
     if a.cmd == "paper":

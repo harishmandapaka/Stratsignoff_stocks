@@ -56,12 +56,28 @@
    "is_trading_day",
    "trading_day_on_or_before"
   ],
+  "stratsignoff.mcp_server": [
+   "Server"
+  ],
   "stratsignoff.paper": [
    "CsvFeed",
    "Journal",
    "PaperAccount",
    "PaperConfig",
    "replay"
+  ],
+  "stratsignoff.policy": [
+   "Policy"
+  ],
+  "stratsignoff.spy_guide": [
+   "DIP_RSI2",
+   "EXTENDED_ATR",
+   "EXTENDED_RSI14",
+   "TILT_SIGMA",
+   "TRIM_ATR",
+   "TRIM_RSI14",
+   "TRIM_SHARE",
+   "spy_guide"
   ]
  },
  "keywords": {
@@ -117,6 +133,9 @@
    "name",
    "when"
   ],
+  "Server": [
+   "policy"
+  ],
   "TimeLimit": [
    "bars",
    "done",
@@ -164,6 +183,7 @@
    "lookback",
    "market_weight",
    "names",
+   "news_days",
    "premium",
    "prices",
    "strike",
@@ -195,12 +215,14 @@
    "order"
   ],
   "pattern_signals": [
+   "as_of",
    "book",
    "patterns",
    "prices",
    "rules"
   ],
   "pattern_stats": [
+   "as_of",
    "horizon",
    "min_count",
    "patterns",
@@ -211,6 +233,7 @@
    "book"
   ],
   "pick_covered_call": [
+   "as_of",
    "candles",
    "chain",
    "dividend",
@@ -219,10 +242,12 @@
    "fee",
    "iv",
    "prices",
+   "shares",
    "symbol",
    "tenors"
   ],
   "prices_until": [
+   "as_of",
    "prices"
   ],
   "replay": [
@@ -235,6 +260,28 @@
    "patterns",
    "prices",
    "symbol"
+  ],
+  "spy_guide": [
+   "account",
+   "as_of",
+   "band",
+   "candles",
+   "cash_rate",
+   "cost",
+   "entry_date",
+   "entry_price",
+   "headlines",
+   "horizon",
+   "names",
+   "news_days",
+   "prices",
+   "reference",
+   "risk",
+   "shares",
+   "stop",
+   "symbol",
+   "trail_atr",
+   "view_weights"
   ]
  },
  "options": {
@@ -342,6 +389,11 @@
    "--scenarios",
    "--target",
    "--targeted-rounds"
+  ],
+  "spy-guide": [
+   "--prices",
+   "--symbol",
+   "--ticker"
   ]
  },
  "file_options": {
@@ -503,14 +555,58 @@
     "--ticker",
     "--watch-prob"
    ]
+  },
+  "g8_spy_guide.py": {
+   "commands": [
+    "check-order",
+    "spy-guide"
+   ],
+   "options": [
+    "--account",
+    "--as-of",
+    "--band",
+    "--cash-rate",
+    "--cost",
+    "--entry-date",
+    "--entry-price",
+    "--horizon",
+    "--json",
+    "--names",
+    "--news",
+    "--news-days",
+    "--no-candles",
+    "--no-news",
+    "--order",
+    "--order-out",
+    "--portfolio",
+    "--prices",
+    "--reference",
+    "--risk",
+    "--shares",
+    "--stop",
+    "--symbol",
+    "--ticker",
+    "--trail-atr"
+   ]
   }
  },
  "attributes": {
   "account_path": [
    "stratsignoff.paper.PaperConfig"
   ],
+  "adjusted": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
   "allowed": [
    "stratsignoff.guard.Decision"
+  ],
+  "as_of": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.candle_check.CandleCheck",
+   "stratsignoff.candles.CandleScan",
+   "stratsignoff.candles.PatternStats",
+   "stratsignoff.covered_call.StockView",
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "as_rules": [
    "stratsignoff.policy.Policy"
@@ -521,6 +617,13 @@
   ],
   "at_level": [
    "stratsignoff.candles.PatternMatch"
+  ],
+  "atr14": [
+   "stratsignoff.covered_call.StockView",
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "backtest": [
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "bar": [
    "stratsignoff.candle_check.CandleCheck",
@@ -535,7 +638,8 @@
    "stratsignoff.paper.CsvFeed",
    "stratsignoff.paper.YahooFeed",
    "stratsignoff.rules.TimeLimit",
-   "stratsignoff.rules._NewPositionTimeLimit"
+   "stratsignoff.rules._NewPositionTimeLimit",
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "base_rate": [
    "stratsignoff.candles.PatternStat"
@@ -551,6 +655,12 @@
    "stratsignoff.call_check.RollIdea",
    "stratsignoff.covered_call.CallCandidate"
   ],
+  "buy_limit": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "buy_zone": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
   "candle_check": [
    "stratsignoff.engine.EngineConfig",
    "stratsignoff.policy.Policy"
@@ -564,6 +674,7 @@
    "stratsignoff.candles.PatternMatch",
    "stratsignoff.covered_call.StockView",
    "stratsignoff.guard.Decision",
+   "stratsignoff.spy_guide.SpyGuide",
    "stratsignoff.strategy.Context"
   ],
   "captured_share": [
@@ -584,6 +695,12 @@
    "stratsignoff.rules.Rule",
    "stratsignoff.rules.TimeLimit",
    "stratsignoff.rules._NewPositionTimeLimit"
+  ],
+  "close": [
+   "stratsignoff.candle_check.CandleCheck",
+   "stratsignoff.candles.PatternMatch",
+   "stratsignoff.spy_guide.SpyGuide",
+   "stratsignoff.strategy.Context"
   ],
   "close_cost": [
    "stratsignoff.call_check.CallCheck"
@@ -608,6 +725,12 @@
    "stratsignoff.candles.PatternMatch",
    "stratsignoff.candles.PatternStat"
   ],
+  "enter_above": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "entry_action": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
   "equity": [
    "stratsignoff.engine.RunResult",
    "stratsignoff.paper.PaperAccount",
@@ -615,6 +738,15 @@
   ],
   "evidence": [
    "stratsignoff.candle_check.CandleCheck"
+  ],
+  "exit_action": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "exit_below": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "exit_reasons": [
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "expected_payoff": [
    "stratsignoff.call_check.CallCheck"
@@ -639,16 +771,27 @@
   ],
   "headline": [
    "stratsignoff.call_check.CallCheck",
-   "stratsignoff.candle_check.CandleCheck"
+   "stratsignoff.candle_check.CandleCheck",
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "high": [
+   "stratsignoff.candles.PatternMatch"
   ],
   "high_52w": [
-   "stratsignoff.covered_call.StockView"
+   "stratsignoff.covered_call.StockView",
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "highest_close": [
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "history": [
    "stratsignoff.candle_check.CandleTimeline",
    "stratsignoff.candle_check.Evidence",
    "stratsignoff.scenarios.HistoryScenarios",
    "stratsignoff.strategy.Context"
+  ],
+  "history_days": [
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "hit_rate": [
    "stratsignoff.candles.PatternStat"
@@ -660,6 +803,10 @@
   ],
   "hold_edge": [
    "stratsignoff.call_check.CallCheck"
+  ],
+  "horizon": [
+   "stratsignoff.candles.PatternStats",
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "hv20": [
    "stratsignoff.covered_call.StockView"
@@ -691,6 +838,9 @@
   "load": [
    "stratsignoff.paper.PaperAccount"
   ],
+  "low": [
+   "stratsignoff.candles.PatternMatch"
+  ],
   "low_52w": [
    "stratsignoff.covered_call.StockView"
   ],
@@ -720,17 +870,20 @@
    "stratsignoff.rules.Rule",
    "stratsignoff.rules.TimeLimit",
    "stratsignoff.rules._NewPositionTimeLimit",
+   "stratsignoff.spy_guide.SpyGuide",
    "stratsignoff.strategy.Strategy"
   ],
   "net_credit": [
    "stratsignoff.call_check.RollIdea"
   ],
   "news": [
-   "stratsignoff.call_check.CallCheck"
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "notes": [
    "stratsignoff.call_check.CallCheck",
-   "stratsignoff.covered_call.CoveredCallPlan"
+   "stratsignoff.covered_call.CoveredCallPlan",
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "ok": [
    "stratsignoff.lookahead.LookaheadResult",
@@ -739,13 +892,21 @@
   "on_bar": [
    "stratsignoff.strategy.Strategy"
   ],
+  "open": [
+   "stratsignoff.paper.PaperAccount"
+  ],
   "order": [
    "stratsignoff.call_check.CallCheck",
-   "stratsignoff.covered_call.CoveredCallPlan"
+   "stratsignoff.covered_call.CoveredCallPlan",
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "outcomes": [
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "params": [
    "stratsignoff.call_check.CallCheck",
-   "stratsignoff.covered_call.CoveredCallPlan"
+   "stratsignoff.covered_call.CoveredCallPlan",
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "path": [
    "stratsignoff.paper.Journal",
@@ -761,6 +922,7 @@
    "stratsignoff.signoff.SignoffResult"
   ],
   "position": [
+   "stratsignoff.spy_guide.SpyGuide",
    "stratsignoff.strategy.Context"
   ],
   "positions": [
@@ -779,8 +941,29 @@
   "prob_blend": [
    "stratsignoff.call_check.CallCheck"
   ],
+  "prob_exit": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
   "prob_keep": [
    "stratsignoff.call_check.CallCheck"
+  ],
+  "prob_reentry": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "prob_stop": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "prob_up": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "prob_up_history": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "prob_zone": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "protective_stop": [
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "quote_source": [
    "stratsignoff.call_check.CallCheck"
@@ -790,6 +973,13 @@
   ],
   "record_run": [
    "stratsignoff.checklist.Checklist"
+  ],
+  "reference": [
+   "stratsignoff.reconcile.Break",
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "regime": [
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "regime_counts": [
    "stratsignoff.scenarios.HistoryScenarios"
@@ -802,7 +992,8 @@
    "stratsignoff.candle_check.CandleCheck",
    "stratsignoff.candles.CandleScan",
    "stratsignoff.candles.PatternStats",
-   "stratsignoff.covered_call.CoveredCallPlan"
+   "stratsignoff.covered_call.CoveredCallPlan",
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "returns": [
    "stratsignoff.covered_call.StockView"
@@ -816,6 +1007,13 @@
   ],
   "rows": [
    "stratsignoff.candles.PatternStats"
+  ],
+  "rsi14": [
+   "stratsignoff.covered_call.StockView",
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "rsi2": [
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "run": [
    "stratsignoff.engine.Engine"
@@ -839,8 +1037,19 @@
    "stratsignoff.candles.CandleScan",
    "stratsignoff.covered_call.StockView"
   ],
+  "size": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
   "skip": [
    "stratsignoff.checklist.Combination"
+  ],
+  "sma200": [
+   "stratsignoff.covered_call.StockView",
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "sma50": [
+   "stratsignoff.covered_call.StockView",
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "snapshots": [
    "stratsignoff.engine.RunResult"
@@ -876,7 +1085,11 @@
    "stratsignoff.paper.PaperConfig"
   ],
   "tilt": [
-   "stratsignoff.call_check.CallCheck"
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
+  "timing": [
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "to_dict": [
    "stratsignoff.call_check.CallCheck",
@@ -893,7 +1106,8 @@
    "stratsignoff.covered_call.PriceLevel",
    "stratsignoff.covered_call.StockView",
    "stratsignoff.guard.Decision",
-   "stratsignoff.policy.Policy"
+   "stratsignoff.policy.Policy",
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "touches": [
    "stratsignoff.covered_call.PriceLevel"
@@ -905,11 +1119,17 @@
    "stratsignoff.candles._Bars",
    "stratsignoff.covered_call.StockView"
   ],
+  "trend_state": [
+   "stratsignoff.spy_guide.SpyGuide"
+  ],
   "trigger_price": [
    "stratsignoff.call_check.CallCheck"
   ],
   "trigger_text": [
    "stratsignoff.call_check.CallCheck"
+  ],
+  "trim_above": [
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "untested": [
    "stratsignoff.checklist.Checklist",
@@ -931,7 +1151,8 @@
   ],
   "warnings": [
    "stratsignoff.call_check.CallCheck",
-   "stratsignoff.guard.Decision"
+   "stratsignoff.guard.Decision",
+   "stratsignoff.spy_guide.SpyGuide"
   ],
   "z": [
    "stratsignoff.candles.PatternStat"
@@ -943,8 +1164,12 @@
   "Low",
   "Open",
   "Volume",
+  "account",
+  "adj_close",
+  "all",
   "all_in_breakout",
   "as_of",
+  "band",
   "base_up",
   "best",
   "best_by_tenor",
@@ -952,6 +1177,7 @@
   "bid",
   "breaches",
   "breaks",
+  "buy_hold",
   "candidates",
   "candle_check",
   "candle_verdict",
@@ -960,15 +1186,18 @@
   "close",
   "close_prob",
   "contracts",
+  "cost",
   "count",
   "data",
   "date",
+  "days",
   "decision",
   "direction",
   "dividend",
   "doji",
   "drawdown",
   "earnings",
+  "end",
   "equity",
   "error",
   "event",
@@ -981,16 +1210,20 @@
   "fill",
   "fills",
   "folder",
+  "gain",
   "halt",
   "halted",
   "high",
   "hits",
   "id",
+  "isError",
   "kind",
   "leaky_momentum",
   "lookahead",
   "low",
   "matches",
+  "max_drawdown",
+  "max_loss",
   "mid",
   "mix",
   "multiplier",
@@ -1011,29 +1244,42 @@
   "qty",
   "reason",
   "reasons",
+  "reference_bars",
   "regime",
   "rejected",
   "replay_args",
+  "result",
   "return",
+  "risk",
   "rows",
   "rule",
   "runs",
+  "same",
   "scenarios",
   "score",
   "seed",
   "settings",
+  "shares",
   "side",
   "sigma",
   "slippage_bps",
   "sma_cross_with_stop",
   "soft",
+  "start",
   "status",
   "stock",
+  "stop",
+  "stop_price",
   "strike",
+  "structuredContent",
   "symbol",
   "take_profit",
   "target",
+  "time_in_market",
   "title",
+  "total_return",
+  "trades",
+  "trail_atr",
   "trend",
   "underlying",
   "untested",
@@ -1046,6 +1292,7 @@
   "\"decision\"",
   "(soft)",
   "--prices",
+  "Adj Close",
   "Black-Scholes",
   "Candles ",
   "Earnings",
@@ -1053,6 +1300,8 @@
   "Headlines (",
   "IV jump",
   "OPEN",
+  "SPY on the same date",
+  "adj_close",
   "already at or above",
   "at least 100 shares",
   "breached",
@@ -1062,9 +1311,11 @@
   "ex-div",
   "links",
   "naked_short_call",
+  "only for SPY and SPYX",
   "pip install yfinance",
   "require_stop",
   "result",
-  "your quote"
+  "your quote",
+  "your stop"
  ]
 }

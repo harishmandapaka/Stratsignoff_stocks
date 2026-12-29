@@ -12,7 +12,8 @@ candle check uses the pattern book in each decision: the pre-trade guard, the MC
 server, backtests and strategies (``ctx.candles``) and the covered-call planner. Paper trading
 (``stratsignoff paper``) runs your theories each trading day in virtual accounts without money,
 and a scorecard shows if their assessments were correct. The call check (``stratsignoff call-check``) gives the
-chance to keep the shares of a covered call that you sold, and says hold or close.
+chance to keep the shares of a covered call that you sold, and says hold or close. The SPY guide
+(``stratsignoff spy-guide``) says when to buy and when to sell SPY or SPYX, with the evidence of their history.
 """
 from .scenarios import (ScenarioGenerator, REGIMES, EVENTS, block_bootstrap, load_ohlcv_csv, HistoryScenarios,
                         label_history)
@@ -36,6 +37,7 @@ from .candle_check import (ACTIONS, CandleCheck, CandleTimeline, Evidence, candl
 from .rules import CandleRule, no_trade_against_candles
 from .signoff import config_for_rules
 from .call_check import CallCheck, RollIdea, check_covered_call, headline_tone, fetch_yahoo_news
+from .spy_guide import SpyGuide, spy_guide, fetch_spy_data
 from .paper import (PaperAccount, PaperConfig, Journal, CsvFeed, YahooFeed, run_cycle, replay, run_forever,
                     parse_occ, occ_symbol)
 
@@ -59,5 +61,6 @@ __all__ = [
     "CandleRule", "no_trade_against_candles", "config_for_rules",
     "PaperAccount", "PaperConfig", "Journal", "CsvFeed", "YahooFeed", "run_cycle", "replay", "run_forever",
     "parse_occ", "occ_symbol", "CallCheck", "RollIdea", "check_covered_call", "headline_tone", "fetch_yahoo_news",
+    "SpyGuide", "spy_guide", "fetch_spy_data",
     "__version__",
 ]
