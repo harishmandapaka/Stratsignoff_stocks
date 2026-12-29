@@ -130,6 +130,24 @@ TOOLS = [
                                     "dividend": {"type": "number"}, "iv": {"type": "number"}},
                      "required": ["bars", "strike", "expiration"]},
      "annotations": {"readOnlyHint": True, "idempotentHint": True}},
+    {"name": "spy_guide",
+     "description": "Entry and exit guide for SPY or SPYX only. The trend rule (the 200-day average with a 1% band), "
+                    "the regime and the timing (a dip is RSI(2) of 10 or less; extended); the entry action BUY, BUY ON "
+                    "PULLBACK, BUY HALF or WAIT and the exit action HOLD, HOLD, WATCH, TRIM or SELL, with their price "
+                    "levels; what happened 5, 20 and 60 trading days later on similar past days; the chance of a "
+                    "higher close (with a bounded view: momentum, candles, levels, headline tone); and a test of the "
+                    "trend rule against buy and hold. Estimates, not promises.",
+     "inputSchema": {"type": "object",
+                     "properties": {"bars": _BARS_SCHEMA, "symbol": {"type": "string", "enum": ["SPY", "SPYX"]},
+                                    "as_of": {"type": "string", "description": "analysis date YYYY-MM-DD"},
+                                    "reference_bars": {**_BARS_SCHEMA, "description": "SPY bars, the reference of SPYX"},
+                                    "shares": {"type": "number"}, "entry_price": {"type": "number"},
+                                    "entry_date": {"type": "string"}, "stop": {"type": "number"},
+                                    "account": {"type": "number"}, "risk": {"type": "number"},
+                                    "horizon": {"type": "integer", "minimum": 1, "maximum": 250},
+                                    "headlines": {"type": "array", "items": {"type": "string"}}},
+                     "required": ["bars", "symbol"]},
+     "annotations": {"readOnlyHint": True, "idempotentHint": True}},
 ]
 
 
@@ -174,6 +192,11 @@ class Server:
                 out = _call_check_tool(args)
             except (KeyError, ValueError, TypeError) as exc:
                 return {"content": [{"type": "text", "text": f"error: {exc}"}], "isError": True}
+        elif name == "spy_guide":
+            try:
+                out = _spy_guide_tool(args)
+            except (KeyError, ValueError, TypeError) as exc:
+                return {"content": [{"type": "text", "text": f"error: {exc}"}], "isError": True}
         elif name in ("candle_check", "candle_patterns", "pattern_info", "list_patterns"):
             try:
                 out = _pattern_tool(name, args, self.guard.policy)
@@ -210,6 +233,18 @@ def _call_check_tool(args: dict) -> dict:
                              dividend=args.get("dividend") or 0.0, iv=args.get("iv"))
     return chk.to_dict()
 
+
+def _spy_guide_tool(args: dict) -> dict:
+    from .spy_guide import spy_guide
+    if "symbol" not in args:
+        raise ValueError("symbol is required: SPY or SPYX")
+    ref = args.get("reference_bars")
+    g = spy_guide(_bars_frame(args.get("bars")), symbol=str(args["symbol"]), as_of=args.get("as_of"),
+                  reference=_bars_frame(ref) if ref else None, shares=float(args.get("shares") or 0),
+                  entry_price=args.get("entry_price"), entry_date=args.get("entry_date"), stop=args.get("stop"),
+                  account=args.get("account"), risk=float(args.get("risk") or 0.01),
+                  horizon=int(args.get("horizon") or 20), headlines=args.get("headlines"))
+    return g.to_dict()
 
 def _pattern_tool(name: str, args: dict, policy: Policy) -> dict:
     from .candle_book import pattern_book
