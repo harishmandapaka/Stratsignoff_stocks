@@ -2476,7 +2476,7 @@ The stock tests are an acceptance test of stratsignoff. They run every command, 
 - A replay gives the same failures as the sign-off.
 - The `--ticker` options give the same result as the same data in files.
 
-The tests are in six groups:
+The tests are in seven groups:
 
 | Group | Features |
 |---|---|
@@ -2486,6 +2486,7 @@ The tests are in six groups:
 | `g4` | Sign-off, demo and replay on the history of each stock, the backtest engine and the checks |
 | `g5` | The pattern book |
 | `g6` | Paper trading: replays of the theories with result checks, and the `paper` commands |
+| `g7` | The call check of a sold covered call with all its options, its events and the test of its chances on past dates |
 
 The stock tests are not in this repository. They are in a separate private repository. If you have access to it, clone it into the folder `stock_tests/` of this repository:
 
@@ -2496,6 +2497,27 @@ git clone https://github.com/harishmandapaka/Stratsignoff_stock_tests.git stock_
 Then do the steps in `stock_tests/README.md`. The file `.gitignore` of this repository includes the folder `stock_tests/`. Thus Git does not add the private tests to this public repository.
 
 The run on 2026-12-23 had 164 feature runs and 2,730 checks for MSFT, AMD, GOOGL, AVGO, CRDO and ARM. That run found 5 defects. The [CHANGELOG](CHANGELOG.md) lists the corrections.
+
+#### The contract of the stock tests
+
+The CI of this repository cannot run the private stock tests. To make sure that a change of this repository does not break them, the file `tests/stock_test_contract.json` lists what the stock tests use from the package:
+
+| Part | Examples |
+|---|---|
+| Imported names | `check_covered_call`, `pick_covered_call`, `PaperAccount` |
+| Keyword arguments | `pick_covered_call(tenors=...)`, `check_covered_call(premium=...)` |
+| Command options | `call-check --premium`, `candles stats --horizon` |
+| Attributes of the results, each with its class | `CallCheck.prob_above` |
+| Fields of the JSON output | `best_by_tenor`, `decision` |
+| Texts of the output | `already at or above`, `at least 100 shares` |
+
+The unit test `tests/test_stock_test_contract.py` checks the package against this list. When a pull request removes or renames an item of the list, the test fails, and the message names the item. Then `CI passed` is red, and the pull request cannot merge. To change such an item:
+
+1. Change the stock tests in the private repository.
+2. In the folder `stock_tests/`, run `python stock_tests/make_contract.py`. It writes `tests/stock_test_contract.json` again.
+3. Commit the new contract with your change, in one pull request.
+
+The contract holds names only, never market data.
 
 > **CAUTION:** The data of the stock tests comes from Yahoo Finance. It is for personal use only. Do not put it in a public repository.
 
@@ -3347,6 +3369,8 @@ Stratsignoff_stocks/
 │   ├── test_guard.py                 pre-trade guard, GuardedBroker and MCP
 │   ├── test_covered_call.py          covered-call planner
 │   ├── test_call_check.py            call check: chances, verdicts, roll ideas, headlines, command, MCP
+│   ├── test_stock_test_contract.py   the package keeps what the private stock tests use
+│   ├── stock_test_contract.json      what the private stock tests use (names only)
 │   ├── test_candles.py               pattern book, pattern scan and pattern statistics
 │   ├── test_candle_check.py          candle check in the guard, the engine, MCP and the commands
 │   ├── test_history_and_calendar.py  market calendar, stock history, corrections of the stock tests

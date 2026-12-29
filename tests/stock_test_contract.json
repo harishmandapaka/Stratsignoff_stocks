@@ -1,0 +1,1070 @@
+{
+ "about": "What the private stock tests use from this package. Written by stock_tests/make_contract.py; checked by tests/test_stock_test_contract.py. Names only, no market data.",
+ "imports": {
+  "stratsignoff": [
+   "ACTIONS",
+   "CandleRules",
+   "Engine",
+   "EngineConfig",
+   "GuardedBroker",
+   "HistoryScenarios",
+   "Limit",
+   "Policy",
+   "PreTradeGuard",
+   "Prohibit",
+   "REGIMES",
+   "Reconciler",
+   "TimeLimit",
+   "analyze_stock",
+   "block_bootstrap",
+   "book_markdown",
+   "candle_check",
+   "cheat_sheet_svg",
+   "check_lookahead",
+   "config_for_rules",
+   "default_checklist",
+   "example_prices",
+   "find_levels",
+   "label_history",
+   "load_ohlcv_csv",
+   "load_prices",
+   "max_drawdown",
+   "max_leverage",
+   "no_trade_against_candles",
+   "order_direction",
+   "paper",
+   "pattern_book",
+   "pattern_signals",
+   "pattern_stats",
+   "pattern_svg",
+   "pick_covered_call",
+   "prices_until",
+   "scan_candles",
+   "stop_within"
+  ],
+  "stratsignoff.call_check": [
+   "TILT_SIGMA",
+   "check_covered_call",
+   "company_words"
+  ],
+  "stratsignoff.examples": [
+   "AllInBreakout",
+   "LeakyMomentum",
+   "SmaCrossWithStop"
+  ],
+  "stratsignoff.market_calendar": [
+   "is_trading_day",
+   "trading_day_on_or_before"
+  ],
+  "stratsignoff.paper": [
+   "CsvFeed",
+   "Journal",
+   "PaperAccount",
+   "PaperConfig",
+   "replay"
+  ]
+ },
+ "keywords": {
+  "CandleRules": [
+   "doji_body"
+  ],
+  "CsvFeed": [
+   "as_of",
+   "folder"
+  ],
+  "Engine": [
+   "data",
+   "strategy"
+  ],
+  "EngineConfig": [
+   "candle_check",
+   "cash",
+   "planted_error",
+   "slippage_bps"
+  ],
+  "GuardedBroker": [
+   "audit_path",
+   "bars",
+   "portfolio",
+   "submit"
+  ],
+  "HistoryScenarios": [
+   "symbol"
+  ],
+  "Limit": [
+   "detail",
+   "name",
+   "ok"
+  ],
+  "PaperConfig": [
+   "base"
+  ],
+  "Policy": [
+   "candle_check",
+   "max_drawdown_pct",
+   "max_gross_leverage",
+   "max_order_notional",
+   "max_position_notional",
+   "max_price_age_seconds",
+   "max_stop_distance_pct",
+   "require_stop"
+  ],
+  "PreTradeGuard": [
+   "policy"
+  ],
+  "Prohibit": [
+   "detail",
+   "name",
+   "when"
+  ],
+  "TimeLimit": [
+   "bars",
+   "done",
+   "name",
+   "start"
+  ],
+  "analyze_stock": [
+   "as_of",
+   "candles",
+   "prices",
+   "symbol"
+  ],
+  "block_bootstrap": [
+   "block",
+   "n_bars"
+  ],
+  "candle_check": [
+   "as_of",
+   "detail",
+   "levels",
+   "prices",
+   "symbol"
+  ],
+  "cheat_sheet_svg": [
+   "book",
+   "patterns",
+   "title"
+  ],
+  "check_covered_call": [
+   "as_of",
+   "ask",
+   "bid",
+   "candles",
+   "chain",
+   "close_prob",
+   "contracts",
+   "dividend",
+   "earnings",
+   "ex_dividend",
+   "expiration",
+   "fee",
+   "headlines",
+   "iv",
+   "keep_shares",
+   "lookback",
+   "market_weight",
+   "names",
+   "premium",
+   "prices",
+   "strike",
+   "symbol",
+   "take_profit",
+   "view_weights",
+   "watch_prob"
+  ],
+  "check_lookahead": [
+   "data",
+   "strategy"
+  ],
+  "company_words": [
+   "name"
+  ],
+  "example_prices": [
+   "book"
+  ],
+  "find_levels": [
+   "prices"
+  ],
+  "load_prices": [
+   "source"
+  ],
+  "no_trade_against_candles": [
+   "soft"
+  ],
+  "order_direction": [
+   "order"
+  ],
+  "pattern_signals": [
+   "book",
+   "patterns",
+   "prices",
+   "rules"
+  ],
+  "pattern_stats": [
+   "horizon",
+   "min_count",
+   "patterns",
+   "prices",
+   "symbol"
+  ],
+  "pattern_svg": [
+   "book"
+  ],
+  "pick_covered_call": [
+   "candles",
+   "chain",
+   "dividend",
+   "earnings",
+   "ex_dividend",
+   "fee",
+   "iv",
+   "prices",
+   "symbol",
+   "tenors"
+  ],
+  "prices_until": [
+   "prices"
+  ],
+  "replay": [
+   "log"
+  ],
+  "scan_candles": [
+   "as_of",
+   "last",
+   "levels",
+   "patterns",
+   "prices",
+   "symbol"
+  ]
+ },
+ "options": {
+  "call-check": [
+   "--expiration",
+   "--prices",
+   "--strike",
+   "--symbol",
+   "--ticker"
+  ],
+  "candles check": [
+   "--action",
+   "--as-of",
+   "--json",
+   "--min-score",
+   "--prices",
+   "--recent",
+   "--ticker"
+  ],
+  "candles export": [
+   "--out"
+  ],
+  "candles info": [
+   "--json"
+  ],
+  "candles list": [
+   "--family",
+   "--json"
+  ],
+  "candles scan": [
+   "--all",
+   "--json",
+   "--last",
+   "--no-levels",
+   "--pattern",
+   "--prices"
+  ],
+  "candles stats": [
+   "--as-of",
+   "--confirm",
+   "--horizon",
+   "--json",
+   "--min-count",
+   "--pattern",
+   "--prices",
+   "--top"
+  ],
+  "check-order": [
+   "--as-of",
+   "--order",
+   "--policy",
+   "--portfolio",
+   "--prices"
+  ],
+  "covered-call": [
+   "--json",
+   "--order-out",
+   "--prices",
+   "--symbol",
+   "--ticker"
+  ],
+  "demo": [
+   "--bars",
+   "--out",
+   "--prices",
+   "--scenarios"
+  ],
+  "paper cancel": [
+   "--config",
+   "--id"
+  ],
+  "paper close": [
+   "--config",
+   "--symbol"
+  ],
+  "paper order": [
+   "--config",
+   "--limit",
+   "--qty",
+   "--side",
+   "--stop",
+   "--symbol"
+  ],
+  "paper sell-call": [
+   "--config",
+   "--symbol"
+  ],
+  "paper status": [
+   "--account",
+   "--config"
+  ],
+  "replay": [
+   "--bars",
+   "--prices",
+   "--seed"
+  ],
+  "run": [
+   "--bars",
+   "--block",
+   "--exclude",
+   "--first-seed",
+   "--out",
+   "--policy",
+   "--prices",
+   "--scenarios",
+   "--target",
+   "--targeted-rounds"
+  ]
+ },
+ "file_options": {
+  "g1_options.py": {
+   "commands": [
+    "covered-call"
+   ],
+   "options": [
+    "--as-of",
+    "--chain",
+    "--cost-basis",
+    "--dividend",
+    "--earnings",
+    "--ex-dividend",
+    "--fee",
+    "--iv",
+    "--json",
+    "--max-delta",
+    "--min-open-interest",
+    "--no-candles",
+    "--order-out",
+    "--prices",
+    "--rate",
+    "--shares",
+    "--symbol",
+    "--tenors",
+    "--ticker",
+    "--top"
+   ]
+  },
+  "g2_candles.py": {
+   "commands": [
+    "candles",
+    "candles check",
+    "candles info",
+    "candles scan",
+    "candles stats"
+   ],
+   "options": [
+    "--action",
+    "--all",
+    "--as-of",
+    "--confirm",
+    "--horizon",
+    "--json",
+    "--last",
+    "--min-count",
+    "--min-score",
+    "--no-levels",
+    "--pattern",
+    "--prices",
+    "--recent",
+    "--symbol",
+    "--ticker",
+    "--top"
+   ]
+  },
+  "g3_guard.py": {
+   "commands": [
+    "check-order"
+   ],
+   "options": [
+    "--as-of",
+    "--order",
+    "--policy",
+    "--portfolio",
+    "--prices"
+   ]
+  },
+  "g4_signoff.py": {
+   "commands": [
+    "demo",
+    "replay",
+    "run"
+   ],
+   "options": [
+    "--bars",
+    "--block",
+    "--exclude",
+    "--first-seed",
+    "--mix",
+    "--out",
+    "--policy",
+    "--prices",
+    "--scenarios",
+    "--seed",
+    "--target",
+    "--targeted-rounds"
+   ]
+  },
+  "g5_book.py": {
+   "commands": [
+    "candles export",
+    "candles info",
+    "candles list"
+   ],
+   "options": [
+    "--direction",
+    "--family",
+    "--feature",
+    "--json",
+    "--kind",
+    "--out",
+    "--role"
+   ]
+  },
+  "g6_paper.py": {
+   "commands": [
+    "paper cancel",
+    "paper close",
+    "paper order",
+    "paper sell-call",
+    "paper status"
+   ],
+   "options": [
+    "--account",
+    "--config",
+    "--id",
+    "--limit",
+    "--qty",
+    "--side",
+    "--stop",
+    "--symbol"
+   ]
+  },
+  "g7_call_check.py": {
+   "commands": [
+    "call-check",
+    "check-order"
+   ],
+   "options": [
+    "--as-of",
+    "--ask",
+    "--assignment-ok",
+    "--bid",
+    "--chain",
+    "--close-prob",
+    "--contracts",
+    "--earnings",
+    "--expiration",
+    "--fee",
+    "--iv",
+    "--json",
+    "--market-weight",
+    "--names",
+    "--news",
+    "--news-days",
+    "--no-candles",
+    "--no-news",
+    "--order",
+    "--order-out",
+    "--portfolio",
+    "--premium",
+    "--prices",
+    "--rate",
+    "--strike",
+    "--symbol",
+    "--take-profit",
+    "--ticker",
+    "--watch-prob"
+   ]
+  }
+ },
+ "attributes": {
+  "account_path": [
+   "stratsignoff.paper.PaperConfig"
+  ],
+  "allowed": [
+   "stratsignoff.guard.Decision"
+  ],
+  "as_rules": [
+   "stratsignoff.policy.Policy"
+  ],
+  "ask": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.covered_call.CallCandidate"
+  ],
+  "at_level": [
+   "stratsignoff.candles.PatternMatch"
+  ],
+  "bar": [
+   "stratsignoff.candle_check.CandleCheck",
+   "stratsignoff.paper.CsvFeed",
+   "stratsignoff.paper.YahooFeed",
+   "stratsignoff.strategy.Context"
+  ],
+  "bars": [
+   "stratsignoff.candles.CandleScan",
+   "stratsignoff.candles.PatternStats",
+   "stratsignoff.covered_call.StockView",
+   "stratsignoff.paper.CsvFeed",
+   "stratsignoff.paper.YahooFeed",
+   "stratsignoff.rules.TimeLimit",
+   "stratsignoff.rules._NewPositionTimeLimit"
+  ],
+  "base_rate": [
+   "stratsignoff.candles.PatternStat"
+  ],
+  "base_up": [
+   "stratsignoff.candles.PatternStats"
+  ],
+  "bias": [
+   "stratsignoff.candle_check.CandleCheck"
+  ],
+  "bid": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.call_check.RollIdea",
+   "stratsignoff.covered_call.CallCandidate"
+  ],
+  "candle_check": [
+   "stratsignoff.engine.EngineConfig",
+   "stratsignoff.policy.Policy"
+  ],
+  "candle_check_at": [
+   "stratsignoff.engine.Engine"
+  ],
+  "candles": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.candle_book.Pattern",
+   "stratsignoff.candles.PatternMatch",
+   "stratsignoff.covered_call.StockView",
+   "stratsignoff.guard.Decision",
+   "stratsignoff.strategy.Context"
+  ],
+  "captured_share": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "cash": [
+   "stratsignoff.engine.Engine",
+   "stratsignoff.engine.EngineConfig",
+   "stratsignoff.paper.PaperAccount"
+  ],
+  "check": [
+   "stratsignoff.candle_check.CandleTimeline",
+   "stratsignoff.guard.PreTradeGuard",
+   "stratsignoff.reconcile.Reconciler",
+   "stratsignoff.rules.CandleRule",
+   "stratsignoff.rules.Limit",
+   "stratsignoff.rules.Prohibit",
+   "stratsignoff.rules.Rule",
+   "stratsignoff.rules.TimeLimit",
+   "stratsignoff.rules._NewPositionTimeLimit"
+  ],
+  "close_cost": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "confirmed": [
+   "stratsignoff.candles.PatternMatch"
+  ],
+  "count": [
+   "stratsignoff.candles.PatternStat"
+  ],
+  "date": [
+   "stratsignoff.candles.PatternMatch"
+  ],
+  "days_left": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "dimensions": [
+   "stratsignoff.checklist.Combination"
+  ],
+  "direction": [
+   "stratsignoff.candle_book.Pattern",
+   "stratsignoff.candles.PatternMatch",
+   "stratsignoff.candles.PatternStat"
+  ],
+  "equity": [
+   "stratsignoff.engine.RunResult",
+   "stratsignoff.paper.PaperAccount",
+   "stratsignoff.strategy.Context"
+  ],
+  "evidence": [
+   "stratsignoff.candle_check.CandleCheck"
+  ],
+  "expected_payoff": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "expiration": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.call_check.RollIdea",
+   "stratsignoff.covered_call.CallCandidate"
+  ],
+  "fills": [
+   "stratsignoff.engine.RunResult"
+  ],
+  "find": [
+   "stratsignoff.candle_book.PatternBook"
+  ],
+  "from_csv": [
+   "stratsignoff.scenarios.HistoryScenarios"
+  ],
+  "generate": [
+   "stratsignoff.scenarios.HistoryScenarios",
+   "stratsignoff.scenarios.ScenarioGenerator"
+  ],
+  "headline": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.candle_check.CandleCheck"
+  ],
+  "high_52w": [
+   "stratsignoff.covered_call.StockView"
+  ],
+  "history": [
+   "stratsignoff.candle_check.CandleTimeline",
+   "stratsignoff.candle_check.Evidence",
+   "stratsignoff.scenarios.HistoryScenarios",
+   "stratsignoff.strategy.Context"
+  ],
+  "hit_rate": [
+   "stratsignoff.candles.PatternStat"
+  ],
+  "hits": [
+   "stratsignoff.candles.PatternStat",
+   "stratsignoff.checklist.Combination",
+   "stratsignoff.checklist.Dimension"
+  ],
+  "hold_edge": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "hv20": [
+   "stratsignoff.covered_call.StockView"
+  ],
+  "id": [
+   "stratsignoff.candle_book.Pattern"
+  ],
+  "items": [
+   "stratsignoff.checklist.Checklist",
+   "stratsignoff.paper.Journal"
+  ],
+  "keep_shares": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "kind": [
+   "stratsignoff.candle_book.Pattern",
+   "stratsignoff.candles.PatternMatch",
+   "stratsignoff.covered_call.PriceLevel"
+  ],
+  "lead": [
+   "stratsignoff.candle_check.CandleCheck"
+  ],
+  "level": [
+   "stratsignoff.candles.PatternMatch"
+  ],
+  "levels": [
+   "stratsignoff.covered_call.StockView"
+  ],
+  "load": [
+   "stratsignoff.paper.PaperAccount"
+  ],
+  "low_52w": [
+   "stratsignoff.covered_call.StockView"
+  ],
+  "marks": [
+   "stratsignoff.paper.PaperAccount"
+  ],
+  "match": [
+   "stratsignoff.candle_check.Evidence"
+  ],
+  "matches": [
+   "stratsignoff.candles.CandleScan",
+   "stratsignoff.candles.PatternStat"
+  ],
+  "max_drawdown": [
+   "stratsignoff.signoff.RunRecord"
+  ],
+  "name": [
+   "stratsignoff.candle_book.Pattern",
+   "stratsignoff.candles.PatternMatch",
+   "stratsignoff.candles.PatternStat",
+   "stratsignoff.checklist.Combination",
+   "stratsignoff.checklist.Dimension",
+   "stratsignoff.paper.PaperAccount",
+   "stratsignoff.rules.CandleRule",
+   "stratsignoff.rules.Limit",
+   "stratsignoff.rules.Prohibit",
+   "stratsignoff.rules.Rule",
+   "stratsignoff.rules.TimeLimit",
+   "stratsignoff.rules._NewPositionTimeLimit",
+   "stratsignoff.strategy.Strategy"
+  ],
+  "net_credit": [
+   "stratsignoff.call_check.RollIdea"
+  ],
+  "news": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "notes": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.covered_call.CoveredCallPlan"
+  ],
+  "ok": [
+   "stratsignoff.lookahead.LookaheadResult",
+   "stratsignoff.rules.Limit"
+  ],
+  "on_bar": [
+   "stratsignoff.strategy.Strategy"
+  ],
+  "order": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.covered_call.CoveredCallPlan"
+  ],
+  "params": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.covered_call.CoveredCallPlan"
+  ],
+  "path": [
+   "stratsignoff.paper.Journal",
+   "stratsignoff.paper.PaperAccount",
+   "stratsignoff.scenarios.HistoryScenarios"
+  ],
+  "pattern": [
+   "stratsignoff.candles.PatternMatch",
+   "stratsignoff.candles.PatternStat"
+  ],
+  "percent_tested": [
+   "stratsignoff.checklist.Checklist",
+   "stratsignoff.signoff.SignoffResult"
+  ],
+  "position": [
+   "stratsignoff.strategy.Context"
+  ],
+  "positions": [
+   "stratsignoff.paper.PaperAccount"
+  ],
+  "price": [
+   "stratsignoff.covered_call.PriceLevel",
+   "stratsignoff.engine.Fill",
+   "stratsignoff.paper.CsvFeed",
+   "stratsignoff.paper.YahooFeed"
+  ],
+  "prob_above": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.call_check.RollIdea"
+  ],
+  "prob_blend": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "prob_keep": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "quote_source": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "ranked": [
+   "stratsignoff.candles.PatternStats"
+  ],
+  "record_run": [
+   "stratsignoff.checklist.Checklist"
+  ],
+  "regime_counts": [
+   "stratsignoff.scenarios.HistoryScenarios"
+  ],
+  "related": [
+   "stratsignoff.candle_book.PatternBook"
+  ],
+  "report": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.candle_check.CandleCheck",
+   "stratsignoff.candles.CandleScan",
+   "stratsignoff.candles.PatternStats",
+   "stratsignoff.covered_call.CoveredCallPlan"
+  ],
+  "returns": [
+   "stratsignoff.covered_call.StockView"
+  ],
+  "role": [
+   "stratsignoff.candle_book.Pattern",
+   "stratsignoff.candles.PatternMatch"
+  ],
+  "rolls": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "rows": [
+   "stratsignoff.candles.PatternStats"
+  ],
+  "run": [
+   "stratsignoff.engine.Engine"
+  ],
+  "save": [
+   "stratsignoff.paper.Journal",
+   "stratsignoff.paper.PaperAccount"
+  ],
+  "score": [
+   "stratsignoff.candle_check.CandleCheck",
+   "stratsignoff.covered_call.CallCandidate",
+   "stratsignoff.paper.Journal"
+  ],
+  "scorecard": [
+   "stratsignoff.paper.Journal"
+  ],
+  "select": [
+   "stratsignoff.candle_book.PatternBook"
+  ],
+  "signals": [
+   "stratsignoff.candles.CandleScan",
+   "stratsignoff.covered_call.StockView"
+  ],
+  "skip": [
+   "stratsignoff.checklist.Combination"
+  ],
+  "snapshots": [
+   "stratsignoff.engine.RunResult"
+  ],
+  "sources": [
+   "stratsignoff.covered_call.PriceLevel"
+  ],
+  "spot": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.covered_call.StockView"
+  ],
+  "status": [
+   "stratsignoff.candle_check.Evidence"
+  ],
+  "strike": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.call_check.RollIdea",
+   "stratsignoff.covered_call.CallCandidate"
+  ],
+  "submit": [
+   "stratsignoff.engine.Engine",
+   "stratsignoff.guard.GuardedBroker"
+  ],
+  "summary": [
+   "stratsignoff.candle_check.CandleCheck",
+   "stratsignoff.lookahead.LookaheadResult",
+   "stratsignoff.paper.PaperAccount"
+  ],
+  "target_delta": [
+   "stratsignoff.covered_call.StockView"
+  ],
+  "theories": [
+   "stratsignoff.paper.PaperConfig"
+  ],
+  "tilt": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "to_dict": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.call_check.RollIdea",
+   "stratsignoff.candle_book.Pattern",
+   "stratsignoff.candle_check.CandleCheck",
+   "stratsignoff.candle_check.Evidence",
+   "stratsignoff.candles.CandleScan",
+   "stratsignoff.candles.PatternMatch",
+   "stratsignoff.candles.PatternStat",
+   "stratsignoff.candles.PatternStats",
+   "stratsignoff.covered_call.CallCandidate",
+   "stratsignoff.covered_call.CoveredCallPlan",
+   "stratsignoff.covered_call.PriceLevel",
+   "stratsignoff.covered_call.StockView",
+   "stratsignoff.guard.Decision",
+   "stratsignoff.policy.Policy"
+  ],
+  "touches": [
+   "stratsignoff.covered_call.PriceLevel"
+  ],
+  "trend": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.candle_check.CandleCheck",
+   "stratsignoff.candles.CandleScan",
+   "stratsignoff.candles._Bars",
+   "stratsignoff.covered_call.StockView"
+  ],
+  "trigger_price": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "trigger_text": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "untested": [
+   "stratsignoff.checklist.Checklist",
+   "stratsignoff.signoff.SignoffResult"
+  ],
+  "verdict": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.candle_check.CandleCheck",
+   "stratsignoff.signoff.SignoffResult"
+  ],
+  "verify": [
+   "stratsignoff.paper.PaperAccount"
+  ],
+  "vol": [
+   "stratsignoff.call_check.CallCheck"
+  ],
+  "volume": [
+   "stratsignoff.covered_call.CallCandidate"
+  ],
+  "warnings": [
+   "stratsignoff.call_check.CallCheck",
+   "stratsignoff.guard.Decision"
+  ],
+  "z": [
+   "stratsignoff.candles.PatternStat"
+  ]
+ },
+ "fields": [
+  "Close",
+  "High",
+  "Low",
+  "Open",
+  "Volume",
+  "all_in_breakout",
+  "as_of",
+  "base_up",
+  "best",
+  "best_by_tenor",
+  "bias",
+  "bid",
+  "breaches",
+  "breaks",
+  "candidates",
+  "candle_check",
+  "candle_verdict",
+  "candles",
+  "check",
+  "close",
+  "close_prob",
+  "contracts",
+  "count",
+  "data",
+  "date",
+  "decision",
+  "direction",
+  "dividend",
+  "doji",
+  "drawdown",
+  "earnings",
+  "equity",
+  "error",
+  "event",
+  "events",
+  "evidence",
+  "ex_dividend",
+  "exclusions",
+  "expiration",
+  "feature",
+  "fill",
+  "fills",
+  "folder",
+  "halt",
+  "halted",
+  "high",
+  "hits",
+  "id",
+  "kind",
+  "leaky_momentum",
+  "lookahead",
+  "low",
+  "matches",
+  "mid",
+  "mix",
+  "multiplier",
+  "n_bars",
+  "name",
+  "nodes",
+  "ok",
+  "open",
+  "open_interest",
+  "option_type",
+  "orders",
+  "p_keep",
+  "pattern",
+  "percent_tested",
+  "phase",
+  "positions",
+  "price",
+  "qty",
+  "reason",
+  "reasons",
+  "regime",
+  "rejected",
+  "replay_args",
+  "return",
+  "rows",
+  "rule",
+  "runs",
+  "scenarios",
+  "score",
+  "seed",
+  "settings",
+  "side",
+  "sigma",
+  "slippage_bps",
+  "sma_cross_with_stop",
+  "soft",
+  "status",
+  "stock",
+  "strike",
+  "symbol",
+  "take_profit",
+  "target",
+  "title",
+  "trend",
+  "underlying",
+  "untested",
+  "verdict",
+  "verdicts",
+  "view",
+  "watch_prob"
+ ],
+ "texts": [
+  "\"decision\"",
+  "(soft)",
+  "--prices",
+  "Black-Scholes",
+  "Candles ",
+  "Earnings",
+  "Earnings Date",
+  "Headlines (",
+  "IV jump",
+  "OPEN",
+  "already at or above",
+  "at least 100 shares",
+  "breached",
+  "early assignment",
+  "earnings",
+  "error:",
+  "ex-div",
+  "links",
+  "naked_short_call",
+  "pip install yfinance",
+  "require_stop",
+  "result",
+  "your quote"
+ ]
+}
