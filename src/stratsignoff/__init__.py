@@ -11,7 +11,8 @@ a pattern scanner and a statistics test of each pattern on your own prices. The
 candle check uses the pattern book in each decision: the pre-trade guard, the MCP
 server, backtests and strategies (``ctx.candles``) and the covered-call planner. Paper trading
 (``stratsignoff paper``) runs your theories each trading day in virtual accounts without money,
-and a scorecard shows if their assessments were correct.
+and a scorecard shows if their assessments were correct. The call check (``stratsignoff call-check``) gives the
+chance to keep the shares of a covered call that you sold, and says hold or close.
 """
 from .scenarios import (ScenarioGenerator, REGIMES, EVENTS, block_bootstrap, load_ohlcv_csv, HistoryScenarios,
                         label_history)
@@ -34,6 +35,7 @@ from .candle_check import (ACTIONS, CandleCheck, CandleTimeline, Evidence, candl
                            order_direction)
 from .rules import CandleRule, no_trade_against_candles
 from .signoff import config_for_rules
+from .call_check import CallCheck, RollIdea, check_covered_call, headline_tone, fetch_yahoo_news
 from .paper import (PaperAccount, PaperConfig, Journal, CsvFeed, YahooFeed, run_cycle, replay, run_forever,
                     parse_occ, occ_symbol)
 
@@ -56,5 +58,6 @@ __all__ = [
     "ACTIONS", "CandleCheck", "CandleTimeline", "Evidence", "candle_check", "action_direction", "order_direction",
     "CandleRule", "no_trade_against_candles", "config_for_rules",
     "PaperAccount", "PaperConfig", "Journal", "CsvFeed", "YahooFeed", "run_cycle", "replay", "run_forever",
-    "parse_occ", "occ_symbol", "__version__",
+    "parse_occ", "occ_symbol", "CallCheck", "RollIdea", "check_covered_call", "headline_tone", "fetch_yahoo_news",
+    "__version__",
 ]

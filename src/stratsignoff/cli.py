@@ -1,4 +1,4 @@
-"""Command line: stratsignoff demo | run | replay | check-order | covered-call | candles | paper | mcp"""
+"""Command line: stratsignoff demo | run | replay | check-order | covered-call | call-check | candles | paper | mcp"""
 from __future__ import annotations
 
 import argparse
@@ -101,6 +101,60 @@ def _covered_call(a) -> int:
             json.dump(plan.order(), f, indent=2)
         print(f"order: {a.order_out}")
     return 0 if plan.best is not None else 2
+
+
+def _call_check(a) -> int:
+    from .call_check import check_covered_call, fetch_yahoo_news, yahoo_company_words
+    from .covered_call import fetch_yahoo, load_option_chain, load_prices
+    prices = chain = None
+    events: dict = {}
+    headlines = None
+    symbol = a.symbol
+    try:
+        if a.ticker:
+            from datetime import date as _date
+            exp_d = _date.fromisoformat(a.expiration)
+            # quotes up to 35 days after your expiration (for the roll ideas), whatever the expiration
+            days_out = (exp_d - _date.today()).days + 35
+            prices, chain, events = fetch_yahoo(a.ticker, max_days=max(60, days_out))
+            symbol = symbol or a.ticker.upper()
+            if not a.news and not a.no_news:
+                headlines = fetch_yahoo_news(a.ticker)
+            if not a.names:
+                a.names = [symbol] + yahoo_company_words(a.ticker)
+        if a.prices:
+            prices = load_prices(a.prices)
+            symbol = symbol or os.path.splitext(os.path.basename(a.prices))[0].upper()
+        if a.chain:
+            chain = load_option_chain(a.chain)
+        if a.news and not a.no_news:
+            headlines = a.news
+        if prices is None:
+            raise ValueError("give --prices FILE or --ticker SYMBOL")
+        if (a.bid is None) != (a.ask is None):
+            raise ValueError("give both --bid and --ask, or neither")
+        names = a.names or ([symbol] if symbol else [])
+        chk = check_covered_call(
+            prices, strike=a.strike, expiration=a.expiration, symbol=symbol or "", as_of=a.as_of, chain=chain,
+            bid=a.bid, ask=a.ask, premium=a.premium, contracts=a.contracts, keep_shares=not a.assignment_ok,
+            earnings=a.earnings or events.get("earnings"), ex_dividend=a.ex_dividend or events.get("ex_dividend"),
+            dividend=a.dividend if a.dividend is not None else events.get("dividend", 0.0), rate=a.rate, iv=a.iv,
+            headlines=headlines, names=names, news_days=a.news_days, close_prob=a.close_prob,
+            watch_prob=a.watch_prob, take_profit=a.take_profit, fee=a.fee, candles=not a.no_candles,
+            market_weight=a.market_weight)
+    except (ValueError, RuntimeError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(chk.report())
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as f:
+            json.dump(chk.to_dict(), f, indent=2)
+        print(f"check: {a.json}")
+    if a.order_out:
+        with open(a.order_out, "w", encoding="utf-8") as f:
+            json.dump(chk.order(), f, indent=2)
+        print(f"buy-to-close order: {a.order_out}")
+    return 2 if chk.verdict in ("CLOSE", "TAKE PROFIT") else 0
 
 
 def _paper(a) -> int:
@@ -341,6 +395,36 @@ def main(argv=None) -> int:
     p.add_argument("--json", help="write the full plan to this JSON file")
     p.add_argument("--order-out", help="write the best call as an order JSON file for check-order")
     p.add_argument("--no-candles", action="store_true", help="do not use candlestick signals for the target delta")
+    p = sub.add_parser("call-check", help="hold or close a covered call that you sold: chance to keep the shares")
+    p.add_argument("--strike", type=float, required=True, help="strike of the call that you sold")
+    p.add_argument("--expiration", required=True, help="expiration of the call YYYY-MM-DD")
+    p.add_argument("--prices", help="CSV of daily prices: date, open, high, low, close[, volume]")
+    p.add_argument("--chain", help="CSV of option quotes (the call and the later calls for roll ideas)")
+    p.add_argument("--ticker", help="read prices, quotes, events and headlines from Yahoo Finance (needs: pip install yfinance)")
+    p.add_argument("--symbol", help="stock symbol for the report and the order")
+    p.add_argument("--as-of", help="analysis date YYYY-MM-DD (default: the last date in the prices)")
+    p.add_argument("--bid", type=float, help="bid of your call now (with --ask; else the chain)")
+    p.add_argument("--ask", type=float, help="ask of your call now (with --bid; else the chain)")
+    p.add_argument("--premium", type=float, help="premium that you received for each share when you sold the call")
+    p.add_argument("--contracts", type=int, default=1, help="contracts that you sold")
+    p.add_argument("--assignment-ok", action="store_true", help="you accept to sell the shares at the strike")
+    p.add_argument("--news", help="headlines: a JSON file (list of title and time) or a text file (one per line)")
+    p.add_argument("--no-news", action="store_true", help="do not use headlines")
+    p.add_argument("--names", nargs="+", help="words that name the stock in a headline (default: the symbol)")
+    p.add_argument("--news-days", type=int, default=7, help="days of headlines to use")
+    p.add_argument("--earnings", help="next earnings date YYYY-MM-DD")
+    p.add_argument("--ex-dividend", help="next ex-dividend date YYYY-MM-DD")
+    p.add_argument("--dividend", type=float, help="dividend for each share")
+    p.add_argument("--rate", type=float, default=0.04, help="risk-free rate as a decimal")
+    p.add_argument("--iv", type=float, help="volatility to use when the quote gives none, for example 0.30")
+    p.add_argument("--fee", type=float, default=0.65, help="commission for each contract")
+    p.add_argument("--close-prob", type=float, default=0.50, help="chance of assignment that says CLOSE")
+    p.add_argument("--watch-prob", type=float, default=0.35, help="chance of assignment that says HOLD, WATCH")
+    p.add_argument("--take-profit", type=float, default=0.80, help="share of the premium that says TAKE PROFIT")
+    p.add_argument("--market-weight", type=float, default=0.6, help="weight of the market chance in the blend (0 to 1)")
+    p.add_argument("--json", help="write the full check to this JSON file")
+    p.add_argument("--order-out", help="write the buy-to-close order as a JSON file for check-order")
+    p.add_argument("--no-candles", action="store_true", help="do not use candlestick signals in the view")
     p = sub.add_parser("candles", help="find candlestick patterns and read the pattern book")
     csub = p.add_subparsers(dest="candles_cmd", required=True)
 
@@ -478,6 +562,8 @@ def main(argv=None) -> int:
         return 0 if d.allowed else 2
     if a.cmd == "covered-call":
         return _covered_call(a)
+    if a.cmd == "call-check":
+        return _call_check(a)
     if a.cmd == "candles":
         return _candles(a)
     if a.cmd == "paper":

@@ -110,6 +110,26 @@ TOOLS = [
                                              "enum": ["reversal", "continuation", "breakout", "momentum", "indecision"]},
                                     "feature": {"type": "string"}}},
      "annotations": {"readOnlyHint": True, "idempotentHint": True}},
+    {"name": "covered_call_check",
+     "description": "Check a covered call that was already sold: the chance that the stock ends at or below the strike "
+                    "(keep the shares and the whole premium) from the option price, the history of the stock and a "
+                    "bounded view (trend, momentum, candles, levels, headline tone); the expected value of holding "
+                    "against buying the call back now; and the verdict HOLD, HOLD, WATCH, TAKE PROFIT, CLOSE or "
+                    "HOLD, ASSIGNMENT OK. Estimates, not promises.",
+     "inputSchema": {"type": "object",
+                     "properties": {"bars": _BARS_SCHEMA, "symbol": {"type": "string"},
+                                    "strike": {"type": "number"}, "expiration": {"type": "string", "description": "YYYY-MM-DD"},
+                                    "as_of": {"type": "string",
+                                              "description": "analysis date YYYY-MM-DD (needed when the bars have no date)"},
+                                    "bid": {"type": "number"}, "ask": {"type": "number"},
+                                    "premium": {"type": "number", "description": "premium received for each share"},
+                                    "contracts": {"type": "integer", "minimum": 1},
+                                    "assignment_ok": {"type": "boolean"},
+                                    "headlines": {"type": "array", "items": {"type": "string"}},
+                                    "earnings": {"type": "string"}, "ex_dividend": {"type": "string"},
+                                    "dividend": {"type": "number"}, "iv": {"type": "number"}},
+                     "required": ["bars", "strike", "expiration"]},
+     "annotations": {"readOnlyHint": True, "idempotentHint": True}},
 ]
 
 
@@ -149,6 +169,11 @@ class Server:
             out = self.guard.check(args.get("order") or {}, args.get("portfolio") or {}, bars=bars).to_dict()
         elif name == "get_policy":
             out = {"policy": self.guard.policy.to_dict(), "fingerprint": self.guard.policy.fingerprint()}
+        elif name == "covered_call_check":
+            try:
+                out = _call_check_tool(args)
+            except (KeyError, ValueError, TypeError) as exc:
+                return {"content": [{"type": "text", "text": f"error: {exc}"}], "isError": True}
         elif name in ("candle_check", "candle_patterns", "pattern_info", "list_patterns"):
             try:
                 out = _pattern_tool(name, args, self.guard.policy)
@@ -167,6 +192,23 @@ def _bars_frame(bars):
     if len(bars) > MAX_BARS:
         raise ValueError(f"at most {MAX_BARS} bars")
     return pd.DataFrame(bars)
+
+
+def _call_check_tool(args: dict) -> dict:
+    from .call_check import check_covered_call
+    if (args.get("bid") is None) != (args.get("ask") is None):
+        raise ValueError("give both bid and ask, or neither")
+    if "strike" not in args or "expiration" not in args:
+        raise ValueError("strike and expiration are required")
+    sym = str(args.get("symbol", ""))
+    chk = check_covered_call(_bars_frame(args.get("bars")), strike=float(args["strike"]), expiration=args["expiration"],
+                             symbol=sym, as_of=args.get("as_of"), bid=args.get("bid"), ask=args.get("ask"),
+                             premium=args.get("premium"),
+                             contracts=int(args.get("contracts") or 1), keep_shares=not args.get("assignment_ok"),
+                             headlines=args.get("headlines"), names=[sym] if sym else None,
+                             earnings=args.get("earnings"), ex_dividend=args.get("ex_dividend"),
+                             dividend=args.get("dividend") or 0.0, iv=args.get("iv"))
+    return chk.to_dict()
 
 
 def _pattern_tool(name: str, args: dict, policy: Policy) -> dict:

@@ -61,6 +61,7 @@ all_in_breakout          FAIL  conditions tested  93.3%  runs 20
    - [7.20 Use the candle check in each decision](#720-use-the-candle-check-in-each-decision)
    - [7.21 Test every feature on the prices of your stocks](#721-test-every-feature-on-the-prices-of-your-stocks)
    - [7.22 Test your theories with paper trading](#722-test-your-theories-with-paper-trading)
+   - [7.23 Check a covered call that you sold: hold or close](#723-check-a-covered-call-that-you-sold-hold-or-close)
 8. [Worked example: from FAIL to PASS](#8-worked-example-from-fail-to-pass)
 9. [Reference](#9-reference)
 10. [Troubleshooting](#10-troubleshooting)
@@ -1278,7 +1279,7 @@ REJECT ['symbol_not_allowed']
 
 The `mcp` command starts a Model Context Protocol (MCP) server. The server uses JSON-RPC 2.0 on standard input and standard output (stdio). It uses only the Python standard library.
 
-The server has six tools:
+The server has seven tools:
 
 | Tool | Input | Output |
 |---|---|---|
@@ -1288,6 +1289,7 @@ The server has six tools:
 | `candle_patterns` | `bars` (a list of daily bars), and optional `symbol`, `last` and `patterns` | The pattern matches of the last bars, with the signals, the confirmation and the levels. Refer to [7.19](#719-find-candlestick-patterns). |
 | `pattern_info` | `name` | One pattern of the pattern book, with its rules and links. |
 | `list_patterns` | Optional `family`, `direction`, `kind` and `feature` | The patterns of the pattern book. |
+| `covered_call_check` | `bars`, `strike` and `expiration`, and optional `symbol`, `as_of`, `bid`, `ask`, `premium`, `contracts`, `assignment_ok`, `headlines`, `earnings`, `ex_dividend`, `dividend` and `iv` | The chance to keep the shares, the edge of holding, the verdict and the buy-to-close order. Refer to [7.23](#723-check-a-covered-call-that-you-sold-hold-or-close). |
 
 All tools are read-only. The pattern tools read no files: the agent sends the bars in the request. No tool can change the policy. The server reads the policy one time, when it starts. Because of this, an agent cannot change a limit through the server.
 
@@ -2745,6 +2747,191 @@ The theories have these parameters:
 
 > **CAUTION:** Paper results are not actual results. The fills, the quotes and the model prices are estimates. The data of Yahoo Finance is for personal use only.
 
+### 7.23 Check a covered call that you sold: hold or close
+
+You sold a covered call, and the expiration is near. The call check answers three questions for any stock. You give the stock, the strike and the expiration:
+
+1. What is the chance that the price ends at or below the strike? Then you keep the shares and the whole premium. What is the chance of assignment?
+2. On average, is it better to hold the call to expiration, or to buy it back (close it) now?
+3. At which stock price does the answer change?
+
+```bash
+stratsignoff call-check --ticker MSFT --strike 460 --expiration 2026-12-31
+```
+
+`--ticker` reads the prices, the option quotes, the earnings date, the dividend and the recent headlines from Yahoo Finance. It needs the package `yfinance` (`pip install yfinance`). You can also give your own files: refer to [Use your own data](#use-your-own-data-1).
+
+#### How the check works
+
+The chance of assignment comes from three sources:
+
+| Source | What it uses | Chance in the example |
+|---|---|---|
+| Market | The implied volatility of your call, from the mid of its bid and ask. The chance is N(d2) of the Black-Scholes model. A wide quote (more than 20% of the mid), for example of a call deep in the money, gives no usable volatility. Then the check uses the at-the-money call of the same expiration. | 61.8% |
+| History | The moves of the stock over the same number of trading days in the last 500 days. The average drift is removed: the history gives the size of the moves, not their direction. | 63.8% |
+| Blend | 60% market and 40% history (`--market-weight`). | 62.6% |
+| View | Five parts, each from -1 to +1: trend (35%), momentum of 5 days (15%), candle check of the pattern book (20%), a strong support or resistance level between the price and the strike (15%), and the tone of the headlines (15%). The view moves the blend by at most 0.25 standard deviations of the move to expiration. | 63.2% |
+
+The check then compares two values for each share:
+
+- **Cost to close now**: the ask of the call plus the fee.
+- **Expected value of the call at expiration**: the average of max(price - strike, 0), with the final chance.
+
+When the cost to close is more than the expected value, holding is better on average (the edge of holding is positive).
+
+The verdict:
+
+| Verdict | When |
+|---|---|
+| `CLOSE` | The chance of assignment is 50% or more (`--close-prob`), and you want to keep the shares. Buy the call back, or roll it. |
+| `HOLD, ASSIGNMENT OK` | The chance of assignment is 50% or more, but you accept to sell the shares at the strike (`--assignment-ok`). You keep the whole premium in both cases. |
+| `TAKE PROFIT` | Closing now keeps 80% or more of the premium (`--take-profit`). The rest is small for the risk. |
+| `HOLD, WATCH` | The chance of assignment is 35% (`--watch-prob`) to 50%. The report gives the close trigger: the price at which the chance reaches 50% one day later. |
+| `HOLD` | The chance of assignment is less than 35%. |
+
+For `CLOSE` and `TAKE PROFIT` with quotes, the check also gives up to three roll ideas: later calls (up to 35 days after your expiration) with the same or a higher strike, a net credit, and a chance of assignment of 35% or less. It never uses an expiration on or after the next earnings date.
+
+The check also warns you about events before the expiration:
+
+- an earnings date;
+- an ex-dividend date with a dividend that is more than the time value of the call. Then early assignment on the day before the ex-dividend date is likely.
+
+#### Example: the MSFT 460 call of 2026-12-31
+
+On 2026-12-28, MSFT closed at 463.73. You sold the 460 call of 2026-12-31 for 9.50. You want to keep the shares:
+
+```bash
+stratsignoff call-check --ticker MSFT --strike 460 --expiration 2026-12-31 --premium 9.50 --names MSFT Microsoft
+```
+
+Result (on 2026-12-28; the values change with each quote):
+
+```text
+Call check for MSFT 2026-12-31 460 call on 2026-12-28
+Price 463.73 | 3 calendar days (3 trading days) left | 1 contract | call 6.90 bid / 7.35 ask (quotes)
+
+CLOSE: 37% chance to keep the shares and the whole premium, 63% chance of assignment at 460
+
+Chance that the price ends above the strike (assignment):
+  market (implied volatility 29.6%, implied from the mid)   61.8%
+  history (500 past 3-day moves)                            63.8%
+  blend                                                     62.6%
+  with the view (tilt +0.07)                                63.2%
+
+View (each part from -1 to +1; + favours a higher price):
+  trend     +0.00 x 0.35  sideways (mixed signals (2 up, 2 down), ADX 22)
+  momentum  +0.25 x 0.15  5-day return +2.6% (+0.5 standard deviations), RSI 48
+  candles   +0.00 x 0.20  candles neutral
+  levels    +0.00 x 0.15  no strong level between the price and the strike
+  news      +0.20 x 0.15  5 headlines in 7 days: 3 positive, 2 negative
+
+Hold or close (for each share; x100 for your position):
+  cost to close now (ask + fee)              7.36
+  expected value of the call at expiration   7.43
+  edge of holding                           -0.07  (-7 for the position)
+  premium received 9.50: closing now keeps +2.14 (23% of the premium)
+  time value left 3.39 | intrinsic value 3.73 | delta 0.63
+  close trigger: the price 463.73 is already at or above the close trigger 459.94
+
+Verdict: CLOSE
+  - the chance of assignment is 63%, at or above your limit 50%, and you want to keep the shares: buy the call back, or roll it
+  - holding is worth -0.07 a share on average against closing now (the expected value of the call is more than the cost to close)
+
+Headlines (5 counted, tone +0.20):
+  - 2026-12-29 Microsoft CEO pours cold water on Wall Street’s biggest bet
+  + 2026-12-28 Microsoft Corp. (MSFT) Surged as Azure Acceleration Calms AI Spending Fears
+  + 2026-12-28 Better-Than-Expected Earnings Reaffirm Growth Prospects in Microsoft Corp. (MSFT)
+  + 2026-12-28 Microsoft Corporation (MSFT): Accelerating Backlog and Enterprise Demand Reaffirm AI Monetization Th
+  - 2026-12-28 Microsoft’s Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody 
+
+Notes:
+  - No later call (up to 35 days, before earnings) gives a credit with at most 35% chance of assignment: a roll costs money, so compare it with a plain close.
+  - Roll ideas leave out the expirations on or after the earnings date 2027-01-27.
+  - The view moves the chance by at most 0.25 standard deviations of the move to expiration; the blend is 60% market and 40% history.
+
+A research tool, not investment advice. The chances are estimates, not promises.
+```
+
+How to read the result:
+
+- The chance to keep the shares and the whole premium is 37%. The chance of assignment is 63%. Each source gives approximately the same chance.
+- The cost to close (7.36 for each share, 736 for the contract) is approximately the expected value of the call (7.43). On average, holding and closing give the same result. Thus the decision depends on the shares: if you want to keep them, close the call (`CLOSE`). If you accept to sell them at 460, add `--assignment-ok`. Then the verdict is `HOLD, ASSIGNMENT OK`.
+- The 470 call of the same date gives `HOLD`: 71% chance to keep the shares.
+- No roll before the earnings date of 2027-01-27 gives a credit with a chance of assignment of 35% or less. A roll would cost money.
+
+The command writes the buy-to-close order for the pre-trade guard:
+
+```bash
+stratsignoff call-check --ticker MSFT --strike 460 --expiration 2026-12-31 --order-out close.json
+stratsignoff check-order --order close.json --portfolio examples/portfolio.json
+```
+
+#### Use your own data
+
+```bash
+stratsignoff call-check --prices msft.csv --chain msft_chain.csv --symbol MSFT \
+    --strike 460 --expiration 2026-12-31 --news msft_news.json --earnings 2027-01-27
+```
+
+- `--prices`: daily prices, as for the covered-call planner.
+- `--chain`: call quotes with the columns `expiration`, `strike`, `bid` and `ask`. Without a chain, give the quote of your call with `--bid` and `--ask`. Without both, the check uses a Black-Scholes estimate.
+- `--news`: a JSON file (a list of objects with `title` and `time`) or a text file with one headline on each line. A headline counts when its title has one of the `--names` (default: the symbol, and with `--ticker` also the company name) and its date is in the last 7 days (`--news-days`).
+
+#### Use the call check in Python
+
+```python
+from stratsignoff import check_covered_call
+
+c = check_covered_call("msft.csv", chain="msft_chain.csv", symbol="MSFT", strike=460, expiration="2026-12-31",
+                       premium=9.50, headlines=["Microsoft surges as Azure accelerates"], names=["MSFT", "Microsoft"])
+print(c.verdict, round(c.prob_keep, 3), round(c.hold_edge, 2))
+print(c.report())
+order = c.order()            # buy-to-close order for check-order
+data = c.to_dict()           # all values, for JSON
+```
+
+AI agents can use the same check with the MCP tool `covered_call_check` ([7.15](#715-connect-an-ai-agent-with-mcp)).
+
+#### Options of the call-check command
+
+| Option | Default | Description |
+|---|---|---|
+| `--strike` | required | The strike of the call that you sold. |
+| `--expiration` | required | The expiration of the call, `YYYY-MM-DD`. |
+| `--ticker` | none | Read the prices, the quotes, the events and the headlines from Yahoo Finance. |
+| `--prices`, `--chain`, `--symbol` | none | Your own data, and the symbol for the report and the order. |
+| `--as-of` | last date of the prices | The date of the check. Later prices are not used. |
+| `--bid`, `--ask` | from the chain | The quote of your call now. Give both or neither. |
+| `--premium` | none | The premium that you received for each share. The report shows the share of the premium that closing keeps. |
+| `--contracts` | 1 | The contracts that you sold. |
+| `--assignment-ok` | off | You accept to sell the shares at the strike. |
+| `--news`, `--no-news`, `--names`, `--news-days` | headlines of Yahoo Finance, 7 days | The headlines for the tone. |
+| `--earnings`, `--ex-dividend`, `--dividend` | from Yahoo Finance | The events before the expiration. |
+| `--rate`, `--iv`, `--fee` | 0.04, none, 0.65 | The risk-free rate, the volatility when the quote gives none, and the fee for each contract. |
+| `--close-prob`, `--watch-prob`, `--take-profit` | 0.50, 0.35, 0.80 | The limits of the verdicts. |
+| `--market-weight` | 0.6 | The weight of the market chance in the blend. |
+| `--no-candles` | off | Do not use the candle check in the view. |
+| `--json`, `--order-out` | none | Write the full check, or the buy-to-close order, to a JSON file. |
+
+Exit code: 0 for a hold verdict, 2 for `CLOSE` or `TAKE PROFIT`, and 1 for an error.
+
+#### How good are the chances?
+
+A test on 756 past cases (MSFT, AMD, GOOGL, AVGO, CRDO and ARM; 42 dates of 2026; strikes at the price, 3% and 6% above it; about one week to expiration; model prices from the realized volatility) compared the chance with the result:
+
+| Chance of assignment | Cases | Average chance | Share assigned |
+|---|---|---|---|
+| 0% to 10% | 39 | 7% | 15% |
+| 10% to 20% | 84 | 15% | 17% |
+| 20% to 30% | 160 | 26% | 26% |
+| 30% to 40% | 189 | 35% | 32% |
+| 40% to 50% | 188 | 46% | 43% |
+| 50% to 60% | 96 | 52% | 47% |
+
+The chances agree with the results within approximately 5 points, except below 10%: large moves are more frequent than the model expects. In this test, the view did not make the chances better than the blend, so its effect is small by design. Past headlines were not available for the test.
+
+> **CAUTION:** The chances are estimates, not promises. The tone of headlines comes from words in titles; it is a weak signal. The model uses European options; an early assignment before an ex-dividend date is possible. This is not investment advice.
+
 ## 8. Worked example: from FAIL to PASS
 
 This example shows the full workflow with a new strategy. The strategy buys a dip in an up-trend. The first version has a defect. The sign-off finds the defect, the replay shows the bars, and a change of one line corrects the defect.
@@ -2899,6 +3086,7 @@ The verdict is PASS. The `stop_behaviour` conditions now have bars, and the test
 | `stratsignoff replay STRATEGY --seed N` | Replay one run. | `--bars`, `--policy`, `--mix`, `--prices`, `--block` |
 | `stratsignoff check-order --order FILE --portfolio FILE` | Examine one order. | `--policy`, `--prices`, `--as-of` |
 | `stratsignoff covered-call --prices FILE` | Choose a covered call for 7, 14 or 21 days. | Refer to [7.18](#options-of-the-covered-call-command). |
+| `stratsignoff call-check --strike K --expiration DATE` | Check a covered call that you sold: chance to keep the shares, hold or close. | Refer to [7.23](#options-of-the-call-check-command). |
 | `stratsignoff candles COMMAND` | Use the pattern book. The commands are `check`, `scan`, `stats`, `info`, `list` and `export`. | Refer to [7.19](#options-of-the-candles-command) and [7.20](#720-use-the-candle-check-in-each-decision). |
 | `stratsignoff paper COMMAND` | Paper trading. The commands are `run`, `status`, `order`, `sell-call`, `close` and `cancel`. | Refer to [7.22](#722-test-your-theories-with-paper-trading). |
 | `stratsignoff mcp` | Start the MCP server. | `--policy` |
@@ -2914,6 +3102,7 @@ To show the options of a command, add `--help`, for example `stratsignoff run --
 | `replay` | No failures | One or more failures, or an error occurred. | Incorrect command line |
 | `check-order` | ALLOW | An error occurred. | REJECT, HALT or an incorrect command line |
 | `covered-call` | The plan has a best call. | An error occurred. | No call passes the filters, or an incorrect command line |
+| `call-check` | HOLD, HOLD, WATCH or HOLD, ASSIGNMENT OK | An error occurred. | CLOSE or TAKE PROFIT. Also an incorrect command line. |
 | `candles` | The command completed. For `candles check --action`: AGREE or NEUTRAL. | An error occurred, or no pattern has the name. | `candles check --action`: CONFLICT. Also an incorrect command line. |
 | `paper` | The command completed. For an order: FILLED, OPEN or PENDING. | An error occurred, or the account check found a problem. | For an order: REJECTED or CANCELED. Also an incorrect command line. |
 | `mcp` | The input stream closed. | An error occurred. | Incorrect command line |
@@ -3018,6 +3207,7 @@ The package `stratsignoff` exports these names:
 | `candle_check`, `CandleCheck`, `CandleTimeline`, `Evidence`, `ACTIONS`, `action_direction`, `order_direction` | The candle check of a decision. | [7.20](#720-use-the-candle-check-in-each-decision) |
 | `CandleRule`, `no_trade_against_candles`, `config_for_rules` | The candle rule of backtests, and the engine configuration for a list of rules. | [7.20](#use-the-candle-check-in-a-strategy-and-in-a-sign-off) |
 | `prices_until`, `fetch_yahoo_prices` | Daily prices up to a date, and daily prices from Yahoo Finance. | [7.19](#find-patterns-in-your-prices) |
+| `check_covered_call`, `CallCheck`, `RollIdea`, `headline_tone`, `fetch_yahoo_news` | Check a covered call that you sold: chance to keep the shares, hold or close, roll ideas, headline tone. | [7.23](#723-check-a-covered-call-that-you-sold-hold-or-close) |
 | `PaperAccount`, `PaperConfig`, `Journal`, `CsvFeed`, `YahooFeed`, `run_cycle`, `replay`, `run_forever`, `parse_occ`, `occ_symbol` | Paper trading: virtual accounts, the configuration, the journal of assessments, the price feeds and the runs. | [7.22](#722-test-your-theories-with-paper-trading) |
 
 The module `stratsignoff.report` contains `write_all`, `write_html`, `write_junit` and `write_json`. The module `stratsignoff.examples` contains the built-in strategies `SmaCrossWithStop`, `LeakyMomentum` and `AllInBreakout`.
@@ -3075,6 +3265,7 @@ Read these limits before you use the results:
 - The guard examines only the data that you give it. It does not get data from a broker.
 - The covered-call planner uses the Black-Scholes model for European options. Stock options in the United States are American options. The values are approximate, mostly before an ex-dividend date.
 - The `Keep` chance comes from option prices. It is not a forecast. Support levels and resistance levels show where the price stopped before. They do not show where the price will stop.
+- The call check gives estimates. Below 10%, its chance of assignment was too low in the past test. The tone of headlines is a weak signal.
 - The weights of the covered-call score are only a first estimate. Change them for your own risk preference.
 - Candlestick patterns do not predict prices. Many tests show a small edge or no edge. Books and tests often disagree about the signal of a pattern.
 - The rules of the pattern book are one version of each pattern. Other tools use different thresholds, so they can find different matches.
@@ -3107,6 +3298,7 @@ Stratsignoff_stocks/
 │   ├── guard.py                      pre-trade guard and GuardedBroker
 │   ├── mcp_server.py                 MCP server for AI agents (stdio)
 │   ├── covered_call.py               covered-call planner: trend, levels, option scores
+│   ├── call_check.py                 call check: chance to keep the shares, hold or close a sold call
 │   ├── market_calendar.py            US market holidays and trading days
 │   ├── candles.py                    pattern rules, pattern scan, pattern statistics
 │   ├── candle_book.py                pattern book (knowledge graph): queries, images, export
@@ -3154,6 +3346,7 @@ Stratsignoff_stocks/
 │   ├── test_signoff.py               sign-off verdicts, exclusions and reports
 │   ├── test_guard.py                 pre-trade guard, GuardedBroker and MCP
 │   ├── test_covered_call.py          covered-call planner
+│   ├── test_call_check.py            call check: chances, verdicts, roll ideas, headlines, command, MCP
 │   ├── test_candles.py               pattern book, pattern scan and pattern statistics
 │   ├── test_candle_check.py          candle check in the guard, the engine, MCP and the commands
 │   ├── test_history_and_calendar.py  market calendar, stock history, corrections of the stock tests
@@ -3185,6 +3378,7 @@ Stratsignoff_stocks/
 | Pre-trade guard | `policy.py`, `guard.py` | `check-order` | [7.12](#712-write-a-risk-policy) to [7.14](#714-connect-the-guard-to-your-broker) |
 | MCP server for AI agents | `mcp_server.py` | `mcp` | [7.15](#715-connect-an-ai-agent-with-mcp) |
 | Covered-call planner | `covered_call.py`, `market_calendar.py` | `covered-call` | [7.18](#718-choose-a-covered-call-for-7-14-or-21-days) |
+| Call check of a sold call | `call_check.py` | `call-check` | [7.23](#723-check-a-covered-call-that-you-sold-hold-or-close) |
 | Candlestick pattern book | `candles.py`, `candle_book.py`, `data/candle_patterns.json` | `candles scan`, `stats`, `info`, `list`, `export` | [7.19](#719-find-candlestick-patterns) |
 | Candle check | `candle_check.py` | `candles check`, `check-order --prices` | [7.20](#720-use-the-candle-check-in-each-decision) |
 | Paper trading | `paper.py` | `paper run`, `status`, `order`, `sell-call`, `close`, `cancel` | [7.22](#722-test-your-theories-with-paper-trading) |
