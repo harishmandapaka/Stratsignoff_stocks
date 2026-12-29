@@ -113,7 +113,7 @@ class McpTests(unittest.TestCase):
         self.assertEqual(out[0]["result"]["protocolVersion"], "2025-06-18")
         self.assertEqual({t["name"] for t in out[1]["result"]["tools"]},
                          {"check_order", "get_policy", "candle_check", "candle_patterns", "pattern_info", "list_patterns",
-                          "covered_call_check"})
+                          "covered_call_check", "spy_guide"})
         self.assertFalse(out[2]["result"]["structuredContent"]["allowed"])
         self.assertIn("fingerprint", out[3]["result"]["structuredContent"])
         self.assertEqual(out[4]["error"]["code"], -32601)
