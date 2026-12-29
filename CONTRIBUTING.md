@@ -18,4 +18,5 @@ A change can go into `main` only through a pull request. A rule of the repositor
 3. New checks must come with a test that shows they **catch** a problem (a control test with a known error, or a deliberately broken strategy), and a test that shows they stay quiet on clean input.
 4. Never add code copied from GPL or LGPL projects. Ideas are welcome; code must be original or carry a compatible licence.
 5. Use only synthetic or freely licensed market data in tests and examples.
-6. Maintainers: before a release, also run the stock tests on real data. They are in a separate private repository, cloned into the folder `stock_tests/` (README section 7.21). Never commit the folder `stock_tests/` to this repository.
+6. Do not break the private stock tests. The unit test `tests/test_stock_test_contract.py` checks that the package keeps each name, argument, option, attribute, field and text that they use (the list is `tests/stock_test_contract.json`). If you must change such an item, change the stock tests too, run `python stock_tests/make_contract.py`, and commit the new contract in the same pull request (README section 7.21).
+7. Maintainers: before a release, also run the stock tests on real data. They are in a separate private repository, cloned into the folder `stock_tests/` (README section 7.21). Never commit the folder `stock_tests/` to this repository.
